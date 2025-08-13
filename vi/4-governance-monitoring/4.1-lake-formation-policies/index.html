@@ -12,21 +12,21 @@
     <title>Chính Sách Lake Formation :: Tự động hóa Data Catalog với AWS Glue &amp; ML</title>
 
     
-    <link href="/css/nucleus.css?1755107231" rel="stylesheet">
-    <link href="/css/fontawesome-all.min.css?1755107231" rel="stylesheet">
-    <link href="/css/hybrid.css?1755107231" rel="stylesheet">
-    <link href="/css/featherlight.min.css?1755107231" rel="stylesheet">
-    <link href="/css/perfect-scrollbar.min.css?1755107231" rel="stylesheet">
-    <link href="/css/auto-complete.css?1755107231" rel="stylesheet">
-    <link href="/css/atom-one-dark-reasonable.css?1755107231" rel="stylesheet">
-    <link href="/css/theme.css?1755107231" rel="stylesheet">
-    <link href="/css/hugo-theme.css?1755107231" rel="stylesheet">
+    <link href="/css/nucleus.css?1755123036" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1755123036" rel="stylesheet">
+    <link href="/css/hybrid.css?1755123036" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1755123036" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1755123036" rel="stylesheet">
+    <link href="/css/auto-complete.css?1755123036" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1755123036" rel="stylesheet">
+    <link href="/css/theme.css?1755123036" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1755123036" rel="stylesheet">
     
-    <link href="/css/theme-workshop.css?1755107231" rel="stylesheet">
+    <link href="/css/theme-workshop.css?1755123036" rel="stylesheet">
     
-    <link href="/css/fix-alignment.css?1755107231" rel="stylesheet">
+    <link href="/css/fix-alignment.css?1755123036" rel="stylesheet">
 
-    <script src="/js/jquery-3.3.1.min.js?1755107231"></script>
+    <script src="/js/jquery-3.3.1.min.js?1755123036"></script>
 
     <style>
       :root #header + #content > #left > #rlblock_left{
@@ -57,14 +57,14 @@
     <span data-search-clear=""><i class="fas fa-times"></i></span>
 </div>
 
-<script type="text/javascript" src="/js/lunr.min.js?1755107231"></script>
-<script type="text/javascript" src="/js/auto-complete.js?1755107231"></script>
+<script type="text/javascript" src="/js/lunr.min.js?1755123036"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1755123036"></script>
 <script type="text/javascript">
     
         var baseurl = "\/\/vi";
     
 </script>
-<script type="text/javascript" src="/js/search.js?1755107231"></script>
+<script type="text/javascript" src="/js/search.js?1755123036"></script>
 
     
   </div>
@@ -558,13 +558,13 @@
  
   
     
-    <li data-nav-id="/vi/5-cleanup/" title="Cleanup" class="dd-item 
+    <li data-nav-id="/vi/5-cleanup/" title="Dọn dẹp tài nguyên" class="dd-item 
         
         
         
         ">
       <a href="/vi/5-cleanup/">
-           <b> 5. </b> Cleanup
+           <b> 5. </b> Dọn dẹp tài nguyên
           
             <i class="fas fa-check read-icon"></i>
           
@@ -706,8 +706,10 @@
     <div class="wrapper">
 <nav id="TableOfContents">
   <ul>
-    <li><a href="#nội-dung">Nội Dung</a></li>
-    <li><a href="#bước-1-bật-lake-formation">Bước 1: Bật Lake Formation</a></li>
+    <li><a href="#tổng-quan">Tổng Quan</a></li>
+    <li><a href="#bước-1-truy-cập-aws-lake-formation-console">Bước 1: Truy Cập AWS Lake Formation Console</a></li>
+    <li><a href="#bước-2-cấu-hình-lake-formation-settings">Bước 2: Cấu Hình Lake Formation Settings</a></li>
+    <li><a href="#bước-3-đăng-ký-s3-data-lake-locations">Bước 3: Đăng Ký S3 Data Lake Locations</a></li>
     <li><a href="#bước-2-cấu-hình-database-permissions">Bước 2: Cấu hình Database Permissions</a></li>
     <li><a href="#bước-3-cấu-hình-table-level-permissions">Bước 3: Cấu hình Table-Level Permissions</a></li>
     <li><a href="#bước-4-triển-khai-column-level-security">Bước 4: Triển khai Column-Level Security</a></li>
@@ -739,33 +741,85 @@
 
 
 
-	<h2 id="nội-dung">Nội Dung</h2>
-<p>Trong bước này, chúng ta sẽ cấu hình AWS Lake Formation để triển khai fine-grained access control và data governance policies cho data catalog.</p>
-<h2 id="bước-1-bật-lake-formation">Bước 1: Bật Lake Formation</h2>
+	<h2 id="tổng-quan">Tổng Quan</h2>
+<p>Trong phần này, chúng ta sẽ cấu hình AWS Lake Formation để triển khai comprehensive data governance và fine-grained access control policies cho data catalog của chúng ta. Bao gồm thiết lập database và table permissions, triển khai column và row-level security, và tạo tag-based access controls.</p>
+<h2 id="bước-1-truy-cập-aws-lake-formation-console">Bước 1: Truy Cập AWS Lake Formation Console</h2>
+<p>Điều hướng đến dịch vụ AWS Lake Formation để bắt đầu thiết lập data governance.</p>
+<p><strong>Truy Cập Lake Formation:</strong></p>
+<ol>
+<li><strong>Mở AWS Console</strong></li>
+<li><strong>Tìm kiếm &ldquo;Lake Formation&rdquo;</strong> trong thanh tìm kiếm services</li>
+<li><strong>Click vào &ldquo;AWS Lake Formation&rdquo;</strong> để mở service console</li>
+<li><strong>Review Lake Formation dashboard</strong> để hiểu cấu hình hiện tại</li>
+</ol>
+<h2 id="bước-2-cấu-hình-lake-formation-settings">Bước 2: Cấu Hình Lake Formation Settings</h2>
+<p>Thiết lập cấu hình cơ bản cho Lake Formation.</p>
+<p><strong>Cấu Hình Ban Đầu:</strong></p>
 <ol>
 <li>
-<p><strong>Truy cập Lake Formation Console</strong></p>
+<p><strong>Điều hướng đến Administrative roles and tasks</strong>:</p>
 <ul>
-<li>Mở AWS Lake Formation Console</li>
-<li>Click <strong>&ldquo;Getting started&rdquo;</strong></li>
+<li>Trong left sidebar, click vào &ldquo;Administrative roles and tasks&rdquo;</li>
+<li>Review current data lake administrators</li>
 </ul>
 </li>
 <li>
-<p><strong>Cấu hình Data Lake Administrator</strong></p>
+<p><strong>Thêm Data Lake Administrators</strong>:</p>
 <ul>
-<li><strong>Thêm administrators</strong>: AWS user/role của bạn</li>
-<li><strong>Tạo service role</strong>: Sử dụng <code>LakeFormationServiceRole</code></li>
-<li>Click <strong>&ldquo;Save&rdquo;</strong></li>
+<li>Click &ldquo;Add administrators&rdquo;</li>
+<li><strong>Chọn current IAM user</strong> hoặc workshop role bạn đang sử dụng</li>
+<li><strong>Thêm các administrators sau</strong>:
+<ul>
+<li>Current AWS user account của bạn</li>
+<li><code>LambdaWorkshopRole</code> (nếu đã tạo ở các bước trước)</li>
+<li><code>GlueServiceRole</code> (nếu đã tạo ở các bước trước)</li>
+</ul>
+</li>
+<li>Click &ldquo;Save&rdquo; để xác nhận</li>
 </ul>
 </li>
 <li>
-<p><strong>Đăng ký S3 Locations</strong></p>
+<p><strong>Cấu Hình Default Database và Table Permissions</strong>:</p>
 <ul>
-<li>Click <strong>&ldquo;Data lake locations&rdquo;</strong></li>
-<li>Click <strong>&ldquo;Register location&rdquo;</strong></li>
-<li><strong>S3 path</strong>: <code>s3://glue-datacatalog-raw-data-[YOUR-ACCOUNT-ID]/</code></li>
-<li><strong>IAM role</strong>: <code>LakeFormationServiceRole</code></li>
-<li>Click <strong>&ldquo;Register location&rdquo;</strong></li>
+<li>Điều hướng đến &ldquo;Database and table permissions&rdquo;</li>
+<li><strong>Review default permissions</strong>: Mặc định, IAM principals có full access</li>
+<li><strong>Quan trọng</strong>: Lake Formation permissions sẽ override IAM permissions khi được bật</li>
+</ul>
+</li>
+</ol>
+<h2 id="bước-3-đăng-ký-s3-data-lake-locations">Bước 3: Đăng Ký S3 Data Lake Locations</h2>
+<p>Đăng ký S3 buckets của bạn như data lake locations cho governance.</p>
+<p><strong>Đăng Ký Data Lake Locations:</strong></p>
+<ol>
+<li>
+<p><strong>Điều hướng đến Data lake locations</strong>:</p>
+<ul>
+<li>Trong left sidebar, click &ldquo;Data lake locations&rdquo;</li>
+<li>Click &ldquo;Register location&rdquo;</li>
+</ul>
+</li>
+<li>
+<p><strong>Đăng Ký Workshop Data Bucket</strong>:</p>
+<ul>
+<li><strong>Amazon S3 path</strong>: <code>s3://music-data-lake-workshop/</code></li>
+<li><strong>IAM role</strong>: Chọn <code>LambdaWorkshopRole</code> hoặc tạo service role mới</li>
+<li><strong>Description</strong>: &ldquo;Workshop music data lake location&rdquo;</li>
+<li>Click &ldquo;Register location&rdquo;</li>
+</ul>
+</li>
+<li>
+<p><strong>Đăng Ký Additional Locations</strong> (nếu có):</p>
+<ul>
+<li><strong>Raw data location</strong>: <code>s3://music-data-lake-workshop/raw-data/</code></li>
+<li><strong>Processed data location</strong>: <code>s3://music-data-lake-workshop/processed-data/</code></li>
+<li><strong>ML models location</strong>: <code>s3://music-data-lake-workshop/ml-models/</code></li>
+</ul>
+</li>
+<li>
+<p><strong>Xác Minh Registration</strong>:</p>
+<ul>
+<li>Xác nhận tất cả locations xuất hiện trong &ldquo;Data lake locations&rdquo; list</li>
+<li>Kiểm tra status hiển thị &ldquo;Active&rdquo; cho mỗi location</li>
 </ul>
 </li>
 </ol>
@@ -1289,19 +1343,19 @@
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="/js/clipboard.min.js?1755107231"></script>
-    <script src="/js/perfect-scrollbar.min.js?1755107231"></script>
-    <script src="/js/perfect-scrollbar.jquery.min.js?1755107231"></script>
-    <script src="/js/jquery.sticky.js?1755107231"></script>
-    <script src="/js/featherlight.min.js?1755107231"></script>
-    <script src="/js/highlight.pack.js?1755107231"></script>
+    <script src="/js/clipboard.min.js?1755123036"></script>
+    <script src="/js/perfect-scrollbar.min.js?1755123036"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1755123036"></script>
+    <script src="/js/jquery.sticky.js?1755123036"></script>
+    <script src="/js/featherlight.min.js?1755123036"></script>
+    <script src="/js/highlight.pack.js?1755123036"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="/js/modernizr.custom-3.6.0.js?1755107231"></script>
-    <script src="/js/learn.js?1755107231"></script>
-    <script src="/js/hugo-learn.js?1755107231"></script>
+    <script src="/js/modernizr.custom-3.6.0.js?1755123036"></script>
+    <script src="/js/learn.js?1755123036"></script>
+    <script src="/js/hugo-learn.js?1755123036"></script>
 
-    <link href="/mermaid/mermaid.css?1755107231" rel="stylesheet" />
-    <script src="/mermaid/mermaid.js?1755107231"></script>
+    <link href="/mermaid/mermaid.css?1755123036" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1755123036"></script>
     <script>
         mermaid.initialize({ startOnLoad: true });
     </script>

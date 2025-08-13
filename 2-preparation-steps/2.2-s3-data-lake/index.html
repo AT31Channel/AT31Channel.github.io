@@ -12,21 +12,21 @@
     <title>Setup S3 Data Lake :: Data Catalog Automation with AWS Glue &amp; ML</title>
 
     
-    <link href="/css/nucleus.css?1755107231" rel="stylesheet">
-    <link href="/css/fontawesome-all.min.css?1755107231" rel="stylesheet">
-    <link href="/css/hybrid.css?1755107231" rel="stylesheet">
-    <link href="/css/featherlight.min.css?1755107231" rel="stylesheet">
-    <link href="/css/perfect-scrollbar.min.css?1755107231" rel="stylesheet">
-    <link href="/css/auto-complete.css?1755107231" rel="stylesheet">
-    <link href="/css/atom-one-dark-reasonable.css?1755107231" rel="stylesheet">
-    <link href="/css/theme.css?1755107231" rel="stylesheet">
-    <link href="/css/hugo-theme.css?1755107231" rel="stylesheet">
+    <link href="/css/nucleus.css?1755123036" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1755123036" rel="stylesheet">
+    <link href="/css/hybrid.css?1755123036" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1755123036" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1755123036" rel="stylesheet">
+    <link href="/css/auto-complete.css?1755123036" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1755123036" rel="stylesheet">
+    <link href="/css/theme.css?1755123036" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1755123036" rel="stylesheet">
     
-    <link href="/css/theme-workshop.css?1755107231" rel="stylesheet">
+    <link href="/css/theme-workshop.css?1755123036" rel="stylesheet">
     
-    <link href="/css/fix-alignment.css?1755107231" rel="stylesheet">
+    <link href="/css/fix-alignment.css?1755123036" rel="stylesheet">
 
-    <script src="/js/jquery-3.3.1.min.js?1755107231"></script>
+    <script src="/js/jquery-3.3.1.min.js?1755123036"></script>
 
     <style>
       :root #header + #content > #left > #rlblock_left{
@@ -57,14 +57,14 @@
     <span data-search-clear=""><i class="fas fa-times"></i></span>
 </div>
 
-<script type="text/javascript" src="/js/lunr.min.js?1755107231"></script>
-<script type="text/javascript" src="/js/auto-complete.js?1755107231"></script>
+<script type="text/javascript" src="/js/lunr.min.js?1755123036"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1755123036"></script>
 <script type="text/javascript">
     
         var baseurl = "\/";
     
 </script>
-<script type="text/javascript" src="/js/search.js?1755107231"></script>
+<script type="text/javascript" src="/js/search.js?1755123036"></script>
 
     
   </div>
@@ -706,11 +706,14 @@
     <div class="wrapper">
 <nav id="TableOfContents">
   <ul>
-    <li><a href="#content">Content</a></li>
-    <li><a href="#step-1-create-raw-data-bucket">Step 1: Create Raw Data Bucket</a></li>
-    <li><a href="#step-2-create-processed-data-bucket">Step 2: Create Processed Data Bucket</a></li>
-    <li><a href="#step-3-create-scripts-bucket">Step 3: Create Scripts Bucket</a></li>
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#step-1-access-s3-service">Step 1: Access S3 Service</a></li>
+    <li><a href="#step-2-create-s3-bucket">Step 2: Create S3 Bucket</a></li>
+    <li><a href="#step-3-configure-bucket-name-and-region">Step 3: Configure Bucket Name and Region</a></li>
+    <li><a href="#step-4-configure-bucket-settings">Step 4: Configure Bucket Settings</a></li>
+    <li><a href="#step-5-review-and-create">Step 5: Review and Create</a></li>
     <li><a href="#verification">Verification</a></li>
+    <li><a href="#next-steps">Next Steps</a></li>
   </ul>
 </nav>
     </div>
@@ -736,65 +739,61 @@
 
 
 
-	<h2 id="content">Content</h2>
-<p>In this step, we will create and configure S3 buckets to serve as the data lake foundation for our Data Catalog automation architecture.</p>
-<h2 id="step-1-create-raw-data-bucket">Step 1: Create Raw Data Bucket</h2>
-<ol>
-<li>
-<p><strong>Access S3 Console</strong></p>
+	<h2 id="overview">Overview</h2>
+<p>In this section, we will create and configure an S3 bucket to serve as our data lake for the workshop. S3 will store our sample datasets and serve as the foundation for our data catalog.</p>
+<p>Amazon S3 (Simple Storage Service) will act as our data lake, providing:</p>
 <ul>
-<li>Open AWS Management Console: <code>https://console.aws.amazon.com/s3/</code></li>
-<li>Click <strong>&ldquo;Create bucket&rdquo;</strong> button</li>
+<li><strong>Scalable storage</strong> for structured and unstructured data</li>
+<li><strong>Cost-effective</strong> data storage with multiple storage classes</li>
+<li><strong>Integration</strong> with AWS Glue for data cataloging</li>
+<li><strong>Security</strong> features for data governance</li>
 </ul>
-</li>
-<li>
-<p><strong>Configure Bucket Settings</strong></p>
+<h2 id="step-1-access-s3-service">Step 1: Access S3 Service</h2>
+<p>First, navigate to the S3 service in the AWS Console.</p>
+<p><img src="/images/2-setup/2.2-s3-data-lake/s3.png" alt="S3 Service"></p>
+<h2 id="step-2-create-s3-bucket">Step 2: Create S3 Bucket</h2>
+<p>Click on &ldquo;Create bucket&rdquo; to start creating our data lake bucket.</p>
+<p><img src="/images/2-setup/2.2-s3-data-lake/Create%20S3.png" alt="Create S3 Bucket"></p>
+<h2 id="step-3-configure-bucket-name-and-region">Step 3: Configure Bucket Name and Region</h2>
+<p>Configure the bucket with appropriate settings for our workshop:</p>
 <ul>
-<li><strong>Bucket name</strong>: <code>glue-datacatalog-raw-data-[YOUR-ACCOUNT-ID]</code></li>
-<li><strong>Region</strong>: Choose your preferred region (e.g., us-east-1)</li>
+<li><strong>Bucket name</strong>: Choose a unique name (e.g., <code>your-name-data-lake-workshop</code>)</li>
+<li><strong>Region</strong>: Select your preferred AWS region</li>
 <li><strong>Object Ownership</strong>: ACLs disabled (recommended)</li>
-<li><strong>Block Public Access</strong>: Keep all settings enabled</li>
-<li><strong>Bucket Versioning</strong>: Enable</li>
-<li><strong>Default encryption</strong>: Server-side encryption with Amazon S3 managed keys (SSE-S3)</li>
 </ul>
-</li>
-<li>
-<p><strong>Create Bucket</strong></p>
+<p><img src="/images/2-setup/2.2-s3-data-lake/qqq1.png" alt="Bucket Configuration 1"></p>
+<h2 id="step-4-configure-bucket-settings">Step 4: Configure Bucket Settings</h2>
+<p>Set up additional bucket properties and permissions:</p>
 <ul>
-<li>Review settings</li>
-<li>Click <strong>&ldquo;Create bucket&rdquo;</strong></li>
+<li><strong>Block Public Access</strong>: Keep all settings enabled for security</li>
+<li><strong>Bucket Versioning</strong>: Enable for data protection</li>
+<li><strong>Default encryption</strong>: Enable server-side encryption</li>
 </ul>
-</li>
-</ol>
-<h2 id="step-2-create-processed-data-bucket">Step 2: Create Processed Data Bucket</h2>
-<ol>
-<li><strong>Create Second Bucket</strong>
-<ul>
-<li>Click <strong>&ldquo;Create bucket&rdquo;</strong> again</li>
-<li><strong>Bucket name</strong>: <code>glue-datacatalog-processed-data-[YOUR-ACCOUNT-ID]</code></li>
-<li>Use same settings as raw data bucket</li>
-</ul>
-</li>
-</ol>
-<h2 id="step-3-create-scripts-bucket">Step 3: Create Scripts Bucket</h2>
-<ol>
-<li><strong>Create Third Bucket</strong>
-<ul>
-<li>Click <strong>&ldquo;Create bucket&rdquo;</strong> again</li>
-<li><strong>Bucket name</strong>: <code>glue-datacatalog-scripts-[YOUR-ACCOUNT-ID]</code></li>
-<li>Use same settings as previous buckets</li>
-</ul>
-</li>
-</ol>
+<p><img src="/images/2-setup/2.2-s3-data-lake/qqq2.png" alt="Bucket Configuration 2"></p>
+<h2 id="step-5-review-and-create">Step 5: Review and Create</h2>
+<p>Review all settings and create the bucket:</p>
+<p><img src="/images/2-setup/2.2-s3-data-lake/qqq3.png" alt="Bucket Configuration 3"></p>
 <h2 id="verification">Verification</h2>
-<p><strong>Confirm all 3 buckets have been created:</strong></p>
+<p>After successful creation, verify that your S3 bucket is ready:</p>
 <ul>
-<li>✅ glue-datacatalog-raw-data-[YOUR-ACCOUNT-ID]</li>
-<li>✅ glue-datacatalog-processed-data-[YOUR-ACCOUNT-ID]</li>
-<li>✅ glue-datacatalog-scripts-[YOUR-ACCOUNT-ID]</li>
+<li>✅ Bucket created with unique name</li>
+<li>✅ Appropriate region selected</li>
+<li>✅ Security settings configured</li>
+<li>✅ Encryption enabled</li>
+</ul>
+<h2 id="next-steps">Next Steps</h2>
+<p>Once your S3 bucket is created, you will:</p>
+<ul>
+<li>Upload sample data files in the next section</li>
+<li>Configure bucket policies for Glue access</li>
+<li>Set up folder structure for organized data storage</li>
 </ul>
 
-<div class="notices tip" ><p>Replace <code>[YOUR-ACCOUNT-ID]</code> with your actual AWS Account ID to ensure globally unique bucket names.</p>
+<div class="notices tip" ><p><strong>Best Practice</strong>: Use a consistent naming convention for your S3 bucket that includes your organization name and purpose to ensure global uniqueness.</p>
+</div>
+
+
+<div class="notices info" ><p><strong>Security Note</strong>: Always keep &ldquo;Block Public Access&rdquo; enabled unless you specifically need public access for your use case.</p>
 </div>
 
 
@@ -1143,19 +1142,19 @@
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="/js/clipboard.min.js?1755107231"></script>
-    <script src="/js/perfect-scrollbar.min.js?1755107231"></script>
-    <script src="/js/perfect-scrollbar.jquery.min.js?1755107231"></script>
-    <script src="/js/jquery.sticky.js?1755107231"></script>
-    <script src="/js/featherlight.min.js?1755107231"></script>
-    <script src="/js/highlight.pack.js?1755107231"></script>
+    <script src="/js/clipboard.min.js?1755123036"></script>
+    <script src="/js/perfect-scrollbar.min.js?1755123036"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1755123036"></script>
+    <script src="/js/jquery.sticky.js?1755123036"></script>
+    <script src="/js/featherlight.min.js?1755123036"></script>
+    <script src="/js/highlight.pack.js?1755123036"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="/js/modernizr.custom-3.6.0.js?1755107231"></script>
-    <script src="/js/learn.js?1755107231"></script>
-    <script src="/js/hugo-learn.js?1755107231"></script>
+    <script src="/js/modernizr.custom-3.6.0.js?1755123036"></script>
+    <script src="/js/learn.js?1755123036"></script>
+    <script src="/js/hugo-learn.js?1755123036"></script>
 
-    <link href="/mermaid/mermaid.css?1755107231" rel="stylesheet" />
-    <script src="/mermaid/mermaid.js?1755107231"></script>
+    <link href="/mermaid/mermaid.css?1755123036" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1755123036"></script>
     <script>
         mermaid.initialize({ startOnLoad: true });
     </script>

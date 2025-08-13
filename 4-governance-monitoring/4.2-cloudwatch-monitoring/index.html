@@ -12,21 +12,21 @@
     <title>CloudWatch Monitoring :: Data Catalog Automation with AWS Glue &amp; ML</title>
 
     
-    <link href="/css/nucleus.css?1755107231" rel="stylesheet">
-    <link href="/css/fontawesome-all.min.css?1755107231" rel="stylesheet">
-    <link href="/css/hybrid.css?1755107231" rel="stylesheet">
-    <link href="/css/featherlight.min.css?1755107231" rel="stylesheet">
-    <link href="/css/perfect-scrollbar.min.css?1755107231" rel="stylesheet">
-    <link href="/css/auto-complete.css?1755107231" rel="stylesheet">
-    <link href="/css/atom-one-dark-reasonable.css?1755107231" rel="stylesheet">
-    <link href="/css/theme.css?1755107231" rel="stylesheet">
-    <link href="/css/hugo-theme.css?1755107231" rel="stylesheet">
+    <link href="/css/nucleus.css?1755123036" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1755123036" rel="stylesheet">
+    <link href="/css/hybrid.css?1755123036" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1755123036" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1755123036" rel="stylesheet">
+    <link href="/css/auto-complete.css?1755123036" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1755123036" rel="stylesheet">
+    <link href="/css/theme.css?1755123036" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1755123036" rel="stylesheet">
     
-    <link href="/css/theme-workshop.css?1755107231" rel="stylesheet">
+    <link href="/css/theme-workshop.css?1755123036" rel="stylesheet">
     
-    <link href="/css/fix-alignment.css?1755107231" rel="stylesheet">
+    <link href="/css/fix-alignment.css?1755123036" rel="stylesheet">
 
-    <script src="/js/jquery-3.3.1.min.js?1755107231"></script>
+    <script src="/js/jquery-3.3.1.min.js?1755123036"></script>
 
     <style>
       :root #header + #content > #left > #rlblock_left{
@@ -57,14 +57,14 @@
     <span data-search-clear=""><i class="fas fa-times"></i></span>
 </div>
 
-<script type="text/javascript" src="/js/lunr.min.js?1755107231"></script>
-<script type="text/javascript" src="/js/auto-complete.js?1755107231"></script>
+<script type="text/javascript" src="/js/lunr.min.js?1755123036"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1755123036"></script>
 <script type="text/javascript">
     
         var baseurl = "\/";
     
 </script>
-<script type="text/javascript" src="/js/search.js?1755107231"></script>
+<script type="text/javascript" src="/js/search.js?1755123036"></script>
 
     
   </div>
@@ -706,9 +706,10 @@
     <div class="wrapper">
 <nav id="TableOfContents">
   <ul>
-    <li><a href="#content">Content</a></li>
-    <li><a href="#step-1-create-cloudwatch-dashboard">Step 1: Create CloudWatch Dashboard</a></li>
-    <li><a href="#step-2-add-glue-metrics-widgets">Step 2: Add Glue Metrics Widgets</a></li>
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#step-1-access-cloudwatch-console">Step 1: Access CloudWatch Console</a></li>
+    <li><a href="#step-2-create-comprehensive-monitoring-dashboard">Step 2: Create Comprehensive Monitoring Dashboard</a></li>
+    <li><a href="#step-3-add-aws-glue-monitoring-widgets">Step 3: Add AWS Glue Monitoring Widgets</a></li>
     <li><a href="#step-3-add-lambda-metrics">Step 3: Add Lambda Metrics</a></li>
     <li><a href="#step-4-add-s3-metrics">Step 4: Add S3 Metrics</a></li>
     <li><a href="#step-5-add-sagemaker-metrics">Step 5: Add SageMaker Metrics</a></li>
@@ -742,57 +743,117 @@
 
 
 
-	<h2 id="content">Content</h2>
-<p>In this step, we will set up comprehensive monitoring and alerting for our Data Catalog automation system using Amazon CloudWatch.</p>
-<h2 id="step-1-create-cloudwatch-dashboard">Step 1: Create CloudWatch Dashboard</h2>
+	<h2 id="overview">Overview</h2>
+<p>In this section, we will set up comprehensive monitoring and alerting for our Data Catalog automation system using Amazon CloudWatch. This includes creating dashboards, setting up alarms, and implementing automated notifications for system health and performance.</p>
+<h2 id="step-1-access-cloudwatch-console">Step 1: Access CloudWatch Console</h2>
+<p>Navigate to Amazon CloudWatch to begin setting up monitoring.</p>
+<p><strong>Access CloudWatch:</strong></p>
+<ol>
+<li><strong>Open AWS Console</strong></li>
+<li><strong>Search for &ldquo;CloudWatch&rdquo;</strong> in the services search bar</li>
+<li><strong>Click on &ldquo;CloudWatch&rdquo;</strong> to open the monitoring service</li>
+<li><strong>Review the CloudWatch overview</strong> to understand current metrics</li>
+</ol>
+<h2 id="step-2-create-comprehensive-monitoring-dashboard">Step 2: Create Comprehensive Monitoring Dashboard</h2>
+<p>Set up a centralized dashboard for monitoring all Data Catalog components.</p>
+<p><strong>Dashboard Creation:</strong></p>
 <ol>
 <li>
-<p><strong>Navigate to CloudWatch Console</strong></p>
+<p><strong>Navigate to Dashboards</strong>:</p>
 <ul>
-<li>Open Amazon CloudWatch Console</li>
-<li>Click <strong>&ldquo;Dashboards&rdquo;</strong> in left sidebar</li>
-<li>Click <strong>&ldquo;Create dashboard&rdquo;</strong></li>
+<li>In the left sidebar, click &ldquo;Dashboards&rdquo;</li>
+<li>Click &ldquo;Create dashboard&rdquo;</li>
 </ul>
 </li>
 <li>
-<p><strong>Configure Dashboard</strong></p>
+<p><strong>Configure Main Dashboard</strong>:</p>
 <ul>
-<li><strong>Dashboard name</strong>: <code>DataCatalogMonitoring</code></li>
-<li><strong>Description</strong>: <code>Monitoring dashboard for Data Catalog automation</code></li>
-<li>Click <strong>&ldquo;Create dashboard&rdquo;</strong></li>
+<li><strong>Dashboard name</strong>: <code>DataCatalogWorkshopMonitoring</code></li>
+<li><strong>Description</strong>: <code>Comprehensive monitoring for Data Catalog automation workshop</code></li>
+<li>Click &ldquo;Create dashboard&rdquo;</li>
+</ul>
+</li>
+<li>
+<p><strong>Dashboard Layout Planning</strong>:</p>
+<ul>
+<li><strong>Top Row</strong>: Overall system health metrics</li>
+<li><strong>Second Row</strong>: AWS Glue crawler and job metrics</li>
+<li><strong>Third Row</strong>: Lambda function performance</li>
+<li><strong>Fourth Row</strong>: S3 and data quality metrics</li>
+<li><strong>Bottom Row</strong>: Cost and resource utilization</li>
 </ul>
 </li>
 </ol>
-<h2 id="step-2-add-glue-metrics-widgets">Step 2: Add Glue Metrics Widgets</h2>
+<h2 id="step-3-add-aws-glue-monitoring-widgets">Step 3: Add AWS Glue Monitoring Widgets</h2>
+<p>Create widgets to monitor AWS Glue crawler and job performance.</p>
+<p><strong>Glue Crawler Monitoring:</strong></p>
 <ol>
 <li>
-<p><strong>Add Glue Crawler Metrics</strong></p>
+<p><strong>Add Glue Crawler Activity Widget</strong>:</p>
 <ul>
-<li>Click <strong>&ldquo;Add widget&rdquo;</strong></li>
-<li>Select <strong>&ldquo;Line&rdquo;</strong> chart</li>
-<li><strong>Metrics</strong>:
+<li>Click &ldquo;Add widget&rdquo; in your dashboard</li>
+<li>Select &ldquo;Line&rdquo; chart type</li>
+<li><strong>Widget configuration</strong>:
 <ul>
-<li><code>AWS/Glue</code> → <code>glue.crawler.objectsAdded</code></li>
-<li><code>AWS/Glue</code> → <code>glue.crawler.objectsDeleted</code></li>
-<li><code>AWS/Glue</code> → <code>glue.crawler.tablesCreated</code></li>
+<li><strong>Metrics namespace</strong>: <code>AWS/Glue</code></li>
+<li><strong>Metrics to add</strong>:
+<ul>
+<li><code>glue.crawler.objectsAdded</code> - New objects discovered</li>
+<li><code>glue.crawler.objectsDeleted</code> - Objects removed</li>
+<li><code>glue.crawler.tablesCreated</code> - New tables created</li>
+<li><code>glue.crawler.tablesUpdated</code> - Tables modified</li>
+<li><code>glue.crawler.tablesDeleted</code> - Tables removed</li>
 </ul>
 </li>
 <li><strong>Period</strong>: 5 minutes</li>
-<li><strong>Title</strong>: <code>Glue Crawler Activity</code></li>
+<li><strong>Statistic</strong>: Sum</li>
+<li><strong>Title</strong>: <code>Glue Crawler Discovery Activity</code></li>
+</ul>
+</li>
 </ul>
 </li>
 <li>
-<p><strong>Add Glue Job Metrics</strong></p>
+<p><strong>Add Glue Crawler Success/Failure Widget</strong>:</p>
 <ul>
-<li>Add another widget</li>
+<li>Add another line chart widget</li>
+<li><strong>Metrics</strong>:
+<ul>
+<li><code>AWS/Glue</code> → <code>glue.crawler.success</code> - Successful crawler runs</li>
+<li><code>AWS/Glue</code> → <code>glue.crawler.failure</code> - Failed crawler runs</li>
+</ul>
+</li>
+<li><strong>Title</strong>: <code>Glue Crawler Success Rate</code></li>
+<li><strong>Y-axis</strong>: Set minimum to 0</li>
+</ul>
+</li>
+</ol>
+<p><strong>Glue ETL Job Monitoring:</strong></p>
+<ol start="3">
+<li>
+<p><strong>Add Glue Job Performance Widget</strong>:</p>
+<ul>
+<li>Add new line chart widget</li>
 <li><strong>Metrics</strong>:
 <ul>
 <li><code>AWS/Glue</code> → <code>glue.driver.aggregate.numCompletedTasks</code></li>
 <li><code>AWS/Glue</code> → <code>glue.driver.aggregate.numFailedTasks</code></li>
-<li><code>AWS/Glue</code> → <code>glue.ALL.jvm.heap.usage</code></li>
+<li><code>AWS/Glue</code> → <code>glue.driver.aggregate.numKilledTasks</code></li>
 </ul>
 </li>
-<li><strong>Title</strong>: <code>Glue Job Performance</code></li>
+<li><strong>Title</strong>: <code>Glue ETL Job Task Status</code></li>
+</ul>
+</li>
+<li>
+<p><strong>Add Glue Job Resource Usage Widget</strong>:</p>
+<ul>
+<li>Add line chart widget</li>
+<li><strong>Metrics</strong>:
+<ul>
+<li><code>AWS/Glue</code> → <code>glue.ALL.jvm.heap.usage</code> - Memory usage</li>
+<li><code>AWS/Glue</code> → <code>glue.driver.BlockManager.disk.diskSpaceUsed_MB</code> - Disk usage</li>
+</ul>
+</li>
+<li><strong>Title</strong>: <code>Glue Job Resource Utilization</code></li>
 </ul>
 </li>
 </ol>
@@ -1350,19 +1411,19 @@
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="/js/clipboard.min.js?1755107231"></script>
-    <script src="/js/perfect-scrollbar.min.js?1755107231"></script>
-    <script src="/js/perfect-scrollbar.jquery.min.js?1755107231"></script>
-    <script src="/js/jquery.sticky.js?1755107231"></script>
-    <script src="/js/featherlight.min.js?1755107231"></script>
-    <script src="/js/highlight.pack.js?1755107231"></script>
+    <script src="/js/clipboard.min.js?1755123036"></script>
+    <script src="/js/perfect-scrollbar.min.js?1755123036"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1755123036"></script>
+    <script src="/js/jquery.sticky.js?1755123036"></script>
+    <script src="/js/featherlight.min.js?1755123036"></script>
+    <script src="/js/highlight.pack.js?1755123036"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="/js/modernizr.custom-3.6.0.js?1755107231"></script>
-    <script src="/js/learn.js?1755107231"></script>
-    <script src="/js/hugo-learn.js?1755107231"></script>
+    <script src="/js/modernizr.custom-3.6.0.js?1755123036"></script>
+    <script src="/js/learn.js?1755123036"></script>
+    <script src="/js/hugo-learn.js?1755123036"></script>
 
-    <link href="/mermaid/mermaid.css?1755107231" rel="stylesheet" />
-    <script src="/mermaid/mermaid.js?1755107231"></script>
+    <link href="/mermaid/mermaid.css?1755123036" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1755123036"></script>
     <script>
         mermaid.initialize({ startOnLoad: true });
     </script>

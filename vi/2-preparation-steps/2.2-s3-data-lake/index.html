@@ -12,21 +12,21 @@
     <title>Thiết Lập S3 Data Lake :: Tự động hóa Data Catalog với AWS Glue &amp; ML</title>
 
     
-    <link href="/css/nucleus.css?1755107231" rel="stylesheet">
-    <link href="/css/fontawesome-all.min.css?1755107231" rel="stylesheet">
-    <link href="/css/hybrid.css?1755107231" rel="stylesheet">
-    <link href="/css/featherlight.min.css?1755107231" rel="stylesheet">
-    <link href="/css/perfect-scrollbar.min.css?1755107231" rel="stylesheet">
-    <link href="/css/auto-complete.css?1755107231" rel="stylesheet">
-    <link href="/css/atom-one-dark-reasonable.css?1755107231" rel="stylesheet">
-    <link href="/css/theme.css?1755107231" rel="stylesheet">
-    <link href="/css/hugo-theme.css?1755107231" rel="stylesheet">
+    <link href="/css/nucleus.css?1755123036" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1755123036" rel="stylesheet">
+    <link href="/css/hybrid.css?1755123036" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1755123036" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1755123036" rel="stylesheet">
+    <link href="/css/auto-complete.css?1755123036" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1755123036" rel="stylesheet">
+    <link href="/css/theme.css?1755123036" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1755123036" rel="stylesheet">
     
-    <link href="/css/theme-workshop.css?1755107231" rel="stylesheet">
+    <link href="/css/theme-workshop.css?1755123036" rel="stylesheet">
     
-    <link href="/css/fix-alignment.css?1755107231" rel="stylesheet">
+    <link href="/css/fix-alignment.css?1755123036" rel="stylesheet">
 
-    <script src="/js/jquery-3.3.1.min.js?1755107231"></script>
+    <script src="/js/jquery-3.3.1.min.js?1755123036"></script>
 
     <style>
       :root #header + #content > #left > #rlblock_left{
@@ -57,14 +57,14 @@
     <span data-search-clear=""><i class="fas fa-times"></i></span>
 </div>
 
-<script type="text/javascript" src="/js/lunr.min.js?1755107231"></script>
-<script type="text/javascript" src="/js/auto-complete.js?1755107231"></script>
+<script type="text/javascript" src="/js/lunr.min.js?1755123036"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1755123036"></script>
 <script type="text/javascript">
     
         var baseurl = "\/\/vi";
     
 </script>
-<script type="text/javascript" src="/js/search.js?1755107231"></script>
+<script type="text/javascript" src="/js/search.js?1755123036"></script>
 
     
   </div>
@@ -558,13 +558,13 @@
  
   
     
-    <li data-nav-id="/vi/5-cleanup/" title="Cleanup" class="dd-item 
+    <li data-nav-id="/vi/5-cleanup/" title="Dọn dẹp tài nguyên" class="dd-item 
         
         
         
         ">
       <a href="/vi/5-cleanup/">
-           <b> 5. </b> Cleanup
+           <b> 5. </b> Dọn dẹp tài nguyên
           
             <i class="fas fa-check read-icon"></i>
           
@@ -706,11 +706,14 @@
     <div class="wrapper">
 <nav id="TableOfContents">
   <ul>
-    <li><a href="#nội-dung">Nội Dung</a></li>
-    <li><a href="#bước-1-tạo-raw-data-bucket">Bước 1: Tạo Raw Data Bucket</a></li>
-    <li><a href="#bước-2-tạo-processed-data-bucket">Bước 2: Tạo Processed Data Bucket</a></li>
-    <li><a href="#bước-3-tạo-scripts-bucket">Bước 3: Tạo Scripts Bucket</a></li>
+    <li><a href="#tổng-quan">Tổng Quan</a></li>
+    <li><a href="#bước-1-truy-cập-dịch-vụ-s3">Bước 1: Truy Cập Dịch Vụ S3</a></li>
+    <li><a href="#bước-2-tạo-s3-bucket">Bước 2: Tạo S3 Bucket</a></li>
+    <li><a href="#bước-3-cấu-hình-tên-bucket-và-region">Bước 3: Cấu Hình Tên Bucket và Region</a></li>
+    <li><a href="#bước-4-cấu-hình-thiết-lập-bucket">Bước 4: Cấu Hình Thiết Lập Bucket</a></li>
+    <li><a href="#bước-5-xem-lại-và-tạo">Bước 5: Xem Lại và Tạo</a></li>
     <li><a href="#xác-minh">Xác Minh</a></li>
+    <li><a href="#các-bước-tiếp-theo">Các Bước Tiếp Theo</a></li>
   </ul>
 </nav>
     </div>
@@ -736,65 +739,61 @@
 
 
 
-	<h2 id="nội-dung">Nội Dung</h2>
-<p>Trong bước này, chúng ta sẽ tạo và cấu hình các S3 buckets để làm nền tảng data lake cho kiến trúc tự động hóa Data Catalog.</p>
-<h2 id="bước-1-tạo-raw-data-bucket">Bước 1: Tạo Raw Data Bucket</h2>
-<ol>
-<li>
-<p><strong>Truy cập S3 Console</strong></p>
+	<h2 id="tổng-quan">Tổng Quan</h2>
+<p>Trong phần này, chúng ta sẽ tạo và cấu hình một S3 bucket để làm data lake cho workshop. S3 sẽ lưu trữ các dataset mẫu và làm nền tảng cho data catalog của chúng ta.</p>
+<p>Amazon S3 (Simple Storage Service) sẽ đóng vai trò là data lake, cung cấp:</p>
 <ul>
-<li>Mở AWS Management Console: <code>https://console.aws.amazon.com/s3/</code></li>
-<li>Click nút <strong>&ldquo;Create bucket&rdquo;</strong></li>
+<li><strong>Lưu trữ có thể mở rộng</strong> cho dữ liệu có cấu trúc và không có cấu trúc</li>
+<li><strong>Lưu trữ tiết kiệm chi phí</strong> với nhiều lớp lưu trữ khác nhau</li>
+<li><strong>Tích hợp</strong> với AWS Glue để tạo data catalog</li>
+<li><strong>Tính năng bảo mật</strong> cho quản trị dữ liệu</li>
 </ul>
-</li>
-<li>
-<p><strong>Cấu hình Bucket Settings</strong></p>
+<h2 id="bước-1-truy-cập-dịch-vụ-s3">Bước 1: Truy Cập Dịch Vụ S3</h2>
+<p>Đầu tiên, điều hướng đến dịch vụ S3 trong AWS Console.</p>
+<p><img src="/images/2-setup/2.2-s3-data-lake/s3.png" alt="Dịch vụ S3"></p>
+<h2 id="bước-2-tạo-s3-bucket">Bước 2: Tạo S3 Bucket</h2>
+<p>Click vào &ldquo;Create bucket&rdquo; để bắt đầu tạo data lake bucket.</p>
+<p><img src="/images/2-setup/2.2-s3-data-lake/Create%20S3.png" alt="Tạo S3 Bucket"></p>
+<h2 id="bước-3-cấu-hình-tên-bucket-và-region">Bước 3: Cấu Hình Tên Bucket và Region</h2>
+<p>Cấu hình bucket với các thiết lập phù hợp cho workshop:</p>
 <ul>
-<li><strong>Tên bucket</strong>: <code>glue-datacatalog-raw-data-[YOUR-ACCOUNT-ID]</code></li>
-<li><strong>Region</strong>: Chọn region ưa thích (ví dụ: us-east-1)</li>
+<li><strong>Tên bucket</strong>: Chọn tên duy nhất (ví dụ: <code>ten-ban-data-lake-workshop</code>)</li>
+<li><strong>Region</strong>: Chọn AWS region ưa thích</li>
 <li><strong>Object Ownership</strong>: ACLs disabled (khuyến nghị)</li>
-<li><strong>Block Public Access</strong>: Giữ tất cả settings được bật</li>
-<li><strong>Bucket Versioning</strong>: Bật</li>
-<li><strong>Default encryption</strong>: Server-side encryption với Amazon S3 managed keys (SSE-S3)</li>
 </ul>
-</li>
-<li>
-<p><strong>Tạo Bucket</strong></p>
+<p><img src="/images/2-setup/2.2-s3-data-lake/qqq1.png" alt="Cấu hình Bucket 1"></p>
+<h2 id="bước-4-cấu-hình-thiết-lập-bucket">Bước 4: Cấu Hình Thiết Lập Bucket</h2>
+<p>Thiết lập các thuộc tính và quyền bổ sung cho bucket:</p>
 <ul>
-<li>Xem lại settings</li>
-<li>Click <strong>&ldquo;Create bucket&rdquo;</strong></li>
+<li><strong>Block Public Access</strong>: Giữ tất cả thiết lập được bật để bảo mật</li>
+<li><strong>Bucket Versioning</strong>: Bật để bảo vệ dữ liệu</li>
+<li><strong>Default encryption</strong>: Bật mã hóa phía server</li>
 </ul>
-</li>
-</ol>
-<h2 id="bước-2-tạo-processed-data-bucket">Bước 2: Tạo Processed Data Bucket</h2>
-<ol>
-<li><strong>Tạo Bucket Thứ Hai</strong>
-<ul>
-<li>Click <strong>&ldquo;Create bucket&rdquo;</strong> lần nữa</li>
-<li><strong>Tên bucket</strong>: <code>glue-datacatalog-processed-data-[YOUR-ACCOUNT-ID]</code></li>
-<li>Sử dụng cùng settings như raw data bucket</li>
-</ul>
-</li>
-</ol>
-<h2 id="bước-3-tạo-scripts-bucket">Bước 3: Tạo Scripts Bucket</h2>
-<ol>
-<li><strong>Tạo Bucket Thứ Ba</strong>
-<ul>
-<li>Click <strong>&ldquo;Create bucket&rdquo;</strong> lần nữa</li>
-<li><strong>Tên bucket</strong>: <code>glue-datacatalog-scripts-[YOUR-ACCOUNT-ID]</code></li>
-<li>Sử dụng cùng settings như các bucket trước</li>
-</ul>
-</li>
-</ol>
+<p><img src="/images/2-setup/2.2-s3-data-lake/qqq2.png" alt="Cấu hình Bucket 2"></p>
+<h2 id="bước-5-xem-lại-và-tạo">Bước 5: Xem Lại và Tạo</h2>
+<p>Xem lại tất cả thiết lập và tạo bucket:</p>
+<p><img src="/images/2-setup/2.2-s3-data-lake/qqq3.png" alt="Cấu hình Bucket 3"></p>
 <h2 id="xác-minh">Xác Minh</h2>
-<p><strong>Xác nhận tất cả 3 buckets đã được tạo:</strong></p>
+<p>Sau khi tạo thành công, xác minh rằng S3 bucket đã sẵn sàng:</p>
 <ul>
-<li>✅ glue-datacatalog-raw-data-[YOUR-ACCOUNT-ID]</li>
-<li>✅ glue-datacatalog-processed-data-[YOUR-ACCOUNT-ID]</li>
-<li>✅ glue-datacatalog-scripts-[YOUR-ACCOUNT-ID]</li>
+<li>✅ Bucket được tạo với tên duy nhất</li>
+<li>✅ Region phù hợp được chọn</li>
+<li>✅ Thiết lập bảo mật được cấu hình</li>
+<li>✅ Mã hóa được bật</li>
+</ul>
+<h2 id="các-bước-tiếp-theo">Các Bước Tiếp Theo</h2>
+<p>Sau khi S3 bucket được tạo, bạn sẽ:</p>
+<ul>
+<li>Upload các file dữ liệu mẫu trong phần tiếp theo</li>
+<li>Cấu hình bucket policies cho Glue access</li>
+<li>Thiết lập cấu trúc thư mục để tổ chức dữ liệu</li>
 </ul>
 
-<div class="notices tip" ><p>Thay thế <code>[YOUR-ACCOUNT-ID]</code> bằng AWS Account ID của bạn để đảm bảo tên bucket là duy nhất toàn cầu.</p>
+<div class="notices tip" ><p><strong>Thực Hành Tốt</strong>: Sử dụng quy ước đặt tên nhất quán cho S3 bucket bao gồm tên tổ chức và mục đích để đảm bảo tính duy nhất toàn cầu.</p>
+</div>
+
+
+<div class="notices info" ><p><strong>Lưu Ý Bảo Mật</strong>: Luôn giữ &ldquo;Block Public Access&rdquo; được bật trừ khi bạn cần truy cập công khai cho trường hợp sử dụng cụ thể.</p>
 </div>
 
 
@@ -1143,19 +1142,19 @@
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="/js/clipboard.min.js?1755107231"></script>
-    <script src="/js/perfect-scrollbar.min.js?1755107231"></script>
-    <script src="/js/perfect-scrollbar.jquery.min.js?1755107231"></script>
-    <script src="/js/jquery.sticky.js?1755107231"></script>
-    <script src="/js/featherlight.min.js?1755107231"></script>
-    <script src="/js/highlight.pack.js?1755107231"></script>
+    <script src="/js/clipboard.min.js?1755123036"></script>
+    <script src="/js/perfect-scrollbar.min.js?1755123036"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1755123036"></script>
+    <script src="/js/jquery.sticky.js?1755123036"></script>
+    <script src="/js/featherlight.min.js?1755123036"></script>
+    <script src="/js/highlight.pack.js?1755123036"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="/js/modernizr.custom-3.6.0.js?1755107231"></script>
-    <script src="/js/learn.js?1755107231"></script>
-    <script src="/js/hugo-learn.js?1755107231"></script>
+    <script src="/js/modernizr.custom-3.6.0.js?1755123036"></script>
+    <script src="/js/learn.js?1755123036"></script>
+    <script src="/js/hugo-learn.js?1755123036"></script>
 
-    <link href="/mermaid/mermaid.css?1755107231" rel="stylesheet" />
-    <script src="/mermaid/mermaid.js?1755107231"></script>
+    <link href="/mermaid/mermaid.css?1755123036" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1755123036"></script>
     <script>
         mermaid.initialize({ startOnLoad: true });
     </script>

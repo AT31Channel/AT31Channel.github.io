@@ -12,21 +12,21 @@
     <title>Lake Formation Policies :: Data Catalog Automation with AWS Glue &amp; ML</title>
 
     
-    <link href="/css/nucleus.css?1755107231" rel="stylesheet">
-    <link href="/css/fontawesome-all.min.css?1755107231" rel="stylesheet">
-    <link href="/css/hybrid.css?1755107231" rel="stylesheet">
-    <link href="/css/featherlight.min.css?1755107231" rel="stylesheet">
-    <link href="/css/perfect-scrollbar.min.css?1755107231" rel="stylesheet">
-    <link href="/css/auto-complete.css?1755107231" rel="stylesheet">
-    <link href="/css/atom-one-dark-reasonable.css?1755107231" rel="stylesheet">
-    <link href="/css/theme.css?1755107231" rel="stylesheet">
-    <link href="/css/hugo-theme.css?1755107231" rel="stylesheet">
+    <link href="/css/nucleus.css?1755123036" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1755123036" rel="stylesheet">
+    <link href="/css/hybrid.css?1755123036" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1755123036" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1755123036" rel="stylesheet">
+    <link href="/css/auto-complete.css?1755123036" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1755123036" rel="stylesheet">
+    <link href="/css/theme.css?1755123036" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1755123036" rel="stylesheet">
     
-    <link href="/css/theme-workshop.css?1755107231" rel="stylesheet">
+    <link href="/css/theme-workshop.css?1755123036" rel="stylesheet">
     
-    <link href="/css/fix-alignment.css?1755107231" rel="stylesheet">
+    <link href="/css/fix-alignment.css?1755123036" rel="stylesheet">
 
-    <script src="/js/jquery-3.3.1.min.js?1755107231"></script>
+    <script src="/js/jquery-3.3.1.min.js?1755123036"></script>
 
     <style>
       :root #header + #content > #left > #rlblock_left{
@@ -57,14 +57,14 @@
     <span data-search-clear=""><i class="fas fa-times"></i></span>
 </div>
 
-<script type="text/javascript" src="/js/lunr.min.js?1755107231"></script>
-<script type="text/javascript" src="/js/auto-complete.js?1755107231"></script>
+<script type="text/javascript" src="/js/lunr.min.js?1755123036"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1755123036"></script>
 <script type="text/javascript">
     
         var baseurl = "\/";
     
 </script>
-<script type="text/javascript" src="/js/search.js?1755107231"></script>
+<script type="text/javascript" src="/js/search.js?1755123036"></script>
 
     
   </div>
@@ -706,10 +706,13 @@
     <div class="wrapper">
 <nav id="TableOfContents">
   <ul>
-    <li><a href="#content">Content</a></li>
-    <li><a href="#step-1-enable-lake-formation">Step 1: Enable Lake Formation</a></li>
-    <li><a href="#step-2-configure-database-permissions">Step 2: Configure Database Permissions</a></li>
-    <li><a href="#step-3-configure-table-level-permissions">Step 3: Configure Table-Level Permissions</a></li>
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#step-1-access-aws-lake-formation-console">Step 1: Access AWS Lake Formation Console</a></li>
+    <li><a href="#step-2-configure-lake-formation-settings">Step 2: Configure Lake Formation Settings</a></li>
+    <li><a href="#step-3-register-s3-data-lake-locations">Step 3: Register S3 Data Lake Locations</a></li>
+    <li><a href="#step-4-configure-database-level-permissions">Step 4: Configure Database-Level Permissions</a></li>
+    <li><a href="#step-5-configure-table-level-permissions">Step 5: Configure Table-Level Permissions</a></li>
+    <li><a href="#step-6-implement-column-level-security">Step 6: Implement Column-Level Security</a></li>
     <li><a href="#step-4-implement-column-level-security">Step 4: Implement Column-Level Security</a></li>
     <li><a href="#step-5-configure-row-level-security">Step 5: Configure Row-Level Security</a></li>
     <li><a href="#step-6-set-up-data-location-permissions">Step 6: Set Up Data Location Permissions</a></li>
@@ -742,85 +745,247 @@
 
 
 
-	<h2 id="content">Content</h2>
-<p>In this step, we will configure AWS Lake Formation to implement fine-grained access control and data governance policies for our data catalog.</p>
-<h2 id="step-1-enable-lake-formation">Step 1: Enable Lake Formation</h2>
+	<h2 id="overview">Overview</h2>
+<p>In this section, we will configure AWS Lake Formation to implement comprehensive data governance and fine-grained access control policies for our data catalog. This includes setting up database and table permissions, implementing column and row-level security, and creating tag-based access controls.</p>
+<h2 id="step-1-access-aws-lake-formation-console">Step 1: Access AWS Lake Formation Console</h2>
+<p>Navigate to AWS Lake Formation service to begin setting up data governance.</p>
+<p><strong>Access Lake Formation:</strong></p>
+<ol>
+<li><strong>Open AWS Console</strong></li>
+<li><strong>Search for &ldquo;Lake Formation&rdquo;</strong> in the services search bar</li>
+<li><strong>Click on &ldquo;AWS Lake Formation&rdquo;</strong> to open the service console</li>
+<li><strong>Review the Lake Formation dashboard</strong> to understand current configuration</li>
+</ol>
+<h2 id="step-2-configure-lake-formation-settings">Step 2: Configure Lake Formation Settings</h2>
+<p>Set up the foundational configuration for Lake Formation.</p>
+<p><strong>Initial Configuration:</strong></p>
 <ol>
 <li>
-<p><strong>Navigate to Lake Formation Console</strong></p>
+<p><strong>Navigate to Administrative roles and tasks</strong>:</p>
 <ul>
-<li>Open AWS Lake Formation Console</li>
-<li>Click <strong>&ldquo;Getting started&rdquo;</strong></li>
+<li>In the left sidebar, click on &ldquo;Administrative roles and tasks&rdquo;</li>
+<li>Review current data lake administrators</li>
 </ul>
 </li>
 <li>
-<p><strong>Configure Data Lake Administrator</strong></p>
+<p><strong>Add Data Lake Administrators</strong>:</p>
 <ul>
-<li><strong>Add administrators</strong>: Your AWS user/role</li>
-<li><strong>Create service role</strong>: Use <code>LakeFormationServiceRole</code></li>
-<li>Click <strong>&ldquo;Save&rdquo;</strong></li>
+<li>Click &ldquo;Add administrators&rdquo;</li>
+<li><strong>Select your current IAM user</strong> or the workshop role you&rsquo;re using</li>
+<li><strong>Add the following administrators</strong>:
+<ul>
+<li>Your current AWS user account</li>
+<li><code>LambdaWorkshopRole</code> (if created in previous steps)</li>
+<li><code>GlueServiceRole</code> (if created in previous steps)</li>
+</ul>
+</li>
+<li>Click &ldquo;Save&rdquo; to confirm</li>
 </ul>
 </li>
 <li>
-<p><strong>Register S3 Locations</strong></p>
+<p><strong>Configure Default Database and Table Permissions</strong>:</p>
 <ul>
-<li>Click <strong>&ldquo;Data lake locations&rdquo;</strong></li>
-<li>Click <strong>&ldquo;Register location&rdquo;</strong></li>
-<li><strong>S3 path</strong>: <code>s3://glue-datacatalog-raw-data-[YOUR-ACCOUNT-ID]/</code></li>
-<li><strong>IAM role</strong>: <code>LakeFormationServiceRole</code></li>
-<li>Click <strong>&ldquo;Register location&rdquo;</strong></li>
+<li>Navigate to &ldquo;Database and table permissions&rdquo;</li>
+<li><strong>Review default permissions</strong>: By default, IAM principals have full access</li>
+<li><strong>Important</strong>: Lake Formation permissions will override IAM permissions once enabled</li>
 </ul>
 </li>
 </ol>
-<h2 id="step-2-configure-database-permissions">Step 2: Configure Database Permissions</h2>
+<h2 id="step-3-register-s3-data-lake-locations">Step 3: Register S3 Data Lake Locations</h2>
+<p>Register your S3 buckets as data lake locations for governance.</p>
+<p><strong>Register Data Lake Locations:</strong></p>
 <ol>
 <li>
-<p><strong>Navigate to Databases</strong></p>
+<p><strong>Navigate to Data lake locations</strong>:</p>
 <ul>
-<li>Click <strong>&ldquo;Databases&rdquo;</strong> in left sidebar</li>
-<li>Select <code>datacatalog_workshop_db</code></li>
+<li>In the left sidebar, click &ldquo;Data lake locations&rdquo;</li>
+<li>Click &ldquo;Register location&rdquo;</li>
 </ul>
 </li>
 <li>
-<p><strong>Grant Database Permissions</strong></p>
+<p><strong>Register Workshop Data Bucket</strong>:</p>
 <ul>
-<li>Click <strong>&ldquo;Actions&rdquo;</strong> → <strong>&ldquo;Grant&rdquo;</strong></li>
-<li><strong>Principals</strong>: Select IAM users/roles</li>
+<li><strong>Amazon S3 path</strong>: <code>s3://music-data-lake-workshop/</code></li>
+<li><strong>IAM role</strong>: Select <code>LambdaWorkshopRole</code> or create a new service role</li>
+<li><strong>Description</strong>: &ldquo;Workshop music data lake location&rdquo;</li>
+<li>Click &ldquo;Register location&rdquo;</li>
+</ul>
+</li>
+<li>
+<p><strong>Register Additional Locations</strong> (if applicable):</p>
+<ul>
+<li><strong>Raw data location</strong>: <code>s3://music-data-lake-workshop/raw-data/</code></li>
+<li><strong>Processed data location</strong>: <code>s3://music-data-lake-workshop/processed-data/</code></li>
+<li><strong>ML models location</strong>: <code>s3://music-data-lake-workshop/ml-models/</code></li>
+</ul>
+</li>
+<li>
+<p><strong>Verify Registration</strong>:</p>
+<ul>
+<li>Confirm all locations appear in the &ldquo;Data lake locations&rdquo; list</li>
+<li>Check that the status shows &ldquo;Active&rdquo; for each location</li>
+</ul>
+</li>
+</ol>
+<h2 id="step-4-configure-database-level-permissions">Step 4: Configure Database-Level Permissions</h2>
+<p>Set up permissions for databases in your data catalog.</p>
+<p><strong>Database Permission Configuration:</strong></p>
+<ol>
+<li>
+<p><strong>Navigate to Databases</strong>:</p>
+<ul>
+<li>In the left sidebar, click &ldquo;Databases&rdquo;</li>
+<li>You should see your workshop database: <code>music_data_db</code></li>
+<li>Click on the database name to view details</li>
+</ul>
+</li>
+<li>
+<p><strong>Grant Database Permissions</strong>:</p>
+<ul>
+<li>Click &ldquo;Actions&rdquo; → &ldquo;Grant&rdquo;</li>
+<li><strong>Principals</strong>: Select the IAM users/roles that need access:
+<ul>
+<li>Your current user</li>
+<li><code>LambdaWorkshopRole</code></li>
+<li>Any additional workshop participants</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Configure Database Permissions</strong>:</p>
+<ul>
 <li><strong>Database permissions</strong>:
 <ul>
-<li>Describe</li>
-<li>Create table</li>
-<li>Drop</li>
+<li>✅ <strong>Describe</strong>: View database metadata</li>
+<li>✅ <strong>Create table</strong>: Create new tables in the database</li>
+<li>✅ <strong>Alter</strong>: Modify database properties</li>
+<li>✅ <strong>Drop</strong>: Delete the database (use carefully)</li>
 </ul>
 </li>
-<li>Click <strong>&ldquo;Grant&rdquo;</strong></li>
+</ul>
+</li>
+<li>
+<p><strong>Set Grantable Permissions</strong> (optional):</p>
+<ul>
+<li>Check permissions that can be granted to others</li>
+<li>Typically leave unchecked for workshop purposes</li>
+<li>Click &ldquo;Grant&rdquo; to apply permissions</li>
+</ul>
+</li>
+<li>
+<p><strong>Verify Database Access</strong>:</p>
+<ul>
+<li>Navigate back to &ldquo;Databases&rdquo;</li>
+<li>Confirm the database is visible and accessible</li>
+<li>Test database operations with different roles if available</li>
 </ul>
 </li>
 </ol>
-<h2 id="step-3-configure-table-level-permissions">Step 3: Configure Table-Level Permissions</h2>
+<h2 id="step-5-configure-table-level-permissions">Step 5: Configure Table-Level Permissions</h2>
+<p>Set up fine-grained permissions for individual tables.</p>
+<p><strong>Table Permission Configuration:</strong></p>
 <ol>
 <li>
-<p><strong>Navigate to Tables</strong></p>
+<p><strong>Navigate to Tables</strong>:</p>
 <ul>
-<li>Click <strong>&ldquo;Tables&rdquo;</strong> in left sidebar</li>
-<li>Select a table (e.g., <code>customer_customer_info</code>)</li>
+<li>In the left sidebar, click &ldquo;Tables&rdquo;</li>
+<li>Browse tables in your <code>music_data_db</code> database</li>
+<li>Select a table to configure (e.g., <code>customer_info_csv</code>)</li>
 </ul>
 </li>
 <li>
-<p><strong>Grant Table Permissions</strong></p>
+<p><strong>Grant Basic Table Permissions</strong>:</p>
 <ul>
-<li>Click <strong>&ldquo;Actions&rdquo;</strong> → <strong>&ldquo;Grant&rdquo;</strong></li>
-<li><strong>Principals</strong>: Select specific users/roles</li>
-<li><strong>Table permissions</strong>:
-<ul>
-<li>Select</li>
-<li>Insert</li>
-<li>Delete</li>
-<li>Describe</li>
+<li>Click &ldquo;Actions&rdquo; → &ldquo;Grant&rdquo;</li>
+<li><strong>Principals</strong>: Select specific users/roles that need table access</li>
 </ul>
 </li>
-<li><strong>Data permissions</strong>: All columns</li>
-<li>Click <strong>&ldquo;Grant&rdquo;</strong></li>
+<li>
+<p><strong>Configure Table Permissions</strong>:</p>
+<ul>
+<li><strong>Table permissions</strong>:
+<ul>
+<li>✅ <strong>Select</strong>: Query data from the table</li>
+<li>✅ <strong>Insert</strong>: Add new data to the table</li>
+<li>✅ <strong>Delete</strong>: Remove data from the table</li>
+<li>✅ <strong>Describe</strong>: View table metadata and schema</li>
+<li>✅ <strong>Alter</strong>: Modify table structure</li>
+<li>✅ <strong>Drop</strong>: Delete the table (use carefully)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Set Data Permissions</strong>:</p>
+<ul>
+<li><strong>Data location access</strong>: Grant access to underlying S3 data</li>
+<li><strong>Column permissions</strong>:
+<ul>
+<li><strong>All columns</strong>: Grant access to all table columns</li>
+<li><strong>Specific columns</strong>: Select only certain columns (for sensitive data)</li>
+</ul>
+</li>
+<li><strong>Data filters</strong>: Apply row or column filters (covered in next steps)</li>
+</ul>
+</li>
+<li>
+<p><strong>Apply Permissions</strong>:</p>
+<ul>
+<li>Review permission summary</li>
+<li>Click &ldquo;Grant&rdquo; to apply table permissions</li>
+<li>Verify permissions appear in the table&rsquo;s permission list</li>
+</ul>
+</li>
+</ol>
+<h2 id="step-6-implement-column-level-security">Step 6: Implement Column-Level Security</h2>
+<p>Configure column-level access controls for sensitive data.</p>
+<p><strong>Column-Level Security Setup:</strong></p>
+<ol>
+<li>
+<p><strong>Identify Sensitive Columns</strong>:</p>
+<ul>
+<li>Review your tables for PII or sensitive data</li>
+<li>Common sensitive columns: email, phone, address, SSN, credit card numbers</li>
+<li>In our workshop: customer email, phone numbers in customer_info_csv</li>
+</ul>
+</li>
+<li>
+<p><strong>Create Data Filter for Sensitive Data</strong>:</p>
+<ul>
+<li>Navigate to &ldquo;Data filters&rdquo; in the left sidebar</li>
+<li>Click &ldquo;Create data filter&rdquo;</li>
+</ul>
+</li>
+<li>
+<p><strong>Configure PII Data Filter</strong>:</p>
+<ul>
+<li><strong>Data filter name</strong>: <code>pii-customer-data-filter</code></li>
+<li><strong>Target database</strong>: <code>music_data_db</code></li>
+<li><strong>Target table</strong>: <code>customer_info_csv</code></li>
+<li><strong>Column-level access</strong>:
+<ul>
+<li><strong>Include columns</strong>: <code>customer_id</code>, <code>name</code>, <code>age</code>, <code>region</code></li>
+<li><strong>Exclude columns</strong>: <code>email</code>, <code>phone</code> (if present)</li>
+</ul>
+</li>
+<li><strong>Description</strong>: &ldquo;Filter to hide PII data from general users&rdquo;</li>
+</ul>
+</li>
+<li>
+<p><strong>Apply Column Filter to Users</strong>:</p>
+<ul>
+<li><strong>Principals</strong>: Select users who should have restricted access</li>
+<li><strong>Permissions</strong>: Select with data filter applied</li>
+<li>Click &ldquo;Create&rdquo; to implement the filter</li>
+</ul>
+</li>
+<li>
+<p><strong>Test Column-Level Access</strong>:</p>
+<ul>
+<li>Use different IAM roles to query the table</li>
+<li>Verify that restricted users only see allowed columns</li>
+<li>Confirm sensitive columns are hidden from unauthorized users</li>
 </ul>
 </li>
 </ol>
@@ -1400,19 +1565,19 @@
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="/js/clipboard.min.js?1755107231"></script>
-    <script src="/js/perfect-scrollbar.min.js?1755107231"></script>
-    <script src="/js/perfect-scrollbar.jquery.min.js?1755107231"></script>
-    <script src="/js/jquery.sticky.js?1755107231"></script>
-    <script src="/js/featherlight.min.js?1755107231"></script>
-    <script src="/js/highlight.pack.js?1755107231"></script>
+    <script src="/js/clipboard.min.js?1755123036"></script>
+    <script src="/js/perfect-scrollbar.min.js?1755123036"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1755123036"></script>
+    <script src="/js/jquery.sticky.js?1755123036"></script>
+    <script src="/js/featherlight.min.js?1755123036"></script>
+    <script src="/js/highlight.pack.js?1755123036"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="/js/modernizr.custom-3.6.0.js?1755107231"></script>
-    <script src="/js/learn.js?1755107231"></script>
-    <script src="/js/hugo-learn.js?1755107231"></script>
+    <script src="/js/modernizr.custom-3.6.0.js?1755123036"></script>
+    <script src="/js/learn.js?1755123036"></script>
+    <script src="/js/hugo-learn.js?1755123036"></script>
 
-    <link href="/mermaid/mermaid.css?1755107231" rel="stylesheet" />
-    <script src="/mermaid/mermaid.js?1755107231"></script>
+    <link href="/mermaid/mermaid.css?1755123036" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1755123036"></script>
     <script>
         mermaid.initialize({ startOnLoad: true });
     </script>

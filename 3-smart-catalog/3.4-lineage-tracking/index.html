@@ -12,21 +12,21 @@
     <title>Lineage Tracking :: Data Catalog Automation with AWS Glue &amp; ML</title>
 
     
-    <link href="/css/nucleus.css?1755107231" rel="stylesheet">
-    <link href="/css/fontawesome-all.min.css?1755107231" rel="stylesheet">
-    <link href="/css/hybrid.css?1755107231" rel="stylesheet">
-    <link href="/css/featherlight.min.css?1755107231" rel="stylesheet">
-    <link href="/css/perfect-scrollbar.min.css?1755107231" rel="stylesheet">
-    <link href="/css/auto-complete.css?1755107231" rel="stylesheet">
-    <link href="/css/atom-one-dark-reasonable.css?1755107231" rel="stylesheet">
-    <link href="/css/theme.css?1755107231" rel="stylesheet">
-    <link href="/css/hugo-theme.css?1755107231" rel="stylesheet">
+    <link href="/css/nucleus.css?1755123036" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1755123036" rel="stylesheet">
+    <link href="/css/hybrid.css?1755123036" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1755123036" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1755123036" rel="stylesheet">
+    <link href="/css/auto-complete.css?1755123036" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1755123036" rel="stylesheet">
+    <link href="/css/theme.css?1755123036" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1755123036" rel="stylesheet">
     
-    <link href="/css/theme-workshop.css?1755107231" rel="stylesheet">
+    <link href="/css/theme-workshop.css?1755123036" rel="stylesheet">
     
-    <link href="/css/fix-alignment.css?1755107231" rel="stylesheet">
+    <link href="/css/fix-alignment.css?1755123036" rel="stylesheet">
 
-    <script src="/js/jquery-3.3.1.min.js?1755107231"></script>
+    <script src="/js/jquery-3.3.1.min.js?1755123036"></script>
 
     <style>
       :root #header + #content > #left > #rlblock_left{
@@ -57,14 +57,14 @@
     <span data-search-clear=""><i class="fas fa-times"></i></span>
 </div>
 
-<script type="text/javascript" src="/js/lunr.min.js?1755107231"></script>
-<script type="text/javascript" src="/js/auto-complete.js?1755107231"></script>
+<script type="text/javascript" src="/js/lunr.min.js?1755123036"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1755123036"></script>
 <script type="text/javascript">
     
         var baseurl = "\/";
     
 </script>
-<script type="text/javascript" src="/js/search.js?1755107231"></script>
+<script type="text/javascript" src="/js/search.js?1755123036"></script>
 
     
   </div>
@@ -706,14 +706,20 @@
     <div class="wrapper">
 <nav id="TableOfContents">
   <ul>
-    <li><a href="#content">Content</a></li>
-    <li><a href="#step-1-enable-aws-glue-data-lineage">Step 1: Enable AWS Glue Data Lineage</a></li>
-    <li><a href="#step-2-create-etl-job-for-lineage-generation">Step 2: Create ETL Job for Lineage Generation</a></li>
-    <li><a href="#step-3-implement-custom-lineage-tracking">Step 3: Implement Custom Lineage Tracking</a></li>
-    <li><a href="#step-4-create-lineage-visualization">Step 4: Create Lineage Visualization</a></li>
-    <li><a href="#step-5-configure-lineage-monitoring">Step 5: Configure Lineage Monitoring</a></li>
-    <li><a href="#step-6-test-lineage-tracking">Step 6: Test Lineage Tracking</a></li>
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#step-1-verify-classification-results">Step 1: Verify Classification Results</a></li>
+    <li><a href="#step-2-create-etl-job-for-lineage-tracking">Step 2: Create ETL Job for Lineage Tracking</a></li>
+    <li><a href="#step-3-design-data-flow-graph">Step 3: Design Data Flow Graph</a></li>
+    <li><a href="#step-4-configure-lineage-metadata">Step 4: Configure Lineage Metadata</a></li>
+    <li><a href="#step-5-implement-advanced-lineage-tracking">Step 5: Implement Advanced Lineage Tracking</a></li>
+    <li><a href="#step-6-execute-job-and-monitor-lineage">Step 6: Execute Job and Monitor Lineage</a></li>
+    <li><a href="#step-7-visualize-data-lineage">Step 7: Visualize Data Lineage</a></li>
+    <li><a href="#step-8-set-up-comprehensive-monitoring">Step 8: Set Up Comprehensive Monitoring</a></li>
+    <li><a href="#step-9-advanced-lineage-features">Step 9: Advanced Lineage Features</a></li>
+    <li><a href="#step-10-validate-complete-lineage-implementation">Step 10: Validate Complete Lineage Implementation</a></li>
     <li><a href="#verification">Verification</a></li>
+    <li><a href="#next-steps">Next Steps</a></li>
+    <li><a href="#benefits-achieved">Benefits Achieved</a></li>
   </ul>
 </nav>
     </div>
@@ -739,48 +745,111 @@
 
 
 
-	<h2 id="content">Content</h2>
-<p>In this step, we will implement data lineage tracking to automatically capture and visualize data flow relationships across our data catalog.</p>
-<h2 id="step-1-enable-aws-glue-data-lineage">Step 1: Enable AWS Glue Data Lineage</h2>
+	<h2 id="overview">Overview</h2>
+<p>In this section, we will implement data lineage tracking to automatically capture and visualize data flow relationships across our data catalog, providing complete visibility into data transformations and dependencies.</p>
+<h2 id="step-1-verify-classification-results">Step 1: Verify Classification Results</h2>
+<p>First, verify that the automated classification has been applied to your tables.</p>
+<p><img src="/images/3-smart-catalog/tagging/update.png" alt="Update Check"></p>
+<p><strong>Verify Classification Updates:</strong></p>
 <ol>
-<li>
-<p><strong>Navigate to Glue Console</strong></p>
+<li><strong>Navigate to AWS Glue Console</strong></li>
+<li><strong>Go to Databases</strong>: Click on &ldquo;Databases&rdquo; in the left navigation</li>
+<li><strong>Select your database</strong>: Choose <code>music_data_db</code> or your workshop database</li>
+<li><strong>Check table properties</strong>: Verify that classification tags have been applied to your tables</li>
+<li><strong>Review metadata</strong>: Confirm that DataCategory, ClassificationMethod, and other automated tags are present</li>
+<li><strong>Validate tag accuracy</strong>: Ensure the classification results match your data content</li>
+</ol>
+<h2 id="step-2-create-etl-job-for-lineage-tracking">Step 2: Create ETL Job for Lineage Tracking</h2>
+<p>Create a visual ETL job to establish data lineage relationships.</p>
+<p><img src="/images/3-smart-catalog/tagging/awsglue.png" alt="AWS Glue ETL"></p>
+<p><strong>Create Visual ETL Job:</strong></p>
+<ol>
+<li><strong>Access AWS Glue Console</strong></li>
+<li><strong>Navigate to ETL Jobs</strong>: In the left menu, click on &ldquo;ETL jobs&rdquo;</li>
+<li><strong>Create new job</strong>: Click &ldquo;Create job from a blank graph&rdquo;</li>
+<li><strong>Select Visual ETL</strong>: Choose the visual editor for easier lineage visualization</li>
+<li><strong>Configure job settings</strong>:
 <ul>
-<li>Open AWS Glue Console</li>
-<li>Click <strong>&ldquo;Data lineage&rdquo;</strong> in left sidebar</li>
-<li>Enable data lineage tracking</li>
-</ul>
-</li>
-<li>
-<p><strong>Configure Lineage Settings</strong></p>
-<ul>
-<li><strong>Enable lineage</strong>: Yes</li>
-<li><strong>Capture level</strong>: Table and column level</li>
-<li><strong>Storage location</strong>: S3 bucket for lineage data</li>
+<li><strong>Job name</strong>: <code>lineage-tracking-job</code></li>
+<li><strong>IAM role</strong>: Use existing <code>GlueServiceRole</code> or <code>LambdaWorkshopRole</code></li>
+<li><strong>Type</strong>: Spark ETL job</li>
+<li><strong>Glue version</strong>: 4.0 (latest)</li>
+<li><strong>Language</strong>: Python 3</li>
 </ul>
 </li>
 </ol>
-<h2 id="step-2-create-etl-job-for-lineage-generation">Step 2: Create ETL Job for Lineage Generation</h2>
+<h2 id="step-3-design-data-flow-graph">Step 3: Design Data Flow Graph</h2>
+<p>Design the visual data transformation flow to establish lineage relationships.</p>
+<p><strong>Visual ETL Job Design:</strong></p>
 <ol>
 <li>
-<p><strong>Create Glue ETL Job</strong></p>
+<p><strong>Add Source Nodes</strong>:</p>
 <ul>
-<li>Navigate to <strong>&ldquo;ETL jobs&rdquo;</strong></li>
-<li>Click <strong>&ldquo;Add job&rdquo;</strong></li>
-<li><strong>Job name</strong>: <code>lineage-tracking-etl</code></li>
+<li><strong>Source 1</strong>: <code>customer_info_csv</code> table from your Data Catalog</li>
+<li><strong>Source 2</strong>: <code>music_tracks_csv</code> table from your Data Catalog</li>
+<li><strong>Source 3</strong>: <code>inventory_csv</code> table from your Data Catalog</li>
 </ul>
 </li>
 <li>
-<p><strong>Configure Job Properties</strong></p>
+<p><strong>Add Transformation Nodes</strong>:</p>
 <ul>
-<li><strong>IAM role</strong>: <code>GlueServiceRole</code></li>
-<li><strong>Type</strong>: Spark</li>
-<li><strong>Glue version</strong>: 3.0</li>
-<li><strong>Language</strong>: Python</li>
+<li><strong>Join Node</strong>: Join customer and music data on customer_id</li>
+<li><strong>Filter Node</strong>: Filter active customers (age &gt;= 18)</li>
+<li><strong>Aggregate Node</strong>: Calculate customer listening metrics</li>
+<li><strong>Map Node</strong>: Transform and rename columns for analytics</li>
 </ul>
 </li>
 <li>
-<p><strong>Job Script Configuration</strong></p>
+<p><strong>Add Target Nodes</strong>:</p>
+<ul>
+<li><strong>Target 1</strong>: <code>customer_analytics</code> table (new table)</li>
+<li><strong>Target 2</strong>: <code>music_recommendations</code> table (new table)</li>
+</ul>
+</li>
+<li>
+<p><strong>Configure Node Connections</strong>:</p>
+<ul>
+<li>Drag and connect source tables to transformation nodes</li>
+<li>Connect transformation nodes to target tables</li>
+<li>Define column mappings and transformation logic</li>
+<li>Set up data type conversions as needed</li>
+</ul>
+</li>
+</ol>
+<h2 id="step-4-configure-lineage-metadata">Step 4: Configure Lineage Metadata</h2>
+<p>Set up metadata tracking for comprehensive lineage information.</p>
+<p><img src="/images/3-smart-catalog/tagging/lineage.png" alt="Lineage Configuration"></p>
+<p><strong>Configure Lineage Tracking:</strong></p>
+<ol>
+<li>
+<p><strong>Enable Data Catalog Integration</strong>:</p>
+<ul>
+<li>In job settings, check &ldquo;Update the Data Catalog&rdquo; option</li>
+<li>Enable &ldquo;Create tables in your Data Catalog and on S3&rdquo;</li>
+<li>Set target database to <code>music_data_db</code></li>
+</ul>
+</li>
+<li>
+<p><strong>Set Advanced Lineage Parameters</strong>:</p>
+<ul>
+<li><strong>Source tracking</strong>: Enable automatic source table detection</li>
+<li><strong>Transformation tracking</strong>: Log all transformation steps and operations</li>
+<li><strong>Column-level lineage</strong>: Track individual column transformations and mappings</li>
+<li><strong>Schema evolution</strong>: Track schema changes over time</li>
+</ul>
+</li>
+<li>
+<p><strong>Add Custom Lineage Metadata</strong>:</p>
+<ul>
+<li>Add job parameters for business context</li>
+<li>Include data quality rules and validation logic</li>
+<li>Set up custom tags for lineage categorization</li>
+</ul>
+</li>
+</ol>
+<h2 id="step-5-implement-advanced-lineage-tracking">Step 5: Implement Advanced Lineage Tracking</h2>
+<p>Add custom code to capture detailed lineage information.</p>
+<p><strong>Enhanced Lineage Tracking Implementation:</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">import</span> sys
 </span></span><span style="display:flex;"><span><span style="color:#f92672">from</span> awsglue.transforms <span style="color:#f92672">import</span> <span style="color:#f92672">*</span>
 </span></span><span style="display:flex;"><span><span style="color:#f92672">from</span> awsglue.utils <span style="color:#f92672">import</span> getResolvedOptions
@@ -788,6 +857,9 @@
 </span></span><span style="display:flex;"><span><span style="color:#f92672">from</span> awsglue.context <span style="color:#f92672">import</span> GlueContext
 </span></span><span style="display:flex;"><span><span style="color:#f92672">from</span> awsglue.job <span style="color:#f92672">import</span> Job
 </span></span><span style="display:flex;"><span><span style="color:#f92672">from</span> awsglue.dynamicframe <span style="color:#f92672">import</span> DynamicFrame
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> boto3
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> json
+</span></span><span style="display:flex;"><span><span style="color:#f92672">from</span> datetime <span style="color:#f92672">import</span> datetime
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#75715e"># Initialize Glue context</span>
 </span></span><span style="display:flex;"><span>sc <span style="color:#f92672">=</span> SparkContext()
@@ -795,221 +867,393 @@
 </span></span><span style="display:flex;"><span>spark <span style="color:#f92672">=</span> glueContext<span style="color:#f92672">.</span>spark_session
 </span></span><span style="display:flex;"><span>job <span style="color:#f92672">=</span> Job(glueContext)
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># Create lineage tracking transformations</span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">create_lineage_transformation</span>():
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Read from customer table</span>
-</span></span><span style="display:flex;"><span>    customer_df <span style="color:#f92672">=</span> glueContext<span style="color:#f92672">.</span>create_dynamic_frame<span style="color:#f92672">.</span>from_catalog(
-</span></span><span style="display:flex;"><span>        database<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;datacatalog_workshop_db&#34;</span>,
-</span></span><span style="display:flex;"><span>        table_name<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;customer_customer_info&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Enhanced lineage tracking function</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">track_detailed_lineage</span>(source_tables, target_table, transformation_type,
+</span></span><span style="display:flex;"><span>                          columns_mapped, data_quality_rules<span style="color:#f92672">=</span><span style="color:#66d9ef">None</span>):
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;Track comprehensive data lineage information&#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>    lineage_record <span style="color:#f92672">=</span> {
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;lineage_id&#34;</span>: <span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">{</span><span style="color:#e6db74">&#39;-&#39;</span><span style="color:#f92672">.</span>join(source_tables)<span style="color:#e6db74">}</span><span style="color:#e6db74">_</span><span style="color:#e6db74">{</span>target_table<span style="color:#e6db74">}</span><span style="color:#e6db74">_</span><span style="color:#e6db74">{</span>int(datetime<span style="color:#f92672">.</span>now()<span style="color:#f92672">.</span>timestamp())<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;source_tables&#34;</span>: source_tables,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;target_table&#34;</span>: target_table,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;transformation_type&#34;</span>: transformation_type,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;transformation_date&#34;</span>: datetime<span style="color:#f92672">.</span>now()<span style="color:#f92672">.</span>isoformat(),
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;job_name&#34;</span>: <span style="color:#e6db74">&#34;lineage-tracking-job&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;job_run_id&#34;</span>: glueContext<span style="color:#f92672">.</span>get_job_run_id(),
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;columns_mapped&#34;</span>: json<span style="color:#f92672">.</span>dumps(columns_mapped),
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;data_quality_rules&#34;</span>: json<span style="color:#f92672">.</span>dumps(data_quality_rules) <span style="color:#66d9ef">if</span> data_quality_rules <span style="color:#66d9ef">else</span> <span style="color:#66d9ef">None</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;created_at&#34;</span>: datetime<span style="color:#f92672">.</span>now()<span style="color:#f92672">.</span>isoformat(),
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;schema_version&#34;</span>: <span style="color:#e6db74">&#34;1.0&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Store lineage information in S3</span>
+</span></span><span style="display:flex;"><span>    s3_client <span style="color:#f92672">=</span> boto3<span style="color:#f92672">.</span>client(<span style="color:#e6db74">&#39;s3&#39;</span>)
+</span></span><span style="display:flex;"><span>    s3_client<span style="color:#f92672">.</span>put_object(
+</span></span><span style="display:flex;"><span>        Bucket<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;music-data-lake-workshop&#39;</span>,
+</span></span><span style="display:flex;"><span>        Key<span style="color:#f92672">=</span><span style="color:#e6db74">f</span><span style="color:#e6db74">&#39;lineage-data/</span><span style="color:#e6db74">{</span>lineage_record[<span style="color:#e6db74">&#34;lineage_id&#34;</span>]<span style="color:#e6db74">}</span><span style="color:#e6db74">.json&#39;</span>,
+</span></span><span style="display:flex;"><span>        Body<span style="color:#f92672">=</span>json<span style="color:#f92672">.</span>dumps(lineage_record, indent<span style="color:#f92672">=</span><span style="color:#ae81ff">2</span>),
+</span></span><span style="display:flex;"><span>        ContentType<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;application/json&#39;</span>
 </span></span><span style="display:flex;"><span>    )
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Read from transaction table</span>
-</span></span><span style="display:flex;"><span>    transaction_df <span style="color:#f92672">=</span> glueContext<span style="color:#f92672">.</span>create_dynamic_frame<span style="color:#f92672">.</span>from_catalog(
-</span></span><span style="display:flex;"><span>        database<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;datacatalog_workshop_db&#34;</span>, 
-</span></span><span style="display:flex;"><span>        table_name<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;transaction_transactions&#34;</span>
-</span></span><span style="display:flex;"><span>    )
+</span></span><span style="display:flex;"><span>    print(<span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;Lineage tracked: </span><span style="color:#e6db74">{</span>lineage_record[<span style="color:#e6db74">&#39;lineage_id&#39;</span>]<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> lineage_record
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Join operations create lineage</span>
-</span></span><span style="display:flex;"><span>    joined_df <span style="color:#f92672">=</span> Join<span style="color:#f92672">.</span>apply(
-</span></span><span style="display:flex;"><span>        customer_df,
-</span></span><span style="display:flex;"><span>        transaction_df,
-</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#39;customer_id&#39;</span>,
-</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#39;customer_id&#39;</span>
-</span></span><span style="display:flex;"><span>    )
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Apply transformations</span>
-</span></span><span style="display:flex;"><span>    transformed_df <span style="color:#f92672">=</span> ApplyMapping<span style="color:#f92672">.</span>apply(
-</span></span><span style="display:flex;"><span>        frame<span style="color:#f92672">=</span>joined_df,
-</span></span><span style="display:flex;"><span>        mappings<span style="color:#f92672">=</span>[
-</span></span><span style="display:flex;"><span>            (<span style="color:#e6db74">&#34;customer_id&#34;</span>, <span style="color:#e6db74">&#34;string&#34;</span>, <span style="color:#e6db74">&#34;customer_id&#34;</span>, <span style="color:#e6db74">&#34;string&#34;</span>),
-</span></span><span style="display:flex;"><span>            (<span style="color:#e6db74">&#34;customer_name&#34;</span>, <span style="color:#e6db74">&#34;string&#34;</span>, <span style="color:#e6db74">&#34;customer_name&#34;</span>, <span style="color:#e6db74">&#34;string&#34;</span>),
-</span></span><span style="display:flex;"><span>            (<span style="color:#e6db74">&#34;transaction_amount&#34;</span>, <span style="color:#e6db74">&#34;double&#34;</span>, <span style="color:#e6db74">&#34;amount&#34;</span>, <span style="color:#e6db74">&#34;double&#34;</span>),
-</span></span><span style="display:flex;"><span>            (<span style="color:#e6db74">&#34;transaction_date&#34;</span>, <span style="color:#e6db74">&#34;string&#34;</span>, <span style="color:#e6db74">&#34;date&#34;</span>, <span style="color:#e6db74">&#34;string&#34;</span>)
-</span></span><span style="display:flex;"><span>        ]
-</span></span><span style="display:flex;"><span>    )
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> transformed_df
-</span></span></code></pre></div></li>
-</ol>
-<h2 id="step-3-implement-custom-lineage-tracking">Step 3: Implement Custom Lineage Tracking</h2>
-<ol>
-<li>
-<p><strong>Create Lineage Metadata Collector</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">import</span> boto3
-</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> json
-</span></span><span style="display:flex;"><span><span style="color:#f92672">from</span> datetime <span style="color:#f92672">import</span> datetime
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">LineageTracker</span>:
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">__init__</span>(self):
-</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>glue_client <span style="color:#f92672">=</span> boto3<span style="color:#f92672">.</span>client(<span style="color:#e6db74">&#39;glue&#39;</span>)
-</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>s3_client <span style="color:#f92672">=</span> boto3<span style="color:#f92672">.</span>client(<span style="color:#e6db74">&#39;s3&#39;</span>)
-</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>lineage_data <span style="color:#f92672">=</span> []
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">track_transformation</span>(self, source_tables, target_table, transformation_type):
-</span></span><span style="display:flex;"><span>        lineage_entry <span style="color:#f92672">=</span> {
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#39;timestamp&#39;</span>: datetime<span style="color:#f92672">.</span>now()<span style="color:#f92672">.</span>isoformat(),
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#39;source_tables&#39;</span>: source_tables,
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#39;target_table&#39;</span>: target_table,
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#39;transformation_type&#39;</span>: transformation_type,
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#39;job_name&#39;</span>: <span style="color:#e6db74">&#39;lineage-tracking-etl&#39;</span>
-</span></span><span style="display:flex;"><span>        }
-</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>lineage_data<span style="color:#f92672">.</span>append(lineage_entry)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">save_lineage_data</span>(self, bucket_name):
-</span></span><span style="display:flex;"><span>        lineage_json <span style="color:#f92672">=</span> json<span style="color:#f92672">.</span>dumps(self<span style="color:#f92672">.</span>lineage_data, indent<span style="color:#f92672">=</span><span style="color:#ae81ff">2</span>)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>        self<span style="color:#f92672">.</span>s3_client<span style="color:#f92672">.</span>put_object(
-</span></span><span style="display:flex;"><span>            Bucket<span style="color:#f92672">=</span>bucket_name,
-</span></span><span style="display:flex;"><span>            Key<span style="color:#f92672">=</span><span style="color:#e6db74">f</span><span style="color:#e6db74">&#39;lineage/lineage-</span><span style="color:#e6db74">{</span>datetime<span style="color:#f92672">.</span>now()<span style="color:#f92672">.</span>strftime(<span style="color:#e6db74">&#34;%Y%m</span><span style="color:#e6db74">%d</span><span style="color:#e6db74">-%H%M%S&#34;</span>)<span style="color:#e6db74">}</span><span style="color:#e6db74">.json&#39;</span>,
-</span></span><span style="display:flex;"><span>            Body<span style="color:#f92672">=</span>lineage_json,
-</span></span><span style="display:flex;"><span>            ContentType<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;application/json&#39;</span>
-</span></span><span style="display:flex;"><span>        )
-</span></span></code></pre></div></li>
-<li>
-<p><strong>Integrate with ETL Job</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#75715e"># Initialize lineage tracker</span>
-</span></span><span style="display:flex;"><span>lineage_tracker <span style="color:#f92672">=</span> LineageTracker()
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># Track data sources</span>
-</span></span><span style="display:flex;"><span>lineage_tracker<span style="color:#f92672">.</span>track_transformation(
-</span></span><span style="display:flex;"><span>    source_tables<span style="color:#f92672">=</span>[<span style="color:#e6db74">&#39;customer_customer_info&#39;</span>, <span style="color:#e6db74">&#39;transaction_transactions&#39;</span>],
-</span></span><span style="display:flex;"><span>    target_table<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;customer_transaction_summary&#39;</span>,
-</span></span><span style="display:flex;"><span>    transformation_type<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;JOIN_AND_AGGREGATE&#39;</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Read source data with lineage tracking</span>
+</span></span><span style="display:flex;"><span>print(<span style="color:#e6db74">&#34;Reading source data...&#34;</span>)
+</span></span><span style="display:flex;"><span>customer_data <span style="color:#f92672">=</span> glueContext<span style="color:#f92672">.</span>create_dynamic_frame<span style="color:#f92672">.</span>from_catalog(
+</span></span><span style="display:flex;"><span>    database<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;music_data_db&#34;</span>,
+</span></span><span style="display:flex;"><span>    table_name<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;customer_info_csv&#34;</span>
 </span></span><span style="display:flex;"><span>)
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># Save lineage data</span>
-</span></span><span style="display:flex;"><span>lineage_tracker<span style="color:#f92672">.</span>save_lineage_data(<span style="color:#e6db74">&#39;glue-datacatalog-processed-data-[YOUR-ACCOUNT-ID]&#39;</span>)
-</span></span></code></pre></div></li>
-</ol>
-<h2 id="step-4-create-lineage-visualization">Step 4: Create Lineage Visualization</h2>
+</span></span><span style="display:flex;"><span>music_data <span style="color:#f92672">=</span> glueContext<span style="color:#f92672">.</span>create_dynamic_frame<span style="color:#f92672">.</span>from_catalog(
+</span></span><span style="display:flex;"><span>    database<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;music_data_db&#34;</span>,
+</span></span><span style="display:flex;"><span>    table_name<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;music_tracks_csv&#34;</span>
+</span></span><span style="display:flex;"><span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>inventory_data <span style="color:#f92672">=</span> glueContext<span style="color:#f92672">.</span>create_dynamic_frame<span style="color:#f92672">.</span>from_catalog(
+</span></span><span style="display:flex;"><span>    database<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;music_data_db&#34;</span>,
+</span></span><span style="display:flex;"><span>    table_name<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;inventory_csv&#34;</span>
+</span></span><span style="display:flex;"><span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Track source lineage</span>
+</span></span><span style="display:flex;"><span>track_detailed_lineage(
+</span></span><span style="display:flex;"><span>    source_tables<span style="color:#f92672">=</span>[<span style="color:#e6db74">&#34;customer_info_csv&#34;</span>],
+</span></span><span style="display:flex;"><span>    target_table<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;customer_analytics&#34;</span>,
+</span></span><span style="display:flex;"><span>    transformation_type<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;source_read&#34;</span>,
+</span></span><span style="display:flex;"><span>    columns_mapped<span style="color:#f92672">=</span>{<span style="color:#e6db74">&#34;customer_id&#34;</span>: <span style="color:#e6db74">&#34;customer_id&#34;</span>, <span style="color:#e6db74">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;customer_name&#34;</span>,
+</span></span><span style="display:flex;"><span>                   <span style="color:#e6db74">&#34;email&#34;</span>: <span style="color:#e6db74">&#34;email&#34;</span>, <span style="color:#e6db74">&#34;age&#34;</span>: <span style="color:#e6db74">&#34;age&#34;</span>}
+</span></span><span style="display:flex;"><span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Perform join transformation with lineage tracking</span>
+</span></span><span style="display:flex;"><span>print(<span style="color:#e6db74">&#34;Performing data transformations...&#34;</span>)
+</span></span><span style="display:flex;"><span>joined_data <span style="color:#f92672">=</span> Join<span style="color:#f92672">.</span>apply(
+</span></span><span style="display:flex;"><span>    customer_data, music_data,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#39;customer_id&#39;</span>, <span style="color:#e6db74">&#39;customer_id&#39;</span>
+</span></span><span style="display:flex;"><span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Track join lineage</span>
+</span></span><span style="display:flex;"><span>track_detailed_lineage(
+</span></span><span style="display:flex;"><span>    source_tables<span style="color:#f92672">=</span>[<span style="color:#e6db74">&#34;customer_info_csv&#34;</span>, <span style="color:#e6db74">&#34;music_tracks_csv&#34;</span>],
+</span></span><span style="display:flex;"><span>    target_table<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;customer_analytics&#34;</span>,
+</span></span><span style="display:flex;"><span>    transformation_type<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;inner_join&#34;</span>,
+</span></span><span style="display:flex;"><span>    columns_mapped<span style="color:#f92672">=</span>{<span style="color:#e6db74">&#34;join_key&#34;</span>: <span style="color:#e6db74">&#34;customer_id&#34;</span>},
+</span></span><span style="display:flex;"><span>    data_quality_rules<span style="color:#f92672">=</span>{<span style="color:#e6db74">&#34;join_completeness&#34;</span>: <span style="color:#e6db74">&#34;check_null_values&#34;</span>}
+</span></span><span style="display:flex;"><span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Apply business logic filters</span>
+</span></span><span style="display:flex;"><span>filtered_data <span style="color:#f92672">=</span> Filter<span style="color:#f92672">.</span>apply(
+</span></span><span style="display:flex;"><span>    frame<span style="color:#f92672">=</span>joined_data,
+</span></span><span style="display:flex;"><span>    f<span style="color:#f92672">=</span><span style="color:#66d9ef">lambda</span> x: x[<span style="color:#e6db74">&#34;age&#34;</span>] <span style="color:#f92672">&gt;=</span> <span style="color:#ae81ff">18</span> <span style="color:#f92672">and</span> x[<span style="color:#e6db74">&#34;track_duration&#34;</span>] <span style="color:#f92672">&gt;</span> <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Track filter lineage</span>
+</span></span><span style="display:flex;"><span>track_detailed_lineage(
+</span></span><span style="display:flex;"><span>    source_tables<span style="color:#f92672">=</span>[<span style="color:#e6db74">&#34;joined_customer_music&#34;</span>],
+</span></span><span style="display:flex;"><span>    target_table<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;customer_analytics&#34;</span>,
+</span></span><span style="display:flex;"><span>    transformation_type<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;business_filter&#34;</span>,
+</span></span><span style="display:flex;"><span>    columns_mapped<span style="color:#f92672">=</span>{<span style="color:#e6db74">&#34;filter_conditions&#34;</span>: [<span style="color:#e6db74">&#34;age &gt;= 18&#34;</span>, <span style="color:#e6db74">&#34;track_duration &gt; 0&#34;</span>]},
+</span></span><span style="display:flex;"><span>    data_quality_rules<span style="color:#f92672">=</span>{<span style="color:#e6db74">&#34;data_completeness&#34;</span>: <span style="color:#e6db74">&#34;remove_invalid_records&#34;</span>}
+</span></span><span style="display:flex;"><span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Create aggregated analytics</span>
+</span></span><span style="display:flex;"><span>aggregated_data <span style="color:#f92672">=</span> ApplyMapping<span style="color:#f92672">.</span>apply(
+</span></span><span style="display:flex;"><span>    frame<span style="color:#f92672">=</span>filtered_data,
+</span></span><span style="display:flex;"><span>    mappings<span style="color:#f92672">=</span>[
+</span></span><span style="display:flex;"><span>        (<span style="color:#e6db74">&#34;customer_id&#34;</span>, <span style="color:#e6db74">&#34;string&#34;</span>, <span style="color:#e6db74">&#34;customer_id&#34;</span>, <span style="color:#e6db74">&#34;string&#34;</span>),
+</span></span><span style="display:flex;"><span>        (<span style="color:#e6db74">&#34;customer_name&#34;</span>, <span style="color:#e6db74">&#34;string&#34;</span>, <span style="color:#e6db74">&#34;customer_name&#34;</span>, <span style="color:#e6db74">&#34;string&#34;</span>),
+</span></span><span style="display:flex;"><span>        (<span style="color:#e6db74">&#34;track_count&#34;</span>, <span style="color:#e6db74">&#34;long&#34;</span>, <span style="color:#e6db74">&#34;total_tracks_played&#34;</span>, <span style="color:#e6db74">&#34;long&#34;</span>),
+</span></span><span style="display:flex;"><span>        (<span style="color:#e6db74">&#34;avg_duration&#34;</span>, <span style="color:#e6db74">&#34;double&#34;</span>, <span style="color:#e6db74">&#34;average_listening_time&#34;</span>, <span style="color:#e6db74">&#34;double&#34;</span>)
+</span></span><span style="display:flex;"><span>    ]
+</span></span><span style="display:flex;"><span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Track aggregation lineage</span>
+</span></span><span style="display:flex;"><span>track_detailed_lineage(
+</span></span><span style="display:flex;"><span>    source_tables<span style="color:#f92672">=</span>[<span style="color:#e6db74">&#34;filtered_customer_music&#34;</span>],
+</span></span><span style="display:flex;"><span>    target_table<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;customer_analytics&#34;</span>,
+</span></span><span style="display:flex;"><span>    transformation_type<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;aggregation_mapping&#34;</span>,
+</span></span><span style="display:flex;"><span>    columns_mapped<span style="color:#f92672">=</span>{
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;customer_id&#34;</span>: <span style="color:#e6db74">&#34;customer_id&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;customer_name&#34;</span>: <span style="color:#e6db74">&#34;customer_name&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;track_count&#34;</span>: <span style="color:#e6db74">&#34;total_tracks_played&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;avg_duration&#34;</span>: <span style="color:#e6db74">&#34;average_listening_time&#34;</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    data_quality_rules<span style="color:#f92672">=</span>{<span style="color:#e6db74">&#34;aggregation_accuracy&#34;</span>: <span style="color:#e6db74">&#34;validate_calculations&#34;</span>}
+</span></span><span style="display:flex;"><span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Write to target with lineage tracking</span>
+</span></span><span style="display:flex;"><span>print(<span style="color:#e6db74">&#34;Writing to target table...&#34;</span>)
+</span></span><span style="display:flex;"><span>glueContext<span style="color:#f92672">.</span>write_dynamic_frame<span style="color:#f92672">.</span>from_catalog(
+</span></span><span style="display:flex;"><span>    frame<span style="color:#f92672">=</span>aggregated_data,
+</span></span><span style="display:flex;"><span>    database<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;music_data_db&#34;</span>,
+</span></span><span style="display:flex;"><span>    table_name<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;customer_analytics&#34;</span>,
+</span></span><span style="display:flex;"><span>    transformation_ctx<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;write_customer_analytics&#34;</span>
+</span></span><span style="display:flex;"><span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Track final target lineage</span>
+</span></span><span style="display:flex;"><span>track_detailed_lineage(
+</span></span><span style="display:flex;"><span>    source_tables<span style="color:#f92672">=</span>[<span style="color:#e6db74">&#34;aggregated_customer_data&#34;</span>],
+</span></span><span style="display:flex;"><span>    target_table<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;customer_analytics&#34;</span>,
+</span></span><span style="display:flex;"><span>    transformation_type<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;target_write&#34;</span>,
+</span></span><span style="display:flex;"><span>    columns_mapped<span style="color:#f92672">=</span>{<span style="color:#e6db74">&#34;all_columns&#34;</span>: <span style="color:#e6db74">&#34;final_output&#34;</span>},
+</span></span><span style="display:flex;"><span>    data_quality_rules<span style="color:#f92672">=</span>{<span style="color:#e6db74">&#34;output_validation&#34;</span>: <span style="color:#e6db74">&#34;check_record_count&#34;</span>}
+</span></span><span style="display:flex;"><span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>print(<span style="color:#e6db74">&#34;Lineage tracking job completed successfully!&#34;</span>)
+</span></span><span style="display:flex;"><span>job<span style="color:#f92672">.</span>commit()
+</span></span></code></pre></div><h2 id="step-6-execute-job-and-monitor-lineage">Step 6: Execute Job and Monitor Lineage</h2>
+<p>Run the ETL job and monitor lineage creation.</p>
+<p><img src="/images/3-smart-catalog/tagging/lineage1.png" alt="Lineage Execution"></p>
+<p><strong>Execute and Monitor:</strong></p>
 <ol>
 <li>
-<p><strong>Create Lambda Function for Lineage Processing</strong></p>
+<p><strong>Save and Run Job</strong>:</p>
 <ul>
-<li><strong>Function name</strong>: <code>lineage-processor</code></li>
-<li><strong>Runtime</strong>: Python 3.9</li>
-<li><strong>Role</strong>: <code>LambdaExecutionRole</code></li>
+<li>Save the ETL job configuration with all transformations</li>
+<li>Click &ldquo;Run job&rdquo; to execute the lineage tracking workflow</li>
+<li>Monitor job progress in real-time through the Glue console</li>
 </ul>
 </li>
 <li>
-<p><strong>Lineage Processing Logic</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">import</span> json
-</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> boto3
-</span></span><span style="display:flex;"><span><span style="color:#f92672">from</span> collections <span style="color:#f92672">import</span> defaultdict
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">lambda_handler</span>(event, context):
-</span></span><span style="display:flex;"><span>    s3_client <span style="color:#f92672">=</span> boto3<span style="color:#f92672">.</span>client(<span style="color:#e6db74">&#39;s3&#39;</span>)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Read lineage data</span>
-</span></span><span style="display:flex;"><span>    lineage_data <span style="color:#f92672">=</span> read_lineage_data(s3_client)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Process lineage relationships</span>
-</span></span><span style="display:flex;"><span>    lineage_graph <span style="color:#f92672">=</span> build_lineage_graph(lineage_data)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Generate visualization data</span>
-</span></span><span style="display:flex;"><span>    visualization_data <span style="color:#f92672">=</span> create_visualization_data(lineage_graph)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Save processed lineage</span>
-</span></span><span style="display:flex;"><span>    save_processed_lineage(s3_client, visualization_data)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> {
-</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#39;statusCode&#39;</span>: <span style="color:#ae81ff">200</span>,
-</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#39;body&#39;</span>: json<span style="color:#f92672">.</span>dumps(<span style="color:#e6db74">&#39;Lineage processing completed&#39;</span>)
-</span></span><span style="display:flex;"><span>    }
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">build_lineage_graph</span>(lineage_data):
-</span></span><span style="display:flex;"><span>    graph <span style="color:#f92672">=</span> defaultdict(list)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> entry <span style="color:#f92672">in</span> lineage_data:
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> source <span style="color:#f92672">in</span> entry[<span style="color:#e6db74">&#39;source_tables&#39;</span>]:
-</span></span><span style="display:flex;"><span>            graph[source]<span style="color:#f92672">.</span>append({
-</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#39;target&#39;</span>: entry[<span style="color:#e6db74">&#39;target_table&#39;</span>],
-</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#39;transformation&#39;</span>: entry[<span style="color:#e6db74">&#39;transformation_type&#39;</span>],
-</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#39;timestamp&#39;</span>: entry[<span style="color:#e6db74">&#39;timestamp&#39;</span>]
-</span></span><span style="display:flex;"><span>            })
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> dict(graph)
-</span></span></code></pre></div></li>
+<p><strong>Check Job Execution</strong>:</p>
+<ul>
+<li>Review job run details and execution logs</li>
+<li>Monitor data processing metrics and performance</li>
+<li>Verify that all transformation steps complete successfully</li>
+</ul>
+</li>
+<li>
+<p><strong>Validate Lineage Creation</strong>:</p>
+<ul>
+<li>Check CloudWatch logs for lineage tracking messages</li>
+<li>Verify lineage records are being created in S3</li>
+<li>Confirm metadata is properly formatted and complete</li>
+<li>Validate timestamp and job information accuracy</li>
+</ul>
+</li>
 </ol>
-<h2 id="step-5-configure-lineage-monitoring">Step 5: Configure Lineage Monitoring</h2>
+<h2 id="step-7-visualize-data-lineage">Step 7: Visualize Data Lineage</h2>
+<p>Create visual representations of data lineage relationships.</p>
+<p><img src="/images/3-smart-catalog/tagging/Visual.png" alt="Visual Lineage"></p>
+<p><strong>Lineage Visualization Success:</strong></p>
 <ol>
 <li>
-<p><strong>Create CloudWatch Dashboard</strong></p>
+<p><strong>ETL Graph Visualization</strong>:</p>
+<ul>
+<li>The visual ETL job shows successfully connected data flow</li>
+<li>Source tables → Transformations → Target tables</li>
+<li>Clear representation of data dependencies and relationships</li>
+<li>Visual confirmation that all nodes are properly connected</li>
+</ul>
+</li>
+<li>
+<p><strong>Lineage Relationship Mapping</strong>:</p>
+<ul>
+<li><strong>Source Layer</strong>: Customer, Music, and Inventory data tables</li>
+<li><strong>Transformation Layer</strong>: Join, Filter, Aggregate, and Mapping operations</li>
+<li><strong>Target Layer</strong>: Analytics and Recommendation tables</li>
+<li><strong>Connection Status</strong>: All connections established successfully</li>
+</ul>
+</li>
+<li>
+<p><strong>Data Flow Validation</strong>:</p>
+<ul>
+<li>Verify data flows from sources through transformations to targets</li>
+<li>Confirm column-level mappings are captured</li>
+<li>Validate transformation logic is properly documented</li>
+<li>Ensure business rules and data quality checks are included</li>
+</ul>
+</li>
+</ol>
+<h2 id="step-8-set-up-comprehensive-monitoring">Step 8: Set Up Comprehensive Monitoring</h2>
+<p>Implement monitoring and alerting for ongoing lineage tracking.</p>
+<p><img src="/images/3-smart-catalog/tagging/Monitoring.png" alt="Monitoring Dashboard"></p>
+<p><strong>Monitoring and Alerting Setup:</strong></p>
+<ol>
+<li>
+<p><strong>CloudWatch Dashboard Configuration</strong>:</p>
 <ul>
 <li>Navigate to CloudWatch Console</li>
 <li>Create new dashboard: <code>DataLineageDashboard</code></li>
+<li>Add widgets for lineage metrics and job monitoring</li>
 </ul>
 </li>
 <li>
-<p><strong>Add Lineage Metrics</strong></p>
+<p><strong>Key Monitoring Metrics</strong>:</p>
 <ul>
-<li><strong>Widget 1</strong>: Number of lineage relationships</li>
-<li><strong>Widget 2</strong>: Data transformation frequency</li>
-<li><strong>Widget 3</strong>: Lineage update timeline</li>
+<li><strong>Lineage Record Creation Rate</strong>: Track number of lineage records created per hour</li>
+<li><strong>Job Execution Success Rate</strong>: Monitor ETL job completion percentage</li>
+<li><strong>Data Quality Metrics</strong>: Track data validation and quality check results</li>
+<li><strong>Transformation Performance</strong>: Monitor processing time and resource usage</li>
 </ul>
 </li>
 <li>
-<p><strong>Set Up Alerts</strong></p>
+<p><strong>Automated Alerting</strong>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#75715e"># CloudWatch custom metrics for lineage monitoring</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> boto3
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>cloudwatch <span style="color:#f92672">=</span> boto3<span style="color:#f92672">.</span>client(<span style="color:#e6db74">&#39;cloudwatch&#39;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">publish_lineage_metrics</span>(lineage_count, job_status, data_quality_score):
+</span></span><span style="display:flex;"><span>    cloudwatch<span style="color:#f92672">.</span>put_metric_data(
+</span></span><span style="display:flex;"><span>        Namespace<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;DataLineage/Workshop&#39;</span>,
+</span></span><span style="display:flex;"><span>        MetricData<span style="color:#f92672">=</span>[
+</span></span><span style="display:flex;"><span>            {
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#39;MetricName&#39;</span>: <span style="color:#e6db74">&#39;LineageRecordsCreated&#39;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#39;Value&#39;</span>: lineage_count,
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#39;Unit&#39;</span>: <span style="color:#e6db74">&#39;Count&#39;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#39;Dimensions&#39;</span>: [
+</span></span><span style="display:flex;"><span>                    {
+</span></span><span style="display:flex;"><span>                        <span style="color:#e6db74">&#39;Name&#39;</span>: <span style="color:#e6db74">&#39;JobName&#39;</span>,
+</span></span><span style="display:flex;"><span>                        <span style="color:#e6db74">&#39;Value&#39;</span>: <span style="color:#e6db74">&#39;lineage-tracking-job&#39;</span>
+</span></span><span style="display:flex;"><span>                    }
+</span></span><span style="display:flex;"><span>                ]
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            {
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#39;MetricName&#39;</span>: <span style="color:#e6db74">&#39;JobExecutionStatus&#39;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#39;Value&#39;</span>: <span style="color:#ae81ff">1</span> <span style="color:#66d9ef">if</span> job_status <span style="color:#f92672">==</span> <span style="color:#e6db74">&#39;SUCCESS&#39;</span> <span style="color:#66d9ef">else</span> <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#39;Unit&#39;</span>: <span style="color:#e6db74">&#39;Count&#39;</span>
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            {
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#39;MetricName&#39;</span>: <span style="color:#e6db74">&#39;DataQualityScore&#39;</span>,
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#39;Value&#39;</span>: data_quality_score,
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#39;Unit&#39;</span>: <span style="color:#e6db74">&#39;Percent&#39;</span>
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>        ]
+</span></span><span style="display:flex;"><span>    )
+</span></span></code></pre></div></li>
+<li>
+<p><strong>Alert Configuration</strong>:</p>
 <ul>
-<li>Alert on missing lineage data</li>
-<li>Alert on lineage inconsistencies</li>
-<li>Alert on failed lineage updates</li>
+<li><strong>Job Failure Alerts</strong>: SNS notifications for failed ETL jobs</li>
+<li><strong>Data Quality Alerts</strong>: Alerts when data quality scores drop below threshold</li>
+<li><strong>Lineage Completeness Alerts</strong>: Notifications for missing lineage data</li>
+<li><strong>Performance Alerts</strong>: Alerts for job execution time exceeding limits</li>
 </ul>
 </li>
 </ol>
-<h2 id="step-6-test-lineage-tracking">Step 6: Test Lineage Tracking</h2>
+<h2 id="step-9-advanced-lineage-features">Step 9: Advanced Lineage Features</h2>
+<p>Implement additional lineage capabilities for comprehensive tracking.</p>
+<p><strong>Advanced Features Implementation:</strong></p>
 <ol>
 <li>
-<p><strong>Run ETL Job</strong></p>
+<p><strong>Column-Level Lineage Tracking</strong>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">track_column_lineage</span>(source_columns, target_columns, transformation_logic):
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;Track detailed column-level transformations&#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>    column_lineage <span style="color:#f92672">=</span> {
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;transformation_id&#34;</span>: <span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;col_transform_</span><span style="color:#e6db74">{</span>int(datetime<span style="color:#f92672">.</span>now()<span style="color:#f92672">.</span>timestamp())<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;source_columns&#34;</span>: source_columns,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;target_columns&#34;</span>: target_columns,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;transformation_logic&#34;</span>: transformation_logic,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;created_at&#34;</span>: datetime<span style="color:#f92672">.</span>now()<span style="color:#f92672">.</span>isoformat()
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Store column-level lineage</span>
+</span></span><span style="display:flex;"><span>    s3_client <span style="color:#f92672">=</span> boto3<span style="color:#f92672">.</span>client(<span style="color:#e6db74">&#39;s3&#39;</span>)
+</span></span><span style="display:flex;"><span>    s3_client<span style="color:#f92672">.</span>put_object(
+</span></span><span style="display:flex;"><span>        Bucket<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;music-data-lake-workshop&#39;</span>,
+</span></span><span style="display:flex;"><span>        Key<span style="color:#f92672">=</span><span style="color:#e6db74">f</span><span style="color:#e6db74">&#39;column-lineage/</span><span style="color:#e6db74">{</span>column_lineage[<span style="color:#e6db74">&#34;transformation_id&#34;</span>]<span style="color:#e6db74">}</span><span style="color:#e6db74">.json&#39;</span>,
+</span></span><span style="display:flex;"><span>        Body<span style="color:#f92672">=</span>json<span style="color:#f92672">.</span>dumps(column_lineage, indent<span style="color:#f92672">=</span><span style="color:#ae81ff">2</span>)
+</span></span><span style="display:flex;"><span>    )
+</span></span></code></pre></div></li>
+<li>
+<p><strong>Business Context Integration</strong>:</p>
 <ul>
-<li>Execute the lineage-tracking-etl job</li>
-<li>Verify lineage data is captured</li>
+<li>Link technical lineage to business glossary terms</li>
+<li>Add business impact analysis capabilities</li>
+<li>Include data stewardship and ownership information</li>
+<li>Connect to compliance and regulatory requirements</li>
 </ul>
 </li>
 <li>
-<p><strong>Verify Lineage Data</strong></p>
+<p><strong>Real-time Lineage Updates</strong>:</p>
 <ul>
-<li>Check S3 for lineage files</li>
-<li>Validate lineage relationships</li>
-<li>Confirm transformation tracking</li>
+<li>Implement streaming lineage capture for real-time data</li>
+<li>Set up event-driven lineage updates</li>
+<li>Enable automatic lineage refresh on schema changes</li>
+<li>Provide lineage versioning and historical tracking</li>
+</ul>
+</li>
+</ol>
+<h2 id="step-10-validate-complete-lineage-implementation">Step 10: Validate Complete Lineage Implementation</h2>
+<p>Perform comprehensive validation of the lineage tracking system.</p>
+<p><strong>Validation Checklist:</strong></p>
+<ol>
+<li>
+<p><strong>End-to-End Lineage Verification</strong>:</p>
+<ul>
+<li>Trace data from source to target through all transformations</li>
+<li>Verify column-level mappings are accurate</li>
+<li>Confirm business rules and data quality checks are captured</li>
+<li>Validate lineage metadata completeness</li>
 </ul>
 </li>
 <li>
-<p><strong>Test Visualization</strong></p>
+<p><strong>Performance and Scalability Testing</strong>:</p>
 <ul>
-<li>Process lineage data with Lambda</li>
-<li>Verify visualization output</li>
-<li>Check dashboard updates</li>
+<li>Test lineage tracking with large datasets</li>
+<li>Verify system performance under load</li>
+<li>Check lineage storage and retrieval efficiency</li>
+<li>Validate monitoring and alerting responsiveness</li>
+</ul>
+</li>
+<li>
+<p><strong>Integration Testing</strong>:</p>
+<ul>
+<li>Test lineage integration with Data Catalog</li>
+<li>Verify compatibility with existing data pipelines</li>
+<li>Check lineage visualization and reporting tools</li>
+<li>Validate API access and programmatic lineage queries</li>
 </ul>
 </li>
 </ol>
 <h2 id="verification">Verification</h2>
-<p><strong>Verify lineage tracking setup:</strong></p>
+<p><strong>Verify lineage tracking foundation:</strong></p>
 <ul>
-<li>✅ Glue data lineage enabled</li>
-<li>✅ ETL job configured for lineage capture</li>
-<li>✅ Custom lineage tracker implemented</li>
+<li>✅ Classification results verified in AWS Glue Data Catalog</li>
+<li>✅ Visual ETL job created with comprehensive data flow design</li>
+<li>✅ Source, transformation, and target nodes properly configured</li>
+<li>✅ Advanced lineage tracking code implemented</li>
 </ul>
-<p><strong>Verify lineage data:</strong></p>
+<p><strong>Verify lineage execution and monitoring:</strong></p>
 <ul>
-<li>✅ Lineage relationships captured</li>
-<li>✅ Transformation types recorded</li>
-<li>✅ Timestamps and metadata included</li>
+<li>✅ ETL job executed successfully with lineage capture</li>
+<li>✅ Lineage records created and stored in S3</li>
+<li>✅ Visual lineage graph shows connected data flow</li>
+<li>✅ CloudWatch monitoring dashboard configured</li>
 </ul>
-<p><strong>Verify processing and visualization:</strong></p>
+<p><strong>Verify advanced lineage features:</strong></p>
 <ul>
-<li>✅ Lineage processor Lambda function working</li>
-<li>✅ Lineage graph generated correctly</li>
-<li>✅ Visualization data created</li>
+<li>✅ Column-level lineage tracking implemented</li>
+<li>✅ Business context integration configured</li>
+<li>✅ Real-time lineage updates enabled</li>
+<li>✅ Performance monitoring and alerting active</li>
 </ul>
-<p><strong>Verify monitoring:</strong></p>
+<p><strong>Verify end-to-end lineage visibility:</strong></p>
 <ul>
-<li>✅ CloudWatch dashboard configured</li>
-<li>✅ Lineage metrics displayed</li>
-<li>✅ Alerts configured for monitoring</li>
+<li>✅ Complete data pipeline visibility achieved</li>
+<li>✅ Transformation logic and business rules captured</li>
+<li>✅ Data quality and compliance tracking integrated</li>
+<li>✅ Lineage visualization and reporting functional</li>
 </ul>
+<h2 id="next-steps">Next Steps</h2>
+<ol>
+<li><strong>Extend Lineage Coverage</strong>: Add more data sources and complex transformations</li>
+<li><strong>Implement Impact Analysis</strong>: Build capabilities to analyze downstream impact of changes</li>
+<li><strong>Create Business Lineage</strong>: Link technical lineage to business processes and KPIs</li>
+<li><strong>Set up Governance</strong>: Implement data governance policies based on lineage insights</li>
+<li><strong>Enable Self-Service</strong>: Provide lineage access to business users and data analysts</li>
+</ol>
+<h2 id="benefits-achieved">Benefits Achieved</h2>
+<p><strong>Data Governance</strong>: Complete visibility into data flow and transformations
+<strong>Compliance</strong>: Automated tracking for regulatory and audit requirements
+<strong>Impact Analysis</strong>: Understanding of downstream effects of data changes
+<strong>Data Quality</strong>: Integration of quality checks with lineage tracking
+<strong>Operational Efficiency</strong>: Automated lineage capture reduces manual documentation</p>
 
-<div class="notices info" ><p>Data lineage tracking is now active and will automatically capture data flow relationships as you perform transformations and analytics on your data catalog.</p>
+<div class="notices tip" ><p><strong>Best Practice</strong>: Regularly review and validate lineage accuracy as your data pipeline evolves. Consider implementing automated lineage testing to ensure continued accuracy.</p>
+</div>
+
+
+<div class="notices info" ><p><strong>Integration Complete</strong>: Your data lineage tracking system now provides comprehensive visibility into data flow, transformations, and dependencies across your entire data pipeline, enabling advanced data governance and analytics capabilities.</p>
 </div>
 
 
@@ -1358,19 +1602,19 @@
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="/js/clipboard.min.js?1755107231"></script>
-    <script src="/js/perfect-scrollbar.min.js?1755107231"></script>
-    <script src="/js/perfect-scrollbar.jquery.min.js?1755107231"></script>
-    <script src="/js/jquery.sticky.js?1755107231"></script>
-    <script src="/js/featherlight.min.js?1755107231"></script>
-    <script src="/js/highlight.pack.js?1755107231"></script>
+    <script src="/js/clipboard.min.js?1755123036"></script>
+    <script src="/js/perfect-scrollbar.min.js?1755123036"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1755123036"></script>
+    <script src="/js/jquery.sticky.js?1755123036"></script>
+    <script src="/js/featherlight.min.js?1755123036"></script>
+    <script src="/js/highlight.pack.js?1755123036"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="/js/modernizr.custom-3.6.0.js?1755107231"></script>
-    <script src="/js/learn.js?1755107231"></script>
-    <script src="/js/hugo-learn.js?1755107231"></script>
+    <script src="/js/modernizr.custom-3.6.0.js?1755123036"></script>
+    <script src="/js/learn.js?1755123036"></script>
+    <script src="/js/hugo-learn.js?1755123036"></script>
 
-    <link href="/mermaid/mermaid.css?1755107231" rel="stylesheet" />
-    <script src="/mermaid/mermaid.js?1755107231"></script>
+    <link href="/mermaid/mermaid.css?1755123036" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1755123036"></script>
     <script>
         mermaid.initialize({ startOnLoad: true });
     </script>

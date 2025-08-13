@@ -12,21 +12,21 @@
     <title>Crawler Discovery :: Data Catalog Automation with AWS Glue &amp; ML</title>
 
     
-    <link href="/css/nucleus.css?1755107231" rel="stylesheet">
-    <link href="/css/fontawesome-all.min.css?1755107231" rel="stylesheet">
-    <link href="/css/hybrid.css?1755107231" rel="stylesheet">
-    <link href="/css/featherlight.min.css?1755107231" rel="stylesheet">
-    <link href="/css/perfect-scrollbar.min.css?1755107231" rel="stylesheet">
-    <link href="/css/auto-complete.css?1755107231" rel="stylesheet">
-    <link href="/css/atom-one-dark-reasonable.css?1755107231" rel="stylesheet">
-    <link href="/css/theme.css?1755107231" rel="stylesheet">
-    <link href="/css/hugo-theme.css?1755107231" rel="stylesheet">
+    <link href="/css/nucleus.css?1755123036" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1755123036" rel="stylesheet">
+    <link href="/css/hybrid.css?1755123036" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1755123036" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1755123036" rel="stylesheet">
+    <link href="/css/auto-complete.css?1755123036" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1755123036" rel="stylesheet">
+    <link href="/css/theme.css?1755123036" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1755123036" rel="stylesheet">
     
-    <link href="/css/theme-workshop.css?1755107231" rel="stylesheet">
+    <link href="/css/theme-workshop.css?1755123036" rel="stylesheet">
     
-    <link href="/css/fix-alignment.css?1755107231" rel="stylesheet">
+    <link href="/css/fix-alignment.css?1755123036" rel="stylesheet">
 
-    <script src="/js/jquery-3.3.1.min.js?1755107231"></script>
+    <script src="/js/jquery-3.3.1.min.js?1755123036"></script>
 
     <style>
       :root #header + #content > #left > #rlblock_left{
@@ -57,14 +57,14 @@
     <span data-search-clear=""><i class="fas fa-times"></i></span>
 </div>
 
-<script type="text/javascript" src="/js/lunr.min.js?1755107231"></script>
-<script type="text/javascript" src="/js/auto-complete.js?1755107231"></script>
+<script type="text/javascript" src="/js/lunr.min.js?1755123036"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1755123036"></script>
 <script type="text/javascript">
     
         var baseurl = "\/";
     
 </script>
-<script type="text/javascript" src="/js/search.js?1755107231"></script>
+<script type="text/javascript" src="/js/search.js?1755123036"></script>
 
     
   </div>
@@ -706,14 +706,30 @@
     <div class="wrapper">
 <nav id="TableOfContents">
   <ul>
-    <li><a href="#content">Content</a></li>
-    <li><a href="#step-1-create-glue-database">Step 1: Create Glue Database</a></li>
-    <li><a href="#step-2-create-crawler-for-customer-data">Step 2: Create Crawler for Customer Data</a></li>
-    <li><a href="#step-3-create-crawler-for-transaction-data">Step 3: Create Crawler for Transaction Data</a></li>
-    <li><a href="#step-4-create-crawler-for-inventory-data">Step 4: Create Crawler for Inventory Data</a></li>
-    <li><a href="#step-5-run-crawlers">Step 5: Run Crawlers</a></li>
-    <li><a href="#step-6-verify-catalog-tables">Step 6: Verify Catalog Tables</a></li>
-    <li><a href="#verification">Verification</a></li>
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#step-1-access-aws-glue-console">Step 1: Access AWS Glue Console</a></li>
+    <li><a href="#step-2-create-glue-database">Step 2: Create Glue Database</a></li>
+    <li><a href="#step-3-configure-database-settings">Step 3: Configure Database Settings</a></li>
+    <li><a href="#step-4-create-new-crawler">Step 4: Create New Crawler</a></li>
+    <li><a href="#step-5-configure-crawler-name">Step 5: Configure Crawler Name</a></li>
+    <li><a href="#step-6-specify-data-source">Step 6: Specify Data Source</a></li>
+    <li><a href="#step-7-set-crawler-properties">Step 7: Set Crawler Properties</a></li>
+    <li><a href="#step-8-configure-iam-role">Step 8: Configure IAM Role</a></li>
+    <li><a href="#step-9-review-iam-settings">Step 9: Review IAM Settings</a></li>
+    <li><a href="#step-10-set-output-database">Step 10: Set Output Database</a></li>
+    <li><a href="#step-11-double-check-configuration">Step 11: Double-Check Configuration</a></li>
+    <li><a href="#step-12-crawler-creation-success">Step 12: Crawler Creation Success</a></li>
+    <li><a href="#step-13-run-the-crawler">Step 13: Run the Crawler</a></li>
+    <li><a href="#step-14-monitor-crawler-execution">Step 14: Monitor Crawler Execution</a></li>
+    <li><a href="#step-15-check-glue-data-catalog-tables">Step 15: Check Glue Data Catalog Tables</a></li>
+    <li><a href="#step-16-identify-data-issues">Step 16: Identify Data Issues</a></li>
+    <li><a href="#step-17-open-cloudshell-for-data-generation">Step 17: Open CloudShell for Data Generation</a></li>
+    <li><a href="#step-18-generate-sample-data">Step 18: Generate Sample Data</a></li>
+    <li><a href="#step-19-upload-generated-data-to-s3">Step 19: Upload Generated Data to S3</a></li>
+    <li><a href="#step-20-verify-fix-success">Step 20: Verify Fix Success</a></li>
+    <li><a href="#step-21-verify-final-results">Step 21: Verify Final Results</a></li>
+    <li><a href="#verification-and-service-validation">Verification and Service Validation</a></li>
+    <li><a href="#troubleshooting-tips">Troubleshooting Tips</a></li>
   </ul>
 </nav>
     </div>
@@ -739,201 +755,138 @@
 
 
 
-	<h2 id="content">Content</h2>
-<p>In this step, we will configure AWS Glue Crawlers to automatically discover and catalog data schemas from our S3 Data Lake.</p>
-<h2 id="step-1-create-glue-database">Step 1: Create Glue Database</h2>
-<ol>
-<li>
-<p><strong>Navigate to Glue Console</strong></p>
+	<h2 id="overview">Overview</h2>
+<p>In this section, we will configure AWS Glue Crawlers to automatically discover and catalog data schemas from our S3 Data Lake. We&rsquo;ll walk through the complete process including troubleshooting common data issues.</p>
+<h2 id="step-1-access-aws-glue-console">Step 1: Access AWS Glue Console</h2>
+<p>Navigate to the AWS Glue service in the AWS Console.</p>
+<p><img src="/images/3-smart-catalog/crawler/Glue.png" alt="AWS Glue Console"></p>
+<h2 id="step-2-create-glue-database">Step 2: Create Glue Database</h2>
+<p>Start by creating a database to organize our data catalog.</p>
+<p><img src="/images/3-smart-catalog/crawler/eee1.png" alt="Create Database 1"></p>
+<h2 id="step-3-configure-database-settings">Step 3: Configure Database Settings</h2>
+<p>Set up the database configuration with appropriate name and description.</p>
+<p><img src="/images/3-smart-catalog/crawler/eee2.png" alt="Create Database 2"></p>
+<h2 id="step-4-create-new-crawler">Step 4: Create New Crawler</h2>
+<p>Begin creating a crawler to discover data in our S3 bucket.</p>
+<p><img src="/images/3-smart-catalog/crawler/eee3.png" alt="Create Crawler 1"></p>
+<h2 id="step-5-configure-crawler-name">Step 5: Configure Crawler Name</h2>
+<p>Provide a meaningful name and description for the crawler.</p>
+<p><img src="/images/3-smart-catalog/crawler/eee4.png" alt="Create Crawler 2"></p>
+<h2 id="step-6-specify-data-source">Step 6: Specify Data Source</h2>
+<p>Configure the S3 data source path for the crawler to scan.</p>
+<p><img src="/images/3-smart-catalog/crawler/eee5.png" alt="Configure Data Source"></p>
+<h2 id="step-7-set-crawler-properties">Step 7: Set Crawler Properties</h2>
+<p>Configure additional crawler properties and settings.</p>
+<p><img src="/images/3-smart-catalog/crawler/eee6.png" alt="Crawler Properties"></p>
+<h2 id="step-8-configure-iam-role">Step 8: Configure IAM Role</h2>
+<p>Set up the IAM role for the crawler to access S3 and Glue services.</p>
+<p><img src="/images/3-smart-catalog/crawler/addata7.png" alt="Configure IAM Role 1"></p>
+<h2 id="step-9-review-iam-settings">Step 9: Review IAM Settings</h2>
+<p>Verify the IAM role configuration and permissions.</p>
+<p><img src="/images/3-smart-catalog/crawler/addata8.png" alt="Configure IAM Role 2"></p>
+<h2 id="step-10-set-output-database">Step 10: Set Output Database</h2>
+<p>Specify the target database for the discovered tables.</p>
+<p><img src="/images/3-smart-catalog/crawler/eee7.png" alt="Set Output Database 1"></p>
+<h2 id="step-11-double-check-configuration">Step 11: Double-Check Configuration</h2>
+<p>Review and verify the crawler configuration one more time before creation.</p>
+<p><img src="/images/3-smart-catalog/crawler/eee8.png" alt="Double-Check Configuration"></p>
+<h2 id="step-12-crawler-creation-success">Step 12: Crawler Creation Success</h2>
+<p>The system confirms successful crawler creation.</p>
+<p><img src="/images/3-smart-catalog/crawler/eee9.png" alt="Creation Success Notification"></p>
+<h2 id="step-13-run-the-crawler">Step 13: Run the Crawler</h2>
+<p>Click the &ldquo;Run crawler&rdquo; button to start the data discovery process.</p>
+<p><img src="/images/3-smart-catalog/crawler/eee10.png" alt="Click Run Crawler"></p>
+<h2 id="step-14-monitor-crawler-execution">Step 14: Monitor Crawler Execution</h2>
+<p>The crawler is now running. The status will change from &ldquo;Ready&rdquo; to &ldquo;Running&rdquo; and back to &ldquo;Ready&rdquo; when completed.</p>
+<p><img src="/images/3-smart-catalog/crawler/eee11.png" alt="Crawler Running Status"></p>
+<h2 id="step-15-check-glue-data-catalog-tables">Step 15: Check Glue Data Catalog Tables</h2>
+<p>After the crawler completes, navigate to &ldquo;Tables&rdquo; in the left sidebar to view the automatically created tables from the data files in the S3 bucket&rsquo;s raw/ folder.</p>
+<p><img src="/images/3-smart-catalog/crawler/Tables.png" alt="View Discovered Tables"></p>
+<h2 id="step-16-identify-data-issues">Step 16: Identify Data Issues</h2>
+<p>Notice that some tables show &ldquo;unknown&rdquo; data types, indicating that the data exists but is in an unknown format.</p>
+<p><img src="/images/3-smart-catalog/crawler/rrr1.png" alt="Data Issues - Unknown Types"></p>
+
+<div class="notices warning" ><p><strong>Data Issue Detected</strong>: The crawler found &ldquo;unknown&rdquo; data types, which means the data exists but needs proper formatting.</p>
+</div>
+
+<h2 id="step-17-open-cloudshell-for-data-generation">Step 17: Open CloudShell for Data Generation</h2>
+<p>Use AWS CloudShell to download and run the data generation script to create properly formatted sample data.</p>
+<p><img src="/images/3-smart-catalog/crawler/CloudShell.png" alt="Open CloudShell"></p>
+<p><strong>Execute the following commands:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Download the data generation script</span>
+</span></span><span style="display:flex;"><span>aws s3 cp s3://music-data-lake-workshop/raw/generate_workshop_data.py ./
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Install required Python packages</span>
+</span></span><span style="display:flex;"><span>pip install faker pandas boto3
+</span></span></code></pre></div><p><strong>Expected result:</strong></p>
+<pre tabindex="0"><code>Installing collected packages: python-dateutil, tzdata, numpy, pandas, faker
+Successfully installed faker-37.5.3 numpy-2.0.2 pandas-2.3.1 python-dateutil-2.9.0.post0 tzdata-2025.2
+</code></pre><h2 id="step-18-generate-sample-data">Step 18: Generate Sample Data</h2>
+<p>Run the data generation script to create properly formatted sample data files.</p>
+<p><img src="/images/3-smart-catalog/crawler/CloudShell1.png" alt="Generate Data Script"></p>
+<p><strong>Execute the command:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Generate sample data (replace &lt;your-region&gt; with your AWS region)</span>
+</span></span><span style="display:flex;"><span>python generate_workshop_data.py --bucket music-data-lake-workshop --region &lt;your-region&gt;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Example for Singapore region:</span>
+</span></span><span style="display:flex;"><span>python generate_workshop_data.py --bucket music-data-lake-workshop --region ap-southeast-1
+</span></span></code></pre></div><p><strong>Script Success:</strong> The generate_workshop_data.py script runs successfully and creates various data files like customer_info.csv, transactions.csv, logs.csv, etc.</p>
+<h2 id="step-19-upload-generated-data-to-s3">Step 19: Upload Generated Data to S3</h2>
+<p>Upload the generated data files from CloudShell to your S3 bucket.</p>
+<p><img src="/images/3-smart-catalog/crawler/CloudShell2.png" alt="Upload Data to S3"></p>
+<p><strong>Execute the command:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Upload all generated files to S3 recursively</span>
+</span></span><span style="display:flex;"><span>aws s3 cp raw/ s3://music-data-lake-workshop/raw/ --recursive
+</span></span></code></pre></div><p><strong>Command explanation:</strong></p>
 <ul>
-<li>Open AWS Glue Console: <code>https://console.aws.amazon.com/glue/</code></li>
-<li>Click <strong>&ldquo;Databases&rdquo;</strong> in left sidebar</li>
-<li>Click <strong>&ldquo;Add database&rdquo;</strong></li>
+<li><code>raw/</code>: Source directory containing generated data files in CloudShell</li>
+<li><code>s3://music-data-lake-workshop/raw/</code>: Destination path in S3</li>
+<li><code>--recursive</code>: Ensures all files inside the raw/ directory are uploaded</li>
 </ul>
-</li>
-<li>
-<p><strong>Configure Database</strong></p>
+<p><strong>Verification:</strong> After the command completes, check your S3 bucket to ensure all files have been uploaded successfully.</p>
+<h2 id="step-20-verify-fix-success">Step 20: Verify Fix Success</h2>
+<p>Confirm that the data structure fixes have been applied successfully.</p>
+<p><img src="/images/3-smart-catalog/crawler/CL1.png" alt="Fix Success"></p>
+<h2 id="step-21-verify-final-results">Step 21: Verify Final Results</h2>
+<p>After fixing the data issues, re-run the crawler and verify the tables are properly discovered. If these tables appear, it means:</p>
 <ul>
-<li><strong>Database name</strong>: <code>datacatalog_workshop_db</code></li>
-<li><strong>Description</strong>: <code>Database for Data Catalog automation workshop</code></li>
-<li>Click <strong>&ldquo;Create&rdquo;</strong></li>
+<li>✅ Your IAM role (GlueWorkshopRole) is working correctly</li>
+<li>✅ Glue can access your S3 bucket</li>
+<li>✅ Glue has successfully discovered the structure of your data files</li>
 </ul>
-</li>
-</ol>
-<h2 id="step-2-create-crawler-for-customer-data">Step 2: Create Crawler for Customer Data</h2>
-<ol>
-<li>
-<p><strong>Navigate to Crawlers</strong></p>
-<ul>
-<li>Click <strong>&ldquo;Crawlers&rdquo;</strong> in left sidebar</li>
-<li>Click <strong>&ldquo;Add crawler&rdquo;</strong></li>
-</ul>
-</li>
-<li>
-<p><strong>Configure Crawler</strong></p>
-<ul>
-<li><strong>Crawler name</strong>: <code>customer-data-crawler</code></li>
-<li><strong>Description</strong>: <code>Crawler for customer demographic data</code></li>
-<li>Click <strong>&ldquo;Next&rdquo;</strong></li>
-</ul>
-</li>
-<li>
-<p><strong>Specify Data Source</strong></p>
-<ul>
-<li><strong>Data store</strong>: S3</li>
-<li><strong>Path</strong>: <code>s3://glue-datacatalog-raw-data-[YOUR-ACCOUNT-ID]/customer-data/</code></li>
-<li>Click <strong>&ldquo;Next&rdquo;</strong></li>
-</ul>
-</li>
-<li>
-<p><strong>Choose IAM Role</strong></p>
-<ul>
-<li>Select <strong>&ldquo;Choose an existing IAM role&rdquo;</strong></li>
-<li><strong>IAM role</strong>: <code>GlueServiceRole</code></li>
-<li>Click <strong>&ldquo;Next&rdquo;</strong></li>
-</ul>
-</li>
-<li>
-<p><strong>Set Schedule</strong></p>
-<ul>
-<li><strong>Frequency</strong>: Run on demand</li>
-<li>Click <strong>&ldquo;Next&rdquo;</strong></li>
-</ul>
-</li>
-<li>
-<p><strong>Configure Output</strong></p>
-<ul>
-<li><strong>Database</strong>: <code>datacatalog_workshop_db</code></li>
-<li><strong>Table name prefix</strong>: <code>customer_</code></li>
-<li>Click <strong>&ldquo;Next&rdquo;</strong></li>
-</ul>
-</li>
-<li>
-<p><strong>Review and Create</strong></p>
-<ul>
-<li>Review settings</li>
-<li>Click <strong>&ldquo;Finish&rdquo;</strong></li>
-</ul>
-</li>
-</ol>
-<h2 id="step-3-create-crawler-for-transaction-data">Step 3: Create Crawler for Transaction Data</h2>
-<ol>
-<li>
-<p><strong>Add New Crawler</strong></p>
-<ul>
-<li>Click <strong>&ldquo;Add crawler&rdquo;</strong></li>
-<li><strong>Crawler name</strong>: <code>transaction-data-crawler</code></li>
-<li><strong>Description</strong>: <code>Crawler for transaction records</code></li>
-</ul>
-</li>
-<li>
-<p><strong>Configure Data Source</strong></p>
-<ul>
-<li><strong>Path</strong>: <code>s3://glue-datacatalog-raw-data-[YOUR-ACCOUNT-ID]/transaction-data/</code></li>
-<li>Use same IAM role and database settings</li>
-</ul>
-</li>
-<li>
-<p><strong>Set Output</strong></p>
-<ul>
-<li><strong>Table name prefix</strong>: <code>transaction_</code></li>
-</ul>
-</li>
-</ol>
-<h2 id="step-4-create-crawler-for-inventory-data">Step 4: Create Crawler for Inventory Data</h2>
-<ol>
-<li>
-<p><strong>Add New Crawler</strong></p>
-<ul>
-<li><strong>Crawler name</strong>: <code>inventory-data-crawler</code></li>
-<li><strong>Description</strong>: <code>Crawler for inventory data</code></li>
-</ul>
-</li>
-<li>
-<p><strong>Configure Data Source</strong></p>
-<ul>
-<li><strong>Path</strong>: <code>s3://glue-datacatalog-raw-data-[YOUR-ACCOUNT-ID]/inventory-data/</code></li>
-</ul>
-</li>
-<li>
-<p><strong>Set Output</strong></p>
-<ul>
-<li><strong>Table name prefix</strong>: <code>inventory_</code></li>
-</ul>
-</li>
-</ol>
-<h2 id="step-5-run-crawlers">Step 5: Run Crawlers</h2>
-<ol>
-<li>
-<p><strong>Run Customer Data Crawler</strong></p>
-<ul>
-<li>Select <code>customer-data-crawler</code></li>
-<li>Click <strong>&ldquo;Run crawler&rdquo;</strong></li>
-<li>Wait for completion</li>
-</ul>
-</li>
-<li>
-<p><strong>Run Transaction Data Crawler</strong></p>
-<ul>
-<li>Select <code>transaction-data-crawler</code></li>
-<li>Click <strong>&ldquo;Run crawler&rdquo;</strong></li>
-<li>Wait for completion</li>
-</ul>
-</li>
-<li>
-<p><strong>Run Inventory Data Crawler</strong></p>
-<ul>
-<li>Select <code>inventory-data-crawler</code></li>
-<li>Click <strong>&ldquo;Run crawler&rdquo;</strong></li>
-<li>Wait for completion</li>
-</ul>
-</li>
-</ol>
-<h2 id="step-6-verify-catalog-tables">Step 6: Verify Catalog Tables</h2>
-<ol>
-<li>
-<p><strong>Navigate to Tables</strong></p>
-<ul>
-<li>Click <strong>&ldquo;Tables&rdquo;</strong> in left sidebar</li>
-<li>Verify tables are created:
-<ul>
-<li><code>customer_customer_info</code></li>
-<li><code>transaction_transactions</code></li>
-<li><code>inventory_inventory</code></li>
-</ul>
-</li>
-</ul>
-</li>
-<li>
-<p><strong>Review Table Schemas</strong></p>
-<ul>
-<li>Click on each table</li>
-<li>Review detected columns and data types</li>
-<li>Verify partition information</li>
-</ul>
-</li>
-</ol>
-<h2 id="verification">Verification</h2>
+<p><img src="/images/3-smart-catalog/crawler/Tables1.png" alt="Final Tables Success"></p>
+<h2 id="verification-and-service-validation">Verification and Service Validation</h2>
 <p><strong>Verify crawler execution:</strong></p>
 <ul>
-<li>✅ <code>customer-data-crawler</code> completed successfully</li>
-<li>✅ <code>transaction-data-crawler</code> completed successfully</li>
-<li>✅ <code>inventory-data-crawler</code> completed successfully</li>
+<li>✅ Crawler created successfully</li>
+<li>✅ IAM role configured properly</li>
+<li>✅ Data source path specified correctly</li>
+<li>✅ Data structure issues identified and resolved</li>
+<li>✅ Crawler completed successfully after fixes</li>
 </ul>
 <p><strong>Verify catalog tables:</strong></p>
 <ul>
-<li>✅ <code>customer_customer_info</code> table created</li>
-<li>✅ <code>transaction_transactions</code> table created</li>
-<li>✅ <code>inventory_inventory</code> table created</li>
+<li>✅ Tables discovered with proper schema</li>
+<li>✅ Data types correctly identified</li>
+<li>✅ No &ldquo;unknown&rdquo; data types remaining</li>
+<li>✅ Tables ready for querying</li>
 </ul>
-<p><strong>Verify schema detection:</strong></p>
-<ul>
-<li>✅ Column names detected correctly</li>
-<li>✅ Data types inferred properly</li>
-<li>✅ Partition information available</li>
-</ul>
+<p><strong>Service Verification Complete:</strong></p>
+<p>When you see the properly discovered tables, you have successfully completed the service verification step (2.4-service-verification) and can proceed to the next steps in the workshop.</p>
+<h2 id="troubleshooting-tips">Troubleshooting Tips</h2>
+<p><strong>Common Issues and Solutions:</strong></p>
+<ol>
+<li><strong>Unknown Data Types</strong>: Usually caused by inconsistent file formats or empty directories</li>
+<li><strong>Access Denied</strong>: Check IAM role permissions for S3 and Glue</li>
+<li><strong>No Tables Found</strong>: Verify S3 path and ensure data files exist</li>
+<li><strong>Schema Inconsistencies</strong>: Ensure consistent file formats across the dataset</li>
+</ol>
 
-<div class="notices info" ><p>The crawlers have automatically discovered and cataloged your data schemas. These tables can now be queried using Amazon Athena or processed with AWS Glue ETL jobs.</p>
+<div class="notices tip" ><p><strong>Best Practice</strong>: Always verify your S3 data structure before running crawlers. Use consistent file formats and proper folder organization for optimal results.</p>
+</div>
+
+
+<div class="notices info" ><p><strong>Next Steps</strong>: The discovered tables can now be queried using Amazon Athena or processed with AWS Glue ETL jobs for further data transformation and analysis.</p>
 </div>
 
 
@@ -1279,19 +1232,19 @@
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="/js/clipboard.min.js?1755107231"></script>
-    <script src="/js/perfect-scrollbar.min.js?1755107231"></script>
-    <script src="/js/perfect-scrollbar.jquery.min.js?1755107231"></script>
-    <script src="/js/jquery.sticky.js?1755107231"></script>
-    <script src="/js/featherlight.min.js?1755107231"></script>
-    <script src="/js/highlight.pack.js?1755107231"></script>
+    <script src="/js/clipboard.min.js?1755123036"></script>
+    <script src="/js/perfect-scrollbar.min.js?1755123036"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1755123036"></script>
+    <script src="/js/jquery.sticky.js?1755123036"></script>
+    <script src="/js/featherlight.min.js?1755123036"></script>
+    <script src="/js/highlight.pack.js?1755123036"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="/js/modernizr.custom-3.6.0.js?1755107231"></script>
-    <script src="/js/learn.js?1755107231"></script>
-    <script src="/js/hugo-learn.js?1755107231"></script>
+    <script src="/js/modernizr.custom-3.6.0.js?1755123036"></script>
+    <script src="/js/learn.js?1755123036"></script>
+    <script src="/js/hugo-learn.js?1755123036"></script>
 
-    <link href="/mermaid/mermaid.css?1755107231" rel="stylesheet" />
-    <script src="/mermaid/mermaid.js?1755107231"></script>
+    <link href="/mermaid/mermaid.css?1755123036" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1755123036"></script>
     <script>
         mermaid.initialize({ startOnLoad: true });
     </script>

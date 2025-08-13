@@ -12,21 +12,21 @@
     <title>Gắn Thẻ Tự Động :: Tự động hóa Data Catalog với AWS Glue &amp; ML</title>
 
     
-    <link href="/css/nucleus.css?1755107231" rel="stylesheet">
-    <link href="/css/fontawesome-all.min.css?1755107231" rel="stylesheet">
-    <link href="/css/hybrid.css?1755107231" rel="stylesheet">
-    <link href="/css/featherlight.min.css?1755107231" rel="stylesheet">
-    <link href="/css/perfect-scrollbar.min.css?1755107231" rel="stylesheet">
-    <link href="/css/auto-complete.css?1755107231" rel="stylesheet">
-    <link href="/css/atom-one-dark-reasonable.css?1755107231" rel="stylesheet">
-    <link href="/css/theme.css?1755107231" rel="stylesheet">
-    <link href="/css/hugo-theme.css?1755107231" rel="stylesheet">
+    <link href="/css/nucleus.css?1755123036" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1755123036" rel="stylesheet">
+    <link href="/css/hybrid.css?1755123036" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1755123036" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1755123036" rel="stylesheet">
+    <link href="/css/auto-complete.css?1755123036" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1755123036" rel="stylesheet">
+    <link href="/css/theme.css?1755123036" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1755123036" rel="stylesheet">
     
-    <link href="/css/theme-workshop.css?1755107231" rel="stylesheet">
+    <link href="/css/theme-workshop.css?1755123036" rel="stylesheet">
     
-    <link href="/css/fix-alignment.css?1755107231" rel="stylesheet">
+    <link href="/css/fix-alignment.css?1755123036" rel="stylesheet">
 
-    <script src="/js/jquery-3.3.1.min.js?1755107231"></script>
+    <script src="/js/jquery-3.3.1.min.js?1755123036"></script>
 
     <style>
       :root #header + #content > #left > #rlblock_left{
@@ -57,14 +57,14 @@
     <span data-search-clear=""><i class="fas fa-times"></i></span>
 </div>
 
-<script type="text/javascript" src="/js/lunr.min.js?1755107231"></script>
-<script type="text/javascript" src="/js/auto-complete.js?1755107231"></script>
+<script type="text/javascript" src="/js/lunr.min.js?1755123036"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1755123036"></script>
 <script type="text/javascript">
     
         var baseurl = "\/\/vi";
     
 </script>
-<script type="text/javascript" src="/js/search.js?1755107231"></script>
+<script type="text/javascript" src="/js/search.js?1755123036"></script>
 
     
   </div>
@@ -558,13 +558,13 @@
  
   
     
-    <li data-nav-id="/vi/5-cleanup/" title="Cleanup" class="dd-item 
+    <li data-nav-id="/vi/5-cleanup/" title="Dọn dẹp tài nguyên" class="dd-item 
         
         
         
         ">
       <a href="/vi/5-cleanup/">
-           <b> 5. </b> Cleanup
+           <b> 5. </b> Dọn dẹp tài nguyên
           
             <i class="fas fa-check read-icon"></i>
           
@@ -706,14 +706,23 @@
     <div class="wrapper">
 <nav id="TableOfContents">
   <ul>
-    <li><a href="#nội-dung">Nội Dung</a></li>
-    <li><a href="#bước-1-tạo-lambda-function">Bước 1: Tạo Lambda Function</a></li>
-    <li><a href="#bước-2-cấu-hình-function-code">Bước 2: Cấu hình Function Code</a></li>
-    <li><a href="#bước-3-cấu-hình-environment-variables">Bước 3: Cấu hình Environment Variables</a></li>
-    <li><a href="#bước-4-triển-khai-tagging-logic">Bước 4: Triển khai Tagging Logic</a></li>
-    <li><a href="#bước-5-tạo-s3-event-trigger">Bước 5: Tạo S3 Event Trigger</a></li>
-    <li><a href="#bước-6-test-automated-tagging">Bước 6: Test Automated Tagging</a></li>
+    <li><a href="#tổng-quan">Tổng Quan</a></li>
+    <li><a href="#bước-1-truy-cập-aws-lambda-console">Bước 1: Truy Cập AWS Lambda Console</a></li>
+    <li><a href="#bước-2-bắt-đầu-tạo-lambda-function">Bước 2: Bắt Đầu Tạo Lambda Function</a></li>
+    <li><a href="#bước-3-cấu-hình-lambda-function">Bước 3: Cấu Hình Lambda Function</a></li>
+    <li><a href="#bước-4-tạo-function-thành-công">Bước 4: Tạo Function Thành Công</a></li>
+    <li><a href="#bước-5-cập-nhật-code-lambda-function">Bước 5: Cập Nhật Code Lambda Function</a></li>
+    <li><a href="#bước-6-cấu-hình-environment-variables">Bước 6: Cấu Hình Environment Variables</a></li>
+    <li><a href="#bước-7-thêm-biến-s3-model-path">Bước 7: Thêm Biến S3 Model Path</a></li>
+    <li><a href="#bước-8-environment-variables-thành-công">Bước 8: Environment Variables Thành Công</a></li>
+    <li><a href="#bước-9-cấu-hình-lambda-layers">Bước 9: Cấu Hình Lambda Layers</a></li>
+    <li><a href="#bước-10-chọn-aws-layer">Bước 10: Chọn AWS Layer</a></li>
+    <li><a href="#bước-11-layer-được-thêm-thành-công">Bước 11: Layer Được Thêm Thành Công</a></li>
+    <li><a href="#bước-12-kiểm-thử-hàm-lambda">Bước 12: Kiểm Thử Hàm Lambda</a></li>
+    <li><a href="#bước-13-tạo-test-event">Bước 13: Tạo Test Event</a></li>
+    <li><a href="#bước-14-thực-thi-test-và-xác-minh-kết-quả">Bước 14: Thực Thi Test và Xác Minh Kết Quả</a></li>
     <li><a href="#xác-minh">Xác Minh</a></li>
+    <li><a href="#các-bước-tiếp-theo">Các Bước Tiếp Theo</a></li>
   </ul>
 </nav>
     </div>
@@ -739,206 +748,144 @@
 
 
 
-	<h2 id="nội-dung">Nội Dung</h2>
-<p>Trong bước này, chúng ta sẽ triển khai automated tagging sử dụng AWS Lambda để tự động áp dụng metadata tags cho các data catalog entries dựa trên kết quả ML classification.</p>
-<h2 id="bước-1-tạo-lambda-function">Bước 1: Tạo Lambda Function</h2>
-<ol>
-<li>
-<p><strong>Truy cập Lambda Console</strong></p>
+	<h2 id="tổng-quan">Tổng Quan</h2>
+<p>Trong phần này, chúng ta sẽ triển khai automated tagging sử dụng AWS Lambda để tự động áp dụng metadata tags cho các data catalog entries dựa trên kết quả ML classification.</p>
+<h2 id="bước-1-truy-cập-aws-lambda-console">Bước 1: Truy Cập AWS Lambda Console</h2>
+<p>Điều hướng đến dịch vụ AWS Lambda trong AWS Console.</p>
+<p><img src="/images/3-smart-catalog/3.3-automated-tagging/Lambda.png" alt="AWS Lambda Console"></p>
+<h2 id="bước-2-bắt-đầu-tạo-lambda-function">Bước 2: Bắt Đầu Tạo Lambda Function</h2>
+<p>Bắt đầu quá trình tạo Lambda function mới cho automated data classification.</p>
+<p><img src="/images/3-smart-catalog/3.3-automated-tagging/uuu1.png" alt="Tạo Function"></p>
+<h2 id="bước-3-cấu-hình-lambda-function">Bước 3: Cấu Hình Lambda Function</h2>
+<p>Cấu hình Lambda function với các thiết lập sau:</p>
+<p><strong>Cấu Hình Function:</strong></p>
 <ul>
-<li>Mở AWS Lambda Console</li>
-<li>Click <strong>&ldquo;Create function&rdquo;</strong></li>
-</ul>
-</li>
-<li>
-<p><strong>Cấu hình Function</strong></p>
-<ul>
-<li><strong>Tên function</strong>: <code>datacatalog-auto-tagger</code></li>
-<li><strong>Runtime</strong>: Python 3.9</li>
+<li><strong>Tên function</strong>: <code>data-catalog-classifier</code></li>
+<li><strong>Runtime</strong>: Python 3.13</li>
 <li><strong>Architecture</strong>: x86_64</li>
-<li><strong>Execution role</strong>: Sử dụng existing role <code>LambdaExecutionRole</code></li>
+<li><strong>Permissions</strong>: Use an existing role → <code>LambdaWorkshopRole</code></li>
 </ul>
-</li>
-<li>
-<p><strong>Tạo Function</strong></p>
-<ul>
-<li>Click <strong>&ldquo;Create function&rdquo;</strong></li>
-</ul>
-</li>
-</ol>
-<h2 id="bước-2-cấu-hình-function-code">Bước 2: Cấu hình Function Code</h2>
+<p><img src="/images/3-smart-catalog/3.3-automated-tagging/funtion.png" alt="Cấu Hình Function"></p>
+<h2 id="bước-4-tạo-function-thành-công">Bước 4: Tạo Function Thành Công</h2>
+<p>Lambda function đã được tạo thành công.</p>
+<p><img src="/images/3-smart-catalog/3.3-automated-tagging/funtion1.png" alt="Function Đã Tạo"></p>
+<h2 id="bước-5-cập-nhật-code-lambda-function">Bước 5: Cập Nhật Code Lambda Function</h2>
+<p>Cập nhật code Lambda function với logic automated classification.</p>
+<p><img src="/images/3-smart-catalog/3.3-automated-tagging/funtion2.png" alt="Cập Nhật Code"></p>
+<p><strong>Cập Nhật Code cho Hàm Lambda:</strong></p>
 <ol>
-<li>
-<p><strong>Cập nhật Function Code</strong></p>
-<ul>
-<li>Thay thế default code bằng automated tagging logic</li>
-<li>Sử dụng <code>lambda_function.py</code> được cung cấp trong workshop materials</li>
-</ul>
-</li>
-<li>
-<p><strong>Các Thành phần Function Chính</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">import</span> json
-</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> boto3
-</span></span><span style="display:flex;"><span><span style="color:#f92672">from</span> datetime <span style="color:#f92672">import</span> datetime
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">lambda_handler</span>(event, context):
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Khởi tạo AWS clients</span>
-</span></span><span style="display:flex;"><span>    glue_client <span style="color:#f92672">=</span> boto3<span style="color:#f92672">.</span>client(<span style="color:#e6db74">&#39;glue&#39;</span>)
-</span></span><span style="display:flex;"><span>    s3_client <span style="color:#f92672">=</span> boto3<span style="color:#f92672">.</span>client(<span style="color:#e6db74">&#39;s3&#39;</span>)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Xử lý classification results</span>
-</span></span><span style="display:flex;"><span>    classification_results <span style="color:#f92672">=</span> get_classification_results(s3_client)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Áp dụng automated tags</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> table_name, classifications <span style="color:#f92672">in</span> classification_results<span style="color:#f92672">.</span>items():
-</span></span><span style="display:flex;"><span>        apply_automated_tags(glue_client, table_name, classifications)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> {
-</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#39;statusCode&#39;</span>: <span style="color:#ae81ff">200</span>,
-</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#39;body&#39;</span>: json<span style="color:#f92672">.</span>dumps(<span style="color:#e6db74">&#39;Automated tagging completed successfully&#39;</span>)
-</span></span><span style="display:flex;"><span>    }
-</span></span></code></pre></div></li>
+<li><strong>Download Lambda code</strong>: <a href="/files/lambda_function.py">lambda_function.py</a></li>
+<li><strong>Lấy code từ workshop</strong>: Tải tệp <code>lambda_function.py</code> từ kho lưu trữ GitHub của workshop về máy tính của bạn</li>
+<li><strong>Sửa code</strong>: Trong phần Code source của hàm Lambda, xóa toàn bộ code mặc định và dán code từ tệp <code>lambda_function.py</code> đã tải về vào đó</li>
+<li><strong>Lưu code</strong>: Nhấp vào nút &ldquo;Deploy&rdquo; ở phía dưới để lưu các thay đổi</li>
 </ol>
-<h2 id="bước-3-cấu-hình-environment-variables">Bước 3: Cấu hình Environment Variables</h2>
+<h2 id="bước-6-cấu-hình-environment-variables">Bước 6: Cấu Hình Environment Variables</h2>
+<p>Thiết lập environment variables cho Lambda function.</p>
+<p><img src="/images/3-smart-catalog/3.3-automated-tagging/table11.png" alt="Environment Variables"></p>
+<p><strong>Cấu Hình Environment Variables:</strong></p>
 <ol>
-<li>
-<p><strong>Thêm Environment Variables</strong></p>
-<ul>
-<li><code>DATABASE_NAME</code>: <code>datacatalog_workshop_db</code></li>
-<li><code>BUCKET_NAME</code>: <code>glue-datacatalog-raw-data-[YOUR-ACCOUNT-ID]</code></li>
-<li><code>CLASSIFICATION_FILE</code>: <code>ml-classification-results.json</code></li>
-</ul>
-</li>
-<li>
-<p><strong>Cấu hình Timeout</strong></p>
-<ul>
-<li>Thiết lập timeout thành 5 phút</li>
-<li>Thiết lập memory thành 256 MB</li>
-</ul>
-</li>
+<li><strong>Chuyển sang tab Configuration</strong>: Trên trang chi tiết của hàm Lambda, nhấp vào tab &ldquo;Configuration&rdquo;</li>
+<li><strong>Chọn Environment variables</strong>: Ở menu bên trái, chọn &ldquo;Environment variables&rdquo;, sau đó nhấp vào nút &ldquo;Edit&rdquo;</li>
 </ol>
-<h2 id="bước-4-triển-khai-tagging-logic">Bước 4: Triển khai Tagging Logic</h2>
+<h2 id="bước-7-thêm-biến-s3-model-path">Bước 7: Thêm Biến S3 Model Path</h2>
+<p>Thêm biến environment cho đường dẫn S3 model.</p>
+<p><img src="/images/3-smart-catalog/3.3-automated-tagging/datacatalog.png" alt="Thêm Environment Variable"></p>
+<p><strong>Thêm biến:</strong></p>
 <ol>
-<li>
-<p><strong>Định nghĩa Tag Categories</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>TAG_MAPPINGS <span style="color:#f92672">=</span> {
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#39;PII&#39;</span>: {
-</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#39;DataClassification&#39;</span>: <span style="color:#e6db74">&#39;Sensitive&#39;</span>,
-</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#39;ComplianceRequired&#39;</span>: <span style="color:#e6db74">&#39;GDPR&#39;</span>,
-</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#39;AccessLevel&#39;</span>: <span style="color:#e6db74">&#39;Restricted&#39;</span>
-</span></span><span style="display:flex;"><span>    },
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#39;FINANCIAL&#39;</span>: {
-</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#39;DataClassification&#39;</span>: <span style="color:#e6db74">&#39;Confidential&#39;</span>,
-</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#39;ComplianceRequired&#39;</span>: <span style="color:#e6db74">&#39;SOX&#39;</span>,
-</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#39;AccessLevel&#39;</span>: <span style="color:#e6db74">&#39;Controlled&#39;</span>
-</span></span><span style="display:flex;"><span>    },
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#39;TEMPORAL&#39;</span>: {
-</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#39;DataClassification&#39;</span>: <span style="color:#e6db74">&#39;Internal&#39;</span>,
-</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#39;DataType&#39;</span>: <span style="color:#e6db74">&#39;Timestamp&#39;</span>,
-</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#39;AccessLevel&#39;</span>: <span style="color:#e6db74">&#39;Internal&#39;</span>
-</span></span><span style="display:flex;"><span>    },
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#39;IDENTIFIER&#39;</span>: {
-</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#39;DataClassification&#39;</span>: <span style="color:#e6db74">&#39;Internal&#39;</span>,
-</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#39;DataType&#39;</span>: <span style="color:#e6db74">&#39;Identifier&#39;</span>,
-</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#39;AccessLevel&#39;</span>: <span style="color:#e6db74">&#39;Internal&#39;</span>
+<li><strong>Nhấp vào &ldquo;Add environment variable&rdquo;</strong></li>
+<li><strong>Key</strong>: Nhập <code>S3_MODEL_PATH</code></li>
+<li><strong>Value</strong>: Nhập đường dẫn S3 của mô hình bạn đã lưu ở bước 5 của notebook: <code>s3://music-data-lake-workshop/ml-models/data_classifier.joblib</code></li>
+<li><strong>Lưu</strong>: Nhấp &ldquo;Save&rdquo; để lưu lại các biến môi trường</li>
+</ol>
+<h2 id="bước-8-environment-variables-thành-công">Bước 8: Environment Variables Thành Công</h2>
+<p>Environment variables đã được cấu hình thành công.</p>
+<p><img src="/images/3-smart-catalog/3.3-automated-tagging/datacatalog1.png" alt="Environment Variables Thành Công"></p>
+<h2 id="bước-9-cấu-hình-lambda-layers">Bước 9: Cấu Hình Lambda Layers</h2>
+<p>Cấu hình Lambda Layers để thêm các dependencies cần thiết.</p>
+<p><img src="/images/3-smart-catalog/3.3-automated-tagging/addlayer.png" alt="Thêm Layer"></p>
+<p><strong>Cách cấu hình Lambda Layers:</strong></p>
+<ol>
+<li><strong>Vào trang cấu hình của hàm Lambda</strong>: Mở hàm <code>data-catalog-classifier</code> trong AWS Lambda Console</li>
+<li><strong>Thêm Layer</strong>: Trong mục Layers (nằm ở phía dưới phần Code source), nhấp vào &ldquo;Add a layer&rdquo;</li>
+</ol>
+<h2 id="bước-10-chọn-aws-layer">Bước 10: Chọn AWS Layer</h2>
+<p>Chọn AWS layer phù hợp cho pandas support.</p>
+<p><img src="/images/3-smart-catalog/3.3-automated-tagging/addlayer1.png" alt="Chọn AWS Layer"></p>
+<p><strong>Cấu Hình Layer:</strong></p>
+<ol>
+<li><strong>Chọn &ldquo;AWS layers&rdquo;</strong></li>
+<li><strong>Trong danh sách, tìm và chọn &ldquo;AWSSDKPandas-Python39&rdquo;</strong></li>
+<li><strong>Chọn phiên bản mới nhất</strong> của Layer</li>
+</ol>
+<h2 id="bước-11-layer-được-thêm-thành-công">Bước 11: Layer Được Thêm Thành Công</h2>
+<p>AWS layer đã được thêm thành công vào Lambda function.</p>
+<p><img src="/images/3-smart-catalog/3.3-automated-tagging/addlayer2.png" alt="Layer Thành Công"></p>
+<h2 id="bước-12-kiểm-thử-hàm-lambda">Bước 12: Kiểm Thử Hàm Lambda</h2>
+<p>Kiểm thử Lambda function để đảm bảo hoạt động chính xác.</p>
+<p><img src="/images/3-smart-catalog/3.3-automated-tagging/addlayer3.png" alt="Kiểm Thử Function"></p>
+<p><strong>Kiểm Thử Hàm Lambda:</strong></p>
+<ol>
+<li><strong>Chuyển đến tab Test</strong>: Trong trang của hàm Lambda, chọn tab &ldquo;Test&rdquo;</li>
+<li><strong>Cấu hình sự kiện kiểm thử</strong>: Thiết lập test event để xác minh function hoạt động đúng</li>
+</ol>
+<h2 id="bước-13-tạo-test-event">Bước 13: Tạo Test Event</h2>
+<p>Cấu hình test event để mô phỏng việc thực thi Lambda function.</p>
+<p><img src="/images/3-smart-catalog/3.3-automated-tagging/Testevent.png" alt="Test Event"></p>
+<p><strong>Tạo Test Event:</strong></p>
+<ol>
+<li><strong>Event name</strong>: Trong mục Event name, đặt tên cho sự kiện kiểm thử, ví dụ: <code>test-event</code></li>
+<li><strong>Event JSON</strong>: Dán một đoạn code JSON vào ô Event JSON. Đoạn code này mô phỏng dữ liệu mà Lambda sẽ nhận được từ một Glue Crawler, ví dụ:</li>
+</ol>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;detail&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;databaseName&#34;</span>: <span style="color:#e6db74">&#34;music-data-lake-workshop&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;tableName&#34;</span>: <span style="color:#e6db74">&#34;customer_info_csv&#34;</span>
 </span></span><span style="display:flex;"><span>    }
 </span></span><span style="display:flex;"><span>}
-</span></span></code></pre></div></li>
-<li>
-<p><strong>Apply Tags Function</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">apply_automated_tags</span>(glue_client, table_name, classifications):
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">try</span>:
-</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># Lấy current table</span>
-</span></span><span style="display:flex;"><span>        table_response <span style="color:#f92672">=</span> glue_client<span style="color:#f92672">.</span>get_table(
-</span></span><span style="display:flex;"><span>            DatabaseName<span style="color:#f92672">=</span>os<span style="color:#f92672">.</span>environ[<span style="color:#e6db74">&#39;DATABASE_NAME&#39;</span>],
-</span></span><span style="display:flex;"><span>            Name<span style="color:#f92672">=</span>table_name
-</span></span><span style="display:flex;"><span>        )
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>        table_input <span style="color:#f92672">=</span> prepare_table_input(table_response[<span style="color:#e6db74">&#39;Table&#39;</span>])
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># Tạo tags dựa trên classifications</span>
-</span></span><span style="display:flex;"><span>        tags <span style="color:#f92672">=</span> generate_tags_from_classifications(classifications)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># Áp dụng tags cho table</span>
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> <span style="color:#e6db74">&#39;Parameters&#39;</span> <span style="color:#f92672">not</span> <span style="color:#f92672">in</span> table_input:
-</span></span><span style="display:flex;"><span>            table_input[<span style="color:#e6db74">&#39;Parameters&#39;</span>] <span style="color:#f92672">=</span> {}
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>        table_input[<span style="color:#e6db74">&#39;Parameters&#39;</span>]<span style="color:#f92672">.</span>update(tags)
-</span></span><span style="display:flex;"><span>        table_input[<span style="color:#e6db74">&#39;Parameters&#39;</span>][<span style="color:#e6db74">&#39;LastTaggedDate&#39;</span>] <span style="color:#f92672">=</span> datetime<span style="color:#f92672">.</span>now()<span style="color:#f92672">.</span>isoformat()
-</span></span><span style="display:flex;"><span>        table_input[<span style="color:#e6db74">&#39;Parameters&#39;</span>][<span style="color:#e6db74">&#39;AutoTaggedBy&#39;</span>] <span style="color:#f92672">=</span> <span style="color:#e6db74">&#39;datacatalog-auto-tagger&#39;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># Cập nhật table</span>
-</span></span><span style="display:flex;"><span>        glue_client<span style="color:#f92672">.</span>update_table(
-</span></span><span style="display:flex;"><span>            DatabaseName<span style="color:#f92672">=</span>os<span style="color:#f92672">.</span>environ[<span style="color:#e6db74">&#39;DATABASE_NAME&#39;</span>],
-</span></span><span style="display:flex;"><span>            TableInput<span style="color:#f92672">=</span>table_input
-</span></span><span style="display:flex;"><span>        )
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>        print(<span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;Successfully tagged table: </span><span style="color:#e6db74">{</span>table_name<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">except</span> <span style="color:#a6e22e">Exception</span> <span style="color:#66d9ef">as</span> e:
-</span></span><span style="display:flex;"><span>        print(<span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;Error tagging table </span><span style="color:#e6db74">{</span>table_name<span style="color:#e6db74">}</span><span style="color:#e6db74">: </span><span style="color:#e6db74">{</span>str(e)<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>)
-</span></span></code></pre></div></li>
-</ol>
-<h2 id="bước-5-tạo-s3-event-trigger">Bước 5: Tạo S3 Event Trigger</h2>
+</span></span></code></pre></div><h2 id="bước-14-thực-thi-test-và-xác-minh-kết-quả">Bước 14: Thực Thi Test và Xác Minh Kết Quả</h2>
+<p>Chạy Lambda function và xác minh kết quả trong Glue Data Catalog.</p>
+<p><img src="/images/3-smart-catalog/3.3-automated-tagging/Testevent1.png" alt="Test Thành Công"></p>
+<p><strong>Thực Thi và Xác Minh:</strong></p>
 <ol>
-<li>
-<p><strong>Cấu hình S3 Event Notification</strong></p>
-<ul>
-<li>Truy cập S3 bucket properties</li>
-<li>Thêm event notification cho object creation</li>
-<li>Thiết lập destination thành Lambda function</li>
-</ul>
-</li>
-<li>
-<p><strong>Cấu hình Event</strong></p>
-<ul>
-<li><strong>Event types</strong>: All object create events</li>
-<li><strong>Prefix</strong>: <code>ml-classification-results</code></li>
-<li><strong>Suffix</strong>: <code>.json</code></li>
-<li><strong>Destination</strong>: <code>datacatalog-auto-tagger</code> Lambda function</li>
-</ul>
-</li>
-</ol>
-<h2 id="bước-6-test-automated-tagging">Bước 6: Test Automated Tagging</h2>
-<ol>
-<li>
-<p><strong>Manual Test</strong></p>
-<ul>
-<li>Tạo test event trong Lambda console</li>
-<li>Thực thi function manually</li>
-<li>Xác minh tags được áp dụng</li>
-</ul>
-</li>
-<li>
-<p><strong>Automated Test</strong></p>
-<ul>
-<li>Upload classification results mới vào S3</li>
-<li>Xác minh Lambda function được trigger</li>
-<li>Kiểm tra Glue Catalog cho updated tags</li>
-</ul>
-</li>
+<li><strong>Chạy function thành công</strong>: Code function thực thi thành công</li>
+<li><strong>Kiểm tra kết quả</strong>: Chuyển sang <strong>AWS Glue &gt; Databases &gt; music_data_db</strong> để kiểm tra các classification tags đã được áp dụng cho tables của bạn</li>
 </ol>
 <h2 id="xác-minh">Xác Minh</h2>
-<p><strong>Xác minh Lambda function:</strong></p>
+<p><strong>Xác minh thiết lập Lambda function:</strong></p>
 <ul>
-<li>✅ Function được tạo với correct runtime</li>
+<li>✅ Function được tạo với Python 3.13 runtime</li>
+<li>✅ Tên function: <code>data-catalog-classifier</code></li>
+<li>✅ IAM role: <code>LambdaWorkshopRole</code> được cấu hình</li>
+<li>✅ Lambda code được cập nhật với classification logic</li>
+</ul>
+<p><strong>Xác minh cấu hình environment:</strong></p>
+<ul>
 <li>✅ Environment variables được cấu hình</li>
-<li>✅ IAM role permissions được thiết lập</li>
+<li>✅ S3 model path được thiết lập chính xác</li>
+<li>✅ AWS Lambda layer được thêm (AWSSDKPandas-Python39)</li>
+<li>✅ Function sẵn sàng để kiểm thử</li>
 </ul>
-<p><strong>Xác minh automated tagging:</strong></p>
+<p><strong>Xác minh automated classification:</strong></p>
 <ul>
-<li>✅ Tags được áp dụng dựa trên ML classifications</li>
-<li>✅ Compliance tags được thêm cho sensitive data</li>
-<li>✅ Access level tags được cấu hình</li>
+<li>✅ Lambda function có thể truy cập Glue Data Catalog</li>
+<li>✅ Classification logic xử lý tables chính xác</li>
+<li>✅ Tags được áp dụng dựa trên rule-based classification</li>
+<li>✅ Function thực thi không có lỗi</li>
 </ul>
-<p><strong>Xác minh automation:</strong></p>
-<ul>
-<li>✅ S3 event trigger được cấu hình</li>
-<li>✅ Function thực thi khi classification updates</li>
-<li>✅ CloudWatch logs hiển thị successful execution</li>
-</ul>
+<h2 id="các-bước-tiếp-theo">Các Bước Tiếp Theo</h2>
+<p>Sau khi Lambda function được cấu hình và kiểm thử:</p>
+<ol>
+<li><strong>Thực thi function</strong> để classify và tag các data catalog tables của bạn</li>
+<li><strong>Monitor CloudWatch logs</strong> để xác minh thực thi thành công</li>
+<li><strong>Kiểm tra Glue Data Catalog</strong> để xem các classification tags đã được áp dụng</li>
+<li><strong>Thiết lập automated triggers</strong> (tùy chọn) cho continuous classification</li>
+</ol>
 
-<div class="notices info" ><p>Hệ thống automated tagging giờ liên tục monitor classification results và áp dụng metadata tags phù hợp để duy trì data governance và compliance.</p>
+<div class="notices tip" ><p><strong>Best Practice</strong>: Kiểm thử Lambda function với một tập con nhỏ các tables trước khi chạy trên toàn bộ data catalog của bạn.</p>
+</div>
+
+
+<div class="notices info" ><p><strong>Tích Hợp</strong>: Hệ thống automated tagging sử dụng rule-based classification để phân loại dữ liệu của bạn và áp dụng metadata tags phù hợp cho data governance và compliance.</p>
 </div>
 
 
@@ -1287,19 +1234,19 @@
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="/js/clipboard.min.js?1755107231"></script>
-    <script src="/js/perfect-scrollbar.min.js?1755107231"></script>
-    <script src="/js/perfect-scrollbar.jquery.min.js?1755107231"></script>
-    <script src="/js/jquery.sticky.js?1755107231"></script>
-    <script src="/js/featherlight.min.js?1755107231"></script>
-    <script src="/js/highlight.pack.js?1755107231"></script>
+    <script src="/js/clipboard.min.js?1755123036"></script>
+    <script src="/js/perfect-scrollbar.min.js?1755123036"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1755123036"></script>
+    <script src="/js/jquery.sticky.js?1755123036"></script>
+    <script src="/js/featherlight.min.js?1755123036"></script>
+    <script src="/js/highlight.pack.js?1755123036"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="/js/modernizr.custom-3.6.0.js?1755107231"></script>
-    <script src="/js/learn.js?1755107231"></script>
-    <script src="/js/hugo-learn.js?1755107231"></script>
+    <script src="/js/modernizr.custom-3.6.0.js?1755123036"></script>
+    <script src="/js/learn.js?1755123036"></script>
+    <script src="/js/hugo-learn.js?1755123036"></script>
 
-    <link href="/mermaid/mermaid.css?1755107231" rel="stylesheet" />
-    <script src="/mermaid/mermaid.js?1755107231"></script>
+    <link href="/mermaid/mermaid.css?1755123036" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1755123036"></script>
     <script>
         mermaid.initialize({ startOnLoad: true });
     </script>

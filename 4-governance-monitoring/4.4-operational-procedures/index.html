@@ -12,21 +12,21 @@
     <title>Operational Procedures :: Data Catalog Automation with AWS Glue &amp; ML</title>
 
     
-    <link href="/css/nucleus.css?1755107231" rel="stylesheet">
-    <link href="/css/fontawesome-all.min.css?1755107231" rel="stylesheet">
-    <link href="/css/hybrid.css?1755107231" rel="stylesheet">
-    <link href="/css/featherlight.min.css?1755107231" rel="stylesheet">
-    <link href="/css/perfect-scrollbar.min.css?1755107231" rel="stylesheet">
-    <link href="/css/auto-complete.css?1755107231" rel="stylesheet">
-    <link href="/css/atom-one-dark-reasonable.css?1755107231" rel="stylesheet">
-    <link href="/css/theme.css?1755107231" rel="stylesheet">
-    <link href="/css/hugo-theme.css?1755107231" rel="stylesheet">
+    <link href="/css/nucleus.css?1755123036" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1755123036" rel="stylesheet">
+    <link href="/css/hybrid.css?1755123036" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1755123036" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1755123036" rel="stylesheet">
+    <link href="/css/auto-complete.css?1755123036" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1755123036" rel="stylesheet">
+    <link href="/css/theme.css?1755123036" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1755123036" rel="stylesheet">
     
-    <link href="/css/theme-workshop.css?1755107231" rel="stylesheet">
+    <link href="/css/theme-workshop.css?1755123036" rel="stylesheet">
     
-    <link href="/css/fix-alignment.css?1755107231" rel="stylesheet">
+    <link href="/css/fix-alignment.css?1755123036" rel="stylesheet">
 
-    <script src="/js/jquery-3.3.1.min.js?1755107231"></script>
+    <script src="/js/jquery-3.3.1.min.js?1755123036"></script>
 
     <style>
       :root #header + #content > #left > #rlblock_left{
@@ -57,14 +57,14 @@
     <span data-search-clear=""><i class="fas fa-times"></i></span>
 </div>
 
-<script type="text/javascript" src="/js/lunr.min.js?1755107231"></script>
-<script type="text/javascript" src="/js/auto-complete.js?1755107231"></script>
+<script type="text/javascript" src="/js/lunr.min.js?1755123036"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1755123036"></script>
 <script type="text/javascript">
     
         var baseurl = "\/";
     
 </script>
-<script type="text/javascript" src="/js/search.js?1755107231"></script>
+<script type="text/javascript" src="/js/search.js?1755123036"></script>
 
     
   </div>
@@ -706,8 +706,8 @@
     <div class="wrapper">
 <nav id="TableOfContents">
   <ul>
-    <li><a href="#content">Content</a></li>
-    <li><a href="#step-1-daily-operations-checklist">Step 1: Daily Operations Checklist</a></li>
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#step-1-establish-daily-operations-routine">Step 1: Establish Daily Operations Routine</a></li>
     <li><a href="#step-2-weekly-maintenance-tasks">Step 2: Weekly Maintenance Tasks</a></li>
     <li><a href="#step-3-monthly-reviews">Step 3: Monthly Reviews</a></li>
     <li><a href="#step-4-incident-response-procedures">Step 4: Incident Response Procedures</a></li>
@@ -739,52 +739,217 @@
 
 
 
-	<h2 id="content">Content</h2>
-<p>In this step, we will establish operational procedures and best practices for maintaining and operating the Data Catalog automation system in production.</p>
-<h2 id="step-1-daily-operations-checklist">Step 1: Daily Operations Checklist</h2>
+	<h2 id="overview">Overview</h2>
+<p>In this section, we will establish comprehensive operational procedures and best practices for maintaining and operating the Data Catalog automation system in production. This includes daily operations, incident response, maintenance procedures, and performance optimization.</p>
+<h2 id="step-1-establish-daily-operations-routine">Step 1: Establish Daily Operations Routine</h2>
+<p>Create systematic daily checks to ensure system health and data quality.</p>
+<p><strong>Daily Operations Framework:</strong></p>
 <ol>
 <li>
-<p><strong>Morning Health Check</strong></p>
+<p><strong>Morning System Health Check</strong>:</p>
+<p>Create an automated health check script:</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e">#!/bin/bash
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#75715e"># Daily health check script</span>
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#75715e"># Data Catalog Daily Health Check Script</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Save as: daily_health_check.sh</span>
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;=== Data Catalog Daily Health Check ===&#34;</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;==========================================&#34;</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;Data Catalog Daily Health Check&#34;</span>
 </span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;Date: </span><span style="color:#66d9ef">$(</span>date<span style="color:#66d9ef">)</span><span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;Account: </span><span style="color:#66d9ef">$(</span>aws sts get-caller-identity --query Account --output text<span style="color:#66d9ef">)</span><span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;==========================================&#34;</span>
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># Check Glue Crawlers</span>
-</span></span><span style="display:flex;"><span>aws glue get-crawlers --query <span style="color:#e6db74">&#39;Crawlers[?State!=`READY`]&#39;</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Check AWS Glue Crawlers Status</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;1. Checking Glue Crawlers...&#34;</span>
+</span></span><span style="display:flex;"><span>aws glue get-crawlers --query <span style="color:#e6db74">&#39;Crawlers[?State!=`READY`].[Name,State,LastCrawl.Status]&#39;</span> --output table
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># Check Lambda Functions</span>
-</span></span><span style="display:flex;"><span>aws lambda list-functions --query <span style="color:#e6db74">&#39;Functions[?State!=`Active`]&#39;</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Check Lambda Functions Status</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;2. Checking Lambda Functions...&#34;</span>
+</span></span><span style="display:flex;"><span>aws lambda list-functions --query <span style="color:#e6db74">&#39;Functions[?State!=`Active`].[FunctionName,State,LastUpdateStatus]&#39;</span> --output table
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># Check S3 Bucket Access</span>
-</span></span><span style="display:flex;"><span>aws s3 ls s3://glue-datacatalog-raw-data-<span style="color:#e6db74">${</span>ACCOUNT_ID<span style="color:#e6db74">}</span>/ &gt; /dev/null
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Check S3 Bucket Accessibility</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;3. Checking S3 Data Lake Access...&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> aws s3 ls s3://music-data-lake-workshop/ &gt; /dev/null 2&gt;&amp;1; <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex;"><span>    echo <span style="color:#e6db74">&#34;✅ S3 bucket accessible&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">else</span>
+</span></span><span style="display:flex;"><span>    echo <span style="color:#e6db74">&#34;❌ S3 bucket access failed&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">fi</span>
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;Health check completed&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Check Glue Database</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;4. Checking Glue Database...&#34;</span>
+</span></span><span style="display:flex;"><span>aws glue get-database --name music_data_db --query <span style="color:#e6db74">&#39;Database.Name&#39;</span> --output text
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Check Recent Job Runs</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;5. Checking Recent Glue Job Runs...&#34;</span>
+</span></span><span style="display:flex;"><span>aws glue get-job-runs --job-name lineage-tracking-job --max-items <span style="color:#ae81ff">5</span> --query <span style="color:#e6db74">&#39;JobRuns[*].[Id,JobRunState,StartedOn]&#39;</span> --output table
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;==========================================&#34;</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;Health check completed at </span><span style="color:#66d9ef">$(</span>date<span style="color:#66d9ef">)</span><span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;==========================================&#34;</span>
 </span></span></code></pre></div></li>
 <li>
-<p><strong>Data Quality Validation</strong></p>
+<p><strong>Data Quality Validation Routine</strong>:</p>
+<p>Implement comprehensive data quality checks:</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">import</span> boto3
-</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> pandas <span style="color:#66d9ef">as</span> pd
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> json
+</span></span><span style="display:flex;"><span><span style="color:#f92672">from</span> datetime <span style="color:#f92672">import</span> datetime, timedelta
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">daily_data_quality_check</span>():
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;Comprehensive daily data quality validation&#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>    glue_client <span style="color:#f92672">=</span> boto3<span style="color:#f92672">.</span>client(<span style="color:#e6db74">&#39;glue&#39;</span>)
+</span></span><span style="display:flex;"><span>    s3_client <span style="color:#f92672">=</span> boto3<span style="color:#f92672">.</span>client(<span style="color:#e6db74">&#39;s3&#39;</span>)
+</span></span><span style="display:flex;"><span>    cloudwatch <span style="color:#f92672">=</span> boto3<span style="color:#f92672">.</span>client(<span style="color:#e6db74">&#39;cloudwatch&#39;</span>)
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Get table statistics</span>
-</span></span><span style="display:flex;"><span>    tables <span style="color:#f92672">=</span> glue_client<span style="color:#f92672">.</span>get_tables(DatabaseName<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;datacatalog_workshop_db&#39;</span>)
+</span></span><span style="display:flex;"><span>    print(<span style="color:#e6db74">&#34;Starting daily data quality check...&#34;</span>)
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> table <span style="color:#f92672">in</span> tables[<span style="color:#e6db74">&#39;TableList&#39;</span>]:
-</span></span><span style="display:flex;"><span>        table_name <span style="color:#f92672">=</span> table[<span style="color:#e6db74">&#39;Name&#39;</span>]
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Get all tables in the workshop database</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">try</span>:
+</span></span><span style="display:flex;"><span>        tables_response <span style="color:#f92672">=</span> glue_client<span style="color:#f92672">.</span>get_tables(DatabaseName<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;music_data_db&#39;</span>)
+</span></span><span style="display:flex;"><span>        tables <span style="color:#f92672">=</span> tables_response[<span style="color:#e6db74">&#39;TableList&#39;</span>]
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># Check for schema changes</span>
-</span></span><span style="display:flex;"><span>        check_schema_drift(table_name)
+</span></span><span style="display:flex;"><span>        quality_metrics <span style="color:#f92672">=</span> {
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#39;total_tables&#39;</span>: len(tables),
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#39;tables_with_data&#39;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#39;tables_with_recent_updates&#39;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#39;schema_drift_detected&#39;</span>: <span style="color:#ae81ff">0</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#39;classification_coverage&#39;</span>: <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span>        }
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># Validate data freshness</span>
-</span></span><span style="display:flex;"><span>        check_data_freshness(table_name)
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> table <span style="color:#f92672">in</span> tables:
+</span></span><span style="display:flex;"><span>            table_name <span style="color:#f92672">=</span> table[<span style="color:#e6db74">&#39;Name&#39;</span>]
+</span></span><span style="display:flex;"><span>            print(<span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;Checking table: </span><span style="color:#e6db74">{</span>table_name<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>)
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># Check data quality metrics</span>
-</span></span><span style="display:flex;"><span>        validate_data_quality(table_name)
-</span></span></code></pre></div></li>
+</span></span><span style="display:flex;"><span>            <span style="color:#75715e"># Check if table has data</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">if</span> check_table_has_data(s3_client, table):
+</span></span><span style="display:flex;"><span>                quality_metrics[<span style="color:#e6db74">&#39;tables_with_data&#39;</span>] <span style="color:#f92672">+=</span> <span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            <span style="color:#75715e"># Check for recent updates</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">if</span> check_recent_updates(table):
+</span></span><span style="display:flex;"><span>                quality_metrics[<span style="color:#e6db74">&#39;tables_with_recent_updates&#39;</span>] <span style="color:#f92672">+=</span> <span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            <span style="color:#75715e"># Check for schema drift</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">if</span> check_schema_drift(glue_client, table_name):
+</span></span><span style="display:flex;"><span>                quality_metrics[<span style="color:#e6db74">&#39;schema_drift_detected&#39;</span>] <span style="color:#f92672">+=</span> <span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            <span style="color:#75715e"># Check classification coverage</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">if</span> check_classification_coverage(table):
+</span></span><span style="display:flex;"><span>                quality_metrics[<span style="color:#e6db74">&#39;classification_coverage&#39;</span>] <span style="color:#f92672">+=</span> <span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># Publish metrics to CloudWatch</span>
+</span></span><span style="display:flex;"><span>        publish_quality_metrics(cloudwatch, quality_metrics)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># Generate quality report</span>
+</span></span><span style="display:flex;"><span>        generate_quality_report(quality_metrics)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">except</span> <span style="color:#a6e22e">Exception</span> <span style="color:#66d9ef">as</span> e:
+</span></span><span style="display:flex;"><span>        print(<span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;Error during data quality check: </span><span style="color:#e6db74">{</span>str(e)<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>)
+</span></span><span style="display:flex;"><span>        send_alert(<span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;Data quality check failed: </span><span style="color:#e6db74">{</span>str(e)<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">check_table_has_data</span>(s3_client, table):
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;Check if table has data in S3&#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">try</span>:
+</span></span><span style="display:flex;"><span>        location <span style="color:#f92672">=</span> table[<span style="color:#e6db74">&#39;StorageDescriptor&#39;</span>][<span style="color:#e6db74">&#39;Location&#39;</span>]
+</span></span><span style="display:flex;"><span>        bucket <span style="color:#f92672">=</span> location<span style="color:#f92672">.</span>split(<span style="color:#e6db74">&#39;/&#39;</span>)[<span style="color:#ae81ff">2</span>]
+</span></span><span style="display:flex;"><span>        prefix <span style="color:#f92672">=</span> <span style="color:#e6db74">&#39;/&#39;</span><span style="color:#f92672">.</span>join(location<span style="color:#f92672">.</span>split(<span style="color:#e6db74">&#39;/&#39;</span>)[<span style="color:#ae81ff">3</span>:])
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        response <span style="color:#f92672">=</span> s3_client<span style="color:#f92672">.</span>list_objects_v2(Bucket<span style="color:#f92672">=</span>bucket, Prefix<span style="color:#f92672">=</span>prefix, MaxKeys<span style="color:#f92672">=</span><span style="color:#ae81ff">1</span>)
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> <span style="color:#e6db74">&#39;Contents&#39;</span> <span style="color:#f92672">in</span> response <span style="color:#f92672">and</span> len(response[<span style="color:#e6db74">&#39;Contents&#39;</span>]) <span style="color:#f92672">&gt;</span> <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">except</span>:
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> <span style="color:#66d9ef">False</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">check_recent_updates</span>(table):
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;Check if table was updated recently&#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">try</span>:
+</span></span><span style="display:flex;"><span>        update_time <span style="color:#f92672">=</span> table<span style="color:#f92672">.</span>get(<span style="color:#e6db74">&#39;UpdateTime&#39;</span>)
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> update_time:
+</span></span><span style="display:flex;"><span>            <span style="color:#75715e"># Check if updated within last 24 hours</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">return</span> (datetime<span style="color:#f92672">.</span>now() <span style="color:#f92672">-</span> update_time)<span style="color:#f92672">.</span>days <span style="color:#f92672">&lt;</span> <span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> <span style="color:#66d9ef">False</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">except</span>:
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> <span style="color:#66d9ef">False</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">check_schema_drift</span>(glue_client, table_name):
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;Check for schema changes&#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">try</span>:
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># Get table versions to detect schema changes</span>
+</span></span><span style="display:flex;"><span>        versions <span style="color:#f92672">=</span> glue_client<span style="color:#f92672">.</span>get_table_versions(
+</span></span><span style="display:flex;"><span>            DatabaseName<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;music_data_db&#39;</span>,
+</span></span><span style="display:flex;"><span>            TableName<span style="color:#f92672">=</span>table_name,
+</span></span><span style="display:flex;"><span>            MaxResults<span style="color:#f92672">=</span><span style="color:#ae81ff">2</span>
+</span></span><span style="display:flex;"><span>        )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> len(versions[<span style="color:#e6db74">&#39;TableVersions&#39;</span>]) <span style="color:#f92672">&gt;</span> <span style="color:#ae81ff">1</span>:
+</span></span><span style="display:flex;"><span>            current_schema <span style="color:#f92672">=</span> versions[<span style="color:#e6db74">&#39;TableVersions&#39;</span>][<span style="color:#ae81ff">0</span>][<span style="color:#e6db74">&#39;Table&#39;</span>][<span style="color:#e6db74">&#39;StorageDescriptor&#39;</span>][<span style="color:#e6db74">&#39;Columns&#39;</span>]
+</span></span><span style="display:flex;"><span>            previous_schema <span style="color:#f92672">=</span> versions[<span style="color:#e6db74">&#39;TableVersions&#39;</span>][<span style="color:#ae81ff">1</span>][<span style="color:#e6db74">&#39;Table&#39;</span>][<span style="color:#e6db74">&#39;StorageDescriptor&#39;</span>][<span style="color:#e6db74">&#39;Columns&#39;</span>]
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">return</span> current_schema <span style="color:#f92672">!=</span> previous_schema
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> <span style="color:#66d9ef">False</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">except</span>:
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> <span style="color:#66d9ef">False</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">check_classification_coverage</span>(table):
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;Check if table has classification tags&#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>    parameters <span style="color:#f92672">=</span> table<span style="color:#f92672">.</span>get(<span style="color:#e6db74">&#39;Parameters&#39;</span>, {})
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> <span style="color:#e6db74">&#39;DataCategory&#39;</span> <span style="color:#f92672">in</span> parameters <span style="color:#f92672">and</span> <span style="color:#e6db74">&#39;ClassificationMethod&#39;</span> <span style="color:#f92672">in</span> parameters
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">publish_quality_metrics</span>(cloudwatch, metrics):
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;Publish quality metrics to CloudWatch&#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">try</span>:
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> metric_name, value <span style="color:#f92672">in</span> metrics<span style="color:#f92672">.</span>items():
+</span></span><span style="display:flex;"><span>            cloudwatch<span style="color:#f92672">.</span>put_metric_data(
+</span></span><span style="display:flex;"><span>                Namespace<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;DataCatalog/Quality&#39;</span>,
+</span></span><span style="display:flex;"><span>                MetricData<span style="color:#f92672">=</span>[
+</span></span><span style="display:flex;"><span>                    {
+</span></span><span style="display:flex;"><span>                        <span style="color:#e6db74">&#39;MetricName&#39;</span>: metric_name,
+</span></span><span style="display:flex;"><span>                        <span style="color:#e6db74">&#39;Value&#39;</span>: value,
+</span></span><span style="display:flex;"><span>                        <span style="color:#e6db74">&#39;Unit&#39;</span>: <span style="color:#e6db74">&#39;Count&#39;</span>,
+</span></span><span style="display:flex;"><span>                        <span style="color:#e6db74">&#39;Timestamp&#39;</span>: datetime<span style="color:#f92672">.</span>now()
+</span></span><span style="display:flex;"><span>                    }
+</span></span><span style="display:flex;"><span>                ]
+</span></span><span style="display:flex;"><span>            )
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">except</span> <span style="color:#a6e22e">Exception</span> <span style="color:#66d9ef">as</span> e:
+</span></span><span style="display:flex;"><span>        print(<span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;Failed to publish metrics: </span><span style="color:#e6db74">{</span>str(e)<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">generate_quality_report</span>(metrics):
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;Generate daily quality report&#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>    report <span style="color:#f92672">=</span> <span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;&#34;&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">Data Quality Report - </span><span style="color:#e6db74">{</span>datetime<span style="color:#f92672">.</span>now()<span style="color:#f92672">.</span>strftime(<span style="color:#e6db74">&#39;%Y-%m-</span><span style="color:#e6db74">%d</span><span style="color:#e6db74">&#39;</span>)<span style="color:#e6db74">}</span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">================================================
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">Total Tables: </span><span style="color:#e6db74">{</span>metrics[<span style="color:#e6db74">&#39;total_tables&#39;</span>]<span style="color:#e6db74">}</span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">Tables with Data: </span><span style="color:#e6db74">{</span>metrics[<span style="color:#e6db74">&#39;tables_with_data&#39;</span>]<span style="color:#e6db74">}</span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">Recently Updated Tables: </span><span style="color:#e6db74">{</span>metrics[<span style="color:#e6db74">&#39;tables_with_recent_updates&#39;</span>]<span style="color:#e6db74">}</span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">Schema Drift Detected: </span><span style="color:#e6db74">{</span>metrics[<span style="color:#e6db74">&#39;schema_drift_detected&#39;</span>]<span style="color:#e6db74">}</span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">Classification Coverage: </span><span style="color:#e6db74">{</span>metrics[<span style="color:#e6db74">&#39;classification_coverage&#39;</span>]<span style="color:#e6db74">}</span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">Quality Score: </span><span style="color:#e6db74">{</span>(metrics[<span style="color:#e6db74">&#39;classification_coverage&#39;</span>] <span style="color:#f92672">/</span> metrics[<span style="color:#e6db74">&#39;total_tables&#39;</span>] <span style="color:#f92672">*</span> <span style="color:#ae81ff">100</span>)<span style="color:#e6db74">:</span><span style="color:#e6db74">.1f</span><span style="color:#e6db74">}</span><span style="color:#e6db74">%
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">&#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    print(report)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Save report to S3</span>
+</span></span><span style="display:flex;"><span>    s3_client <span style="color:#f92672">=</span> boto3<span style="color:#f92672">.</span>client(<span style="color:#e6db74">&#39;s3&#39;</span>)
+</span></span><span style="display:flex;"><span>    s3_client<span style="color:#f92672">.</span>put_object(
+</span></span><span style="display:flex;"><span>        Bucket<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;music-data-lake-workshop&#39;</span>,
+</span></span><span style="display:flex;"><span>        Key<span style="color:#f92672">=</span><span style="color:#e6db74">f</span><span style="color:#e6db74">&#39;quality-reports/daily-report-</span><span style="color:#e6db74">{</span>datetime<span style="color:#f92672">.</span>now()<span style="color:#f92672">.</span>strftime(<span style="color:#e6db74">&#34;%Y-%m-</span><span style="color:#e6db74">%d</span><span style="color:#e6db74">&#34;</span>)<span style="color:#e6db74">}</span><span style="color:#e6db74">.txt&#39;</span>,
+</span></span><span style="display:flex;"><span>        Body<span style="color:#f92672">=</span>report
+</span></span><span style="display:flex;"><span>    )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">send_alert</span>(message):
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;Send alert for critical issues&#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Implement SNS notification or other alerting mechanism</span>
+</span></span><span style="display:flex;"><span>    print(<span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;ALERT: </span><span style="color:#e6db74">{</span>message<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Run daily check</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> __name__ <span style="color:#f92672">==</span> <span style="color:#e6db74">&#34;__main__&#34;</span>:
+</span></span><span style="display:flex;"><span>    daily_data_quality_check()
+</span></span></code></pre></div><pre><code>    # Validate data freshness
+    check_data_freshness(table_name)
+
+    # Check data quality metrics
+    validate_data_quality(table_name)
+</code></pre>
+<pre tabindex="0"><code></code></pre></li>
 </ol>
 <h2 id="step-2-weekly-maintenance-tasks">Step 2: Weekly Maintenance Tasks</h2>
 <ol>
@@ -1355,19 +1520,19 @@
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="/js/clipboard.min.js?1755107231"></script>
-    <script src="/js/perfect-scrollbar.min.js?1755107231"></script>
-    <script src="/js/perfect-scrollbar.jquery.min.js?1755107231"></script>
-    <script src="/js/jquery.sticky.js?1755107231"></script>
-    <script src="/js/featherlight.min.js?1755107231"></script>
-    <script src="/js/highlight.pack.js?1755107231"></script>
+    <script src="/js/clipboard.min.js?1755123036"></script>
+    <script src="/js/perfect-scrollbar.min.js?1755123036"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1755123036"></script>
+    <script src="/js/jquery.sticky.js?1755123036"></script>
+    <script src="/js/featherlight.min.js?1755123036"></script>
+    <script src="/js/highlight.pack.js?1755123036"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="/js/modernizr.custom-3.6.0.js?1755107231"></script>
-    <script src="/js/learn.js?1755107231"></script>
-    <script src="/js/hugo-learn.js?1755107231"></script>
+    <script src="/js/modernizr.custom-3.6.0.js?1755123036"></script>
+    <script src="/js/learn.js?1755123036"></script>
+    <script src="/js/hugo-learn.js?1755123036"></script>
 
-    <link href="/mermaid/mermaid.css?1755107231" rel="stylesheet" />
-    <script src="/mermaid/mermaid.js?1755107231"></script>
+    <link href="/mermaid/mermaid.css?1755123036" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1755123036"></script>
     <script>
         mermaid.initialize({ startOnLoad: true });
     </script>

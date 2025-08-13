@@ -12,21 +12,21 @@
     <title>Cleanup Resources :: Data Catalog Automation with AWS Glue &amp; ML</title>
 
     
-    <link href="/css/nucleus.css?1755107231" rel="stylesheet">
-    <link href="/css/fontawesome-all.min.css?1755107231" rel="stylesheet">
-    <link href="/css/hybrid.css?1755107231" rel="stylesheet">
-    <link href="/css/featherlight.min.css?1755107231" rel="stylesheet">
-    <link href="/css/perfect-scrollbar.min.css?1755107231" rel="stylesheet">
-    <link href="/css/auto-complete.css?1755107231" rel="stylesheet">
-    <link href="/css/atom-one-dark-reasonable.css?1755107231" rel="stylesheet">
-    <link href="/css/theme.css?1755107231" rel="stylesheet">
-    <link href="/css/hugo-theme.css?1755107231" rel="stylesheet">
+    <link href="/css/nucleus.css?1755123036" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1755123036" rel="stylesheet">
+    <link href="/css/hybrid.css?1755123036" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1755123036" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1755123036" rel="stylesheet">
+    <link href="/css/auto-complete.css?1755123036" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1755123036" rel="stylesheet">
+    <link href="/css/theme.css?1755123036" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1755123036" rel="stylesheet">
     
-    <link href="/css/theme-workshop.css?1755107231" rel="stylesheet">
+    <link href="/css/theme-workshop.css?1755123036" rel="stylesheet">
     
-    <link href="/css/fix-alignment.css?1755107231" rel="stylesheet">
+    <link href="/css/fix-alignment.css?1755123036" rel="stylesheet">
 
-    <script src="/js/jquery-3.3.1.min.js?1755107231"></script>
+    <script src="/js/jquery-3.3.1.min.js?1755123036"></script>
 
     <style>
       :root #header + #content > #left > #rlblock_left{
@@ -57,14 +57,14 @@
     <span data-search-clear=""><i class="fas fa-times"></i></span>
 </div>
 
-<script type="text/javascript" src="/js/lunr.min.js?1755107231"></script>
-<script type="text/javascript" src="/js/auto-complete.js?1755107231"></script>
+<script type="text/javascript" src="/js/lunr.min.js?1755123036"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1755123036"></script>
 <script type="text/javascript">
     
         var baseurl = "\/";
     
 </script>
-<script type="text/javascript" src="/js/search.js?1755107231"></script>
+<script type="text/javascript" src="/js/search.js?1755123036"></script>
 
     
   </div>
@@ -701,26 +701,44 @@
 <nav id="TableOfContents">
   <ul>
     <li><a href="#overview">Overview</a></li>
-    <li><a href="#resources-to-delete">Resources to Delete</a>
+    <li><a href="#cleanup-order-important---follow-this-sequence">Cleanup Order (IMPORTANT - Follow This Sequence)</a>
       <ul>
-        <li><a href="#1-machine-learning-resources-high-cost---delete-first"><strong>1. Machine Learning Resources (High Cost - Delete First)</strong></a></li>
-        <li><a href="#2-compute-resources"><strong>2. Compute Resources</strong></a></li>
-        <li><a href="#3-storage-resources"><strong>3. Storage Resources</strong></a></li>
-        <li><a href="#4-security--access-resources"><strong>4. Security &amp; Access Resources</strong></a></li>
-        <li><a href="#5-monitoring-resources"><strong>5. Monitoring Resources</strong></a></li>
-        <li><a href="#6-networking-if-created"><strong>6. Networking (if created)</strong></a></li>
+        <li><a href="#-priority-1-high-cost-services-delete-first"><strong>🚨 Priority 1: High-Cost Services (Delete FIRST)</strong></a></li>
+        <li><a href="#-priority-2-compute-resources"><strong>⚡ Priority 2: Compute Resources</strong></a></li>
+        <li><a href="#-priority-3-storage-resources-data-loss-warning"><strong>💾 Priority 3: Storage Resources (Data Loss Warning)</strong></a></li>
+        <li><a href="#-priority-4-governance--security"><strong>🔐 Priority 4: Governance &amp; Security</strong></a></li>
       </ul>
     </li>
     <li><a href="#step-by-step-cleanup-instructions">Step-by-Step Cleanup Instructions</a>
       <ul>
-        <li><a href="#step-1-stop-high-cost-services-urgent"><strong>Step 1: Stop High-Cost Services (URGENT)</strong></a></li>
-        <li><a href="#step-2-remove-compute-resources"><strong>Step 2: Remove Compute Resources</strong></a></li>
-        <li><a href="#step-3-clean-storage-data-loss-warning"><strong>Step 3: Clean Storage (Data Loss Warning)</strong></a></li>
-        <li><a href="#step-4-remove-security-resources"><strong>Step 4: Remove Security Resources</strong></a></li>
+        <li><a href="#step-1-delete-sagemaker-resources-highest-priority"><strong>Step 1: Delete SageMaker Resources (HIGHEST PRIORITY)</strong></a></li>
+        <li><a href="#step-2-delete-aws-glue-jobs"><strong>Step 2: Delete AWS Glue Jobs</strong></a></li>
+        <li><a href="#step-3-delete-aws-glue-crawlers"><strong>Step 3: Delete AWS Glue Crawlers</strong></a></li>
+        <li><a href="#step-4-delete-lambda-functions"><strong>Step 4: Delete Lambda Functions</strong></a></li>
+        <li><a href="#step-5-delete-s3-buckets--data-loss-warning"><strong>Step 5: Delete S3 Buckets (⚠️ DATA LOSS WARNING)</strong></a></li>
+        <li><a href="#step-6-remove-lake-formation-resources"><strong>Step 6: Remove Lake Formation Resources</strong></a></li>
+        <li><a href="#step-7-delete-iam-roles-final-step"><strong>Step 7: Delete IAM Roles (FINAL STEP)</strong></a></li>
+        <li><a href="#step-8-clean-up-additional-resources-no-screenshots"><strong>Step 8: Clean Up Additional Resources (No Screenshots)</strong></a></li>
+        <li><a href="#step-9-automated-cleanup-script-optional"><strong>Step 9: Automated Cleanup Script (Optional)</strong></a></li>
       </ul>
     </li>
-    <li><a href="#cost-verification">Cost Verification</a></li>
-    <li><a href="#automated-cleanup-script">Automated Cleanup Script</a></li>
+    <li><a href="#final-verification-checklist">Final Verification Checklist</a>
+      <ul>
+        <li><a href="#-high-cost-services-removed"><strong>✅ High-Cost Services Removed:</strong></a></li>
+        <li><a href="#-compute-resources-removed"><strong>✅ Compute Resources Removed:</strong></a></li>
+        <li><a href="#-storage-resources-removed"><strong>✅ Storage Resources Removed:</strong></a></li>
+        <li><a href="#-security--governance-removed"><strong>✅ Security &amp; Governance Removed:</strong></a></li>
+        <li><a href="#-cost-verification"><strong>✅ Cost Verification:</strong></a></li>
+      </ul>
+    </li>
+    <li><a href="#troubleshooting-common-issues">Troubleshooting Common Issues</a>
+      <ul>
+        <li><a href="#issue-cannot-delete-iam-role"><strong>Issue: Cannot Delete IAM Role</strong></a></li>
+        <li><a href="#issue-s3-bucket-won"><strong>Issue: S3 Bucket Won&rsquo;t Delete</strong></a></li>
+        <li><a href="#issue-glue-job-won"><strong>Issue: Glue Job Won&rsquo;t Delete</strong></a></li>
+        <li><a href="#issue-sagemaker-notebook-won"><strong>Issue: SageMaker Notebook Won&rsquo;t Delete</strong></a></li>
+      </ul>
+    </li>
   </ul>
 </nav>
     </div>
@@ -746,104 +764,712 @@
 
 
 
-	<h1 id="cleanup-resources">Cleanup Resources</h1>
-<h2 id="overview">Overview</h2>
+	<h2 id="overview">Overview</h2>
 <p>This section guides you through the <strong>safe and complete removal</strong> of all AWS resources created during the workshop. Proper cleanup is essential to avoid unexpected charges and maintain a clean AWS environment.</p>
 
-<div class="notices warning" ><p><strong>IMPORTANT</strong>: Follow this cleanup process carefully to avoid ongoing AWS charges. Some services like SageMaker endpoints and running instances can incur significant costs if left running.</p>
+<div class="notices warning" ><p><strong>CRITICAL</strong>: Follow this cleanup process in the exact order shown to avoid ongoing AWS charges. Some services like SageMaker notebooks and running instances can incur significant costs if left running.</p>
 </div>
 
-<h2 id="resources-to-delete">Resources to Delete</h2>
-<h3 id="1-machine-learning-resources-high-cost---delete-first"><strong>1. Machine Learning Resources (High Cost - Delete First)</strong></h3>
-<ul>
-<li><strong>SageMaker Endpoints</strong> - Delete inference endpoints to stop hourly charges</li>
-<li><strong>SageMaker Models</strong> - Remove trained models and artifacts</li>
-<li><strong>SageMaker Training Jobs</strong> - Clean up any running training instances</li>
-<li><strong>SageMaker Notebooks</strong> - Stop and delete notebook instances</li>
-</ul>
-<h3 id="2-compute-resources"><strong>2. Compute Resources</strong></h3>
-<ul>
-<li><strong>Lambda Functions</strong> - Delete automated tagging functions</li>
+<h2 id="cleanup-order-important---follow-this-sequence">Cleanup Order (IMPORTANT - Follow This Sequence)</h2>
+<h3 id="-priority-1-high-cost-services-delete-first"><strong>🚨 Priority 1: High-Cost Services (Delete FIRST)</strong></h3>
+<ol>
+<li><strong>SageMaker Notebook Instances</strong> - Stop and delete to avoid hourly charges</li>
+<li><strong>SageMaker Models &amp; Endpoints</strong> - Remove ML inference resources</li>
+</ol>
+<h3 id="-priority-2-compute-resources"><strong>⚡ Priority 2: Compute Resources</strong></h3>
+<ol start="3">
+<li><strong>AWS Glue Jobs</strong> - Delete ETL jobs and lineage tracking</li>
 <li><strong>AWS Glue Crawlers</strong> - Remove data discovery crawlers</li>
-<li><strong>AWS Glue Jobs</strong> - Delete ETL jobs and scripts</li>
-<li><strong>AWS Glue Development Endpoints</strong> - Remove any dev endpoints</li>
-</ul>
-<h3 id="3-storage-resources"><strong>3. Storage Resources</strong></h3>
-<ul>
-<li><strong>S3 Buckets</strong> - Empty and delete all workshop buckets
-<ul>
-<li>Raw data bucket</li>
-<li>Processed data bucket</li>
-<li>Scripts and artifacts bucket</li>
-<li>Logs bucket</li>
-</ul>
-</li>
-<li><strong>Data Catalog</strong> - Remove databases and tables</li>
-<li><strong>CloudWatch Logs</strong> - Delete log groups to avoid storage costs</li>
-</ul>
-<h3 id="4-security--access-resources"><strong>4. Security &amp; Access Resources</strong></h3>
-<ul>
-<li><strong>IAM Roles</strong> - Delete workshop-specific roles
-<ul>
-<li>GlueServiceRole</li>
-<li>SageMakerExecutionRole</li>
-<li>LambdaExecutionRole</li>
-<li>LakeFormationServiceRole</li>
-</ul>
-</li>
-<li><strong>IAM Policies</strong> - Remove custom policies</li>
-<li><strong>Lake Formation Permissions</strong> - Revoke data access permissions</li>
-</ul>
-<h3 id="5-monitoring-resources"><strong>5. Monitoring Resources</strong></h3>
-<ul>
-<li><strong>CloudWatch Dashboards</strong> - Delete custom dashboards</li>
-<li><strong>CloudWatch Alarms</strong> - Remove monitoring alarms</li>
-<li><strong>SNS Topics</strong> - Delete notification topics</li>
-<li><strong>Cost Budgets</strong> - Remove workshop budgets</li>
-</ul>
-<h3 id="6-networking-if-created"><strong>6. Networking (if created)</strong></h3>
-<ul>
-<li><strong>VPC Endpoints</strong> - Delete any S3/Glue VPC endpoints</li>
-<li><strong>Security Groups</strong> - Remove workshop-specific security groups</li>
-</ul>
-<h2 id="step-by-step-cleanup-instructions">Step-by-Step Cleanup Instructions</h2>
-<h3 id="step-1-stop-high-cost-services-urgent"><strong>Step 1: Stop High-Cost Services (URGENT)</strong></h3>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Stop SageMaker endpoint (prevents hourly charges)</span>
-</span></span><span style="display:flex;"><span>aws sagemaker delete-endpoint --endpoint-name music-classification-endpoint
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># Delete SageMaker model</span>
-</span></span><span style="display:flex;"><span>aws sagemaker delete-model --model-name music-classification-model
-</span></span></code></pre></div><h3 id="step-2-remove-compute-resources"><strong>Step 2: Remove Compute Resources</strong></h3>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Delete Glue crawler</span>
-</span></span><span style="display:flex;"><span>aws glue delete-crawler --name music-data-crawler
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># Delete Lambda function</span>
-</span></span><span style="display:flex;"><span>aws lambda delete-function --function-name music-auto-tagging
-</span></span></code></pre></div><h3 id="step-3-clean-storage-data-loss-warning"><strong>Step 3: Clean Storage (Data Loss Warning)</strong></h3>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Empty S3 bucket (THIS DELETES ALL DATA)</span>
-</span></span><span style="display:flex;"><span>aws s3 rm s3://your-workshop-bucket --recursive
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># Delete S3 bucket</span>
-</span></span><span style="display:flex;"><span>aws s3 rb s3://your-workshop-bucket
-</span></span></code></pre></div><h3 id="step-4-remove-security-resources"><strong>Step 4: Remove Security Resources</strong></h3>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Delete IAM roles</span>
-</span></span><span style="display:flex;"><span>aws iam delete-role --role-name GlueServiceRole
-</span></span><span style="display:flex;"><span>aws iam delete-role --role-name SageMakerExecutionRole
-</span></span></code></pre></div><h2 id="cost-verification">Cost Verification</h2>
-<p>After cleanup, verify no ongoing charges:</p>
-<ul>
-<li><strong>AWS Billing Dashboard</strong> - Check for $0.00 daily charges</li>
-<li><strong>Cost Explorer</strong> - Verify no active resource costs</li>
-<li><strong>Service-specific consoles</strong> - Double-check no resources remain</li>
-</ul>
+<li><strong>Lambda Functions</strong> - Delete automated classification functions</li>
+</ol>
+<h3 id="-priority-3-storage-resources-data-loss-warning"><strong>💾 Priority 3: Storage Resources (Data Loss Warning)</strong></h3>
+<ol start="6">
+<li><strong>S3 Buckets</strong> - Empty and delete all workshop buckets</li>
+<li><strong>Data Catalog Tables</strong> - Remove from Glue catalog</li>
+</ol>
+<h3 id="-priority-4-governance--security"><strong>🔐 Priority 4: Governance &amp; Security</strong></h3>
+<ol start="8">
+<li><strong>Lake Formation</strong> - Remove data lake locations and permissions</li>
+<li><strong>IAM Roles</strong> - Delete workshop-specific roles (LAST)</li>
+</ol>
 
-<div class="notices tip" ><p><strong>Pro Tip</strong>: Set up a billing alert for $1 to catch any missed resources that might incur charges.</p>
+<div class="notices tip" ><p><strong>Why This Order Matters</strong>: Deleting IAM roles first will prevent you from deleting other resources. Always delete IAM roles LAST.</p>
 </div>
 
-<h2 id="automated-cleanup-script">Automated Cleanup Script</h2>
-<p>Use the provided script for comprehensive cleanup:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>python scripts/cleanup_workshop.py --confirm-delete-all
-</span></span></code></pre></div><p>This script will systematically remove all workshop resources and verify complete cleanup.</p>
+<h2 id="step-by-step-cleanup-instructions">Step-by-Step Cleanup Instructions</h2>
+<h3 id="step-1-delete-sagemaker-resources-highest-priority"><strong>Step 1: Delete SageMaker Resources (HIGHEST PRIORITY)</strong></h3>
+<p>Stop and delete SageMaker notebook instances to avoid hourly charges.</p>
+<p><img src="/images/5-cleanup/w1.png" alt="Stop SageMaker Notebook"></p>
+<p><strong>Stop SageMaker Notebook Instance:</strong></p>
+<ol>
+<li><strong>Navigate to SageMaker Console</strong></li>
+<li><strong>Go to &ldquo;Notebook instances&rdquo;</strong> in the left sidebar</li>
+<li><strong>Find your workshop notebook</strong> (e.g., <code>sagemaker-workshop</code>)</li>
+<li><strong>Click &ldquo;Stop&rdquo;</strong> to stop the running instance</li>
+<li><strong>Wait for status</strong> to change from &ldquo;InService&rdquo; to &ldquo;Stopped&rdquo;</li>
+</ol>
+<p><img src="/images/5-cleanup/w2.png" alt="Delete SageMaker Notebook"></p>
+<p><strong>Delete SageMaker Notebook Instance:</strong></p>
+<ol>
+<li><strong>Select the stopped notebook instance</strong></li>
+<li><strong>Click &ldquo;Actions&rdquo; → &ldquo;Delete&rdquo;</strong></li>
+<li><strong>Confirm deletion</strong> by typing the notebook name</li>
+<li><strong>Click &ldquo;Delete&rdquo;</strong> to permanently remove the instance</li>
+</ol>
+<p><img src="/images/5-cleanup/w3.png" alt="SageMaker Deletion Status"></p>
+<p><strong>Monitor Deletion Progress:</strong></p>
+<ol>
+<li><strong>Watch the status</strong> change to &ldquo;Deleting&rdquo;</li>
+<li><strong>Wait for complete removal</strong> from the list</li>
+<li><strong>Verify no SageMaker resources remain</strong> in the console</li>
+</ol>
+<h3 id="step-2-delete-aws-glue-jobs"><strong>Step 2: Delete AWS Glue Jobs</strong></h3>
+<p>Remove ETL jobs and lineage tracking jobs.</p>
+<p><img src="/images/5-cleanup/m1.png" alt="Delete Glue Job"></p>
+<p><strong>Delete Glue Jobs in AWS Glue Studio:</strong></p>
+<ol>
+<li><strong>Navigate to AWS Glue Console</strong></li>
+<li><strong>Go to &ldquo;ETL jobs&rdquo;</strong> in the left sidebar</li>
+<li><strong>Find your workshop jobs</strong>:
+<ul>
+<li><code>lineage-tracking-job</code></li>
+<li>Any other ETL jobs created during the workshop</li>
+</ul>
+</li>
+<li><strong>Select the job</strong> and click &ldquo;Delete&rdquo;</li>
+<li><strong>Confirm deletion</strong> when prompted</li>
+</ol>
+<p><img src="/images/5-cleanup/m2.png" alt="Glue Job Deletion Result"></p>
+<p><strong>Verify Job Deletion:</strong></p>
+<ol>
+<li><strong>Check the success message</strong> appears</li>
+<li><strong>Refresh the jobs list</strong> to confirm removal</li>
+<li><strong>Verify no workshop jobs remain</strong> in the console</li>
+</ol>
+<h3 id="step-3-delete-aws-glue-crawlers"><strong>Step 3: Delete AWS Glue Crawlers</strong></h3>
+<p>Remove data discovery crawlers.</p>
+<p><img src="/images/5-cleanup/q1.png" alt="Delete Glue Crawler"></p>
+<p><strong>Delete Glue Crawlers:</strong></p>
+<ol>
+<li><strong>Navigate to &ldquo;Crawlers&rdquo;</strong> in the Glue console</li>
+<li><strong>Find your workshop crawlers</strong>:
+<ul>
+<li><code>music-data-crawler</code></li>
+<li>Any other crawlers created during the workshop</li>
+</ul>
+</li>
+<li><strong>Select the crawler</strong> and click &ldquo;Delete&rdquo;</li>
+<li><strong>Confirm deletion</strong> when prompted</li>
+</ol>
+<p><img src="/images/5-cleanup/q2.png" alt="Crawler Deletion Result"></p>
+<p><strong>Verify Crawler Deletion:</strong></p>
+<ol>
+<li><strong>Check the success notification</strong></li>
+<li><strong>Refresh the crawlers list</strong></li>
+<li><strong>Confirm all workshop crawlers are removed</strong></li>
+</ol>
+<h3 id="step-4-delete-lambda-functions"><strong>Step 4: Delete Lambda Functions</strong></h3>
+<p>Remove automated classification and tagging functions.</p>
+<p><img src="/images/5-cleanup/n1.png" alt="Delete Lambda Functions"></p>
+<p><strong>Delete Lambda Functions:</strong></p>
+<ol>
+<li><strong>Navigate to AWS Lambda Console</strong></li>
+<li><strong>Go to &ldquo;Functions&rdquo;</strong> in the left sidebar</li>
+<li><strong>Find your workshop functions</strong>:
+<ul>
+<li><code>data-catalog-classifier</code></li>
+<li>Any other Lambda functions created during the workshop</li>
+</ul>
+</li>
+<li><strong>Select the function</strong> and click &ldquo;Delete&rdquo;</li>
+</ol>
+<p><img src="/images/5-cleanup/n2.png" alt="Confirm Lambda Deletion"></p>
+<p><strong>Confirm Lambda Function Deletion:</strong></p>
+<ol>
+<li><strong>Type &ldquo;delete&rdquo;</strong> in the confirmation dialog</li>
+<li><strong>Click &ldquo;Delete&rdquo;</strong> to confirm removal</li>
+<li><strong>Wait for the deletion to complete</strong></li>
+</ol>
+<p><img src="/images/5-cleanup/n3.png" alt="Lambda Deletion Result"></p>
+<p><strong>Verify Lambda Function Deletion:</strong></p>
+<ol>
+<li><strong>Check the success message</strong></li>
+<li><strong>Refresh the functions list</strong></li>
+<li><strong>Confirm the function is no longer listed</strong></li>
+</ol>
+<p><img src="/images/5-cleanup/n5.png" alt="Additional Function Deletion"></p>
+<p><strong>Delete Additional Functions:</strong></p>
+<ol>
+<li><strong>Repeat the process</strong> for any other workshop functions</li>
+<li><strong>Delete MyStepFunctionLab</strong> if created during the workshop</li>
+<li><strong>Verify all workshop Lambda functions are removed</strong></li>
+</ol>
+<h3 id="step-5-delete-s3-buckets--data-loss-warning"><strong>Step 5: Delete S3 Buckets (⚠️ DATA LOSS WARNING)</strong></h3>
+
+<div class="notices warning" ><p><strong>CRITICAL</strong>: This step will permanently delete ALL data in your S3 buckets. Make sure you have backed up any important data before proceeding.</p>
+</div>
+
+<p><strong>Step 5a: Empty S3 Buckets First</strong></p>
+<p><img src="/images/5-cleanup/z1.png" alt="Empty S3 Bucket"></p>
+<p><strong>Empty Workshop Buckets:</strong></p>
+<ol>
+<li><strong>Navigate to S3 Console</strong></li>
+<li><strong>Find your workshop bucket</strong>: <code>music-data-lake-workshop</code></li>
+<li><strong>Select the bucket</strong> (don&rsquo;t click on the name)</li>
+<li><strong>Click &ldquo;Empty&rdquo;</strong> button</li>
+<li><strong>Type &ldquo;permanently delete&rdquo;</strong> in the confirmation field</li>
+<li><strong>Click &ldquo;Empty&rdquo;</strong> to remove all objects</li>
+</ol>
+<p><img src="/images/5-cleanup/z2.png" alt="S3 Empty Result"></p>
+<p><strong>Verify Bucket is Empty:</strong></p>
+<ol>
+<li><strong>Check the success message</strong></li>
+<li><strong>Verify &ldquo;0 objects&rdquo;</strong> in the bucket</li>
+<li><strong>Proceed to delete the bucket</strong></li>
+</ol>
+<p><strong>Step 5b: Delete S3 Buckets</strong></p>
+<p><img src="/images/5-cleanup/c1.png" alt="Delete S3 Bucket"></p>
+<p><strong>Delete Workshop Buckets:</strong></p>
+<ol>
+<li><strong>Select the empty bucket</strong></li>
+<li><strong>Click &ldquo;Delete&rdquo;</strong> button</li>
+<li><strong>Type the bucket name</strong> to confirm deletion</li>
+<li><strong>Click &ldquo;Delete bucket&rdquo;</strong> to permanently remove</li>
+</ol>
+<p><img src="/images/5-cleanup/c2.png" alt="S3 Bucket Deletion Result"></p>
+<p><strong>Verify Bucket Deletion:</strong></p>
+<ol>
+<li><strong>Check the success notification</strong></li>
+<li><strong>Refresh the S3 console</strong></li>
+<li><strong>Confirm the bucket is no longer listed</strong></li>
+</ol>
+<p><img src="/images/5-cleanup/v1.png" alt="Delete Additional Buckets"></p>
+<p><strong>Delete Additional S3 Buckets:</strong></p>
+<ol>
+<li><strong>Repeat the process</strong> for any other workshop buckets</li>
+<li><strong>Empty each bucket first</strong>, then delete</li>
+<li><strong>Check for any buckets</strong> with workshop-related names</li>
+</ol>
+<p><img src="/images/5-cleanup/v2.png" alt="Additional Bucket Deletion Result"></p>
+<p><strong>Verify Additional Bucket Deletion:</strong></p>
+<ol>
+<li><strong>Confirm successful deletion</strong></li>
+<li><strong>Check for any remaining workshop buckets</strong></li>
+</ol>
+<p><img src="/images/5-cleanup/x1.png" alt="Delete General Purpose Buckets"></p>
+<p><strong>Delete General Purpose Buckets:</strong></p>
+<ol>
+<li><strong>Navigate to &ldquo;General purpose buckets&rdquo;</strong> section</li>
+<li><strong>Find any remaining workshop buckets</strong></li>
+<li><strong>Follow the same empty → delete process</strong></li>
+<li><strong>Ensure all workshop-related buckets are removed</strong></li>
+</ol>
+<p><img src="/images/5-cleanup/x2.png" alt="General Purpose Bucket Deletion Result"></p>
+<p><strong>Final S3 Verification:</strong></p>
+<ol>
+<li><strong>Check the success message</strong></li>
+<li><strong>Scan the entire S3 console</strong> for any missed buckets</li>
+<li><strong>Verify no workshop-related buckets remain</strong></li>
+</ol>
+<h3 id="step-6-remove-lake-formation-resources"><strong>Step 6: Remove Lake Formation Resources</strong></h3>
+<p>Clean up Lake Formation data lake locations and permissions.</p>
+<p><img src="/images/5-cleanup/w4.png" alt="Remove Data Lake Location"></p>
+<p><strong>Remove Data Lake Locations:</strong></p>
+<ol>
+<li><strong>Navigate to AWS Lake Formation Console</strong></li>
+<li><strong>Go to &ldquo;Data lake locations&rdquo;</strong> in the left sidebar</li>
+<li><strong>Find your workshop locations</strong>:
+<ul>
+<li><code>s3://music-data-lake-workshop/</code></li>
+<li>Any other registered locations</li>
+</ul>
+</li>
+<li><strong>Select the location</strong> and click &ldquo;Remove&rdquo;</li>
+<li><strong>Confirm removal</strong> when prompted</li>
+</ol>
+<p><img src="/images/5-cleanup/w5.png" alt="Lake Formation Removal Result"></p>
+<p><strong>Verify Location Removal:</strong></p>
+<ol>
+<li><strong>Check the success notification</strong></li>
+<li><strong>Refresh the locations list</strong></li>
+<li><strong>Confirm all workshop locations are removed</strong></li>
+</ol>
+<p><img src="/images/5-cleanup/e6.png" alt="Remove Lake Formation Admins"></p>
+<p><strong>Remove Lake Formation Administrators:</strong></p>
+<ol>
+<li><strong>Navigate to &ldquo;Administrative roles and tasks&rdquo;</strong></li>
+<li><strong>Go to &ldquo;Data lake administrators&rdquo;</strong></li>
+<li><strong>Find workshop-related administrators</strong></li>
+<li><strong>Select and remove</strong> any workshop users/roles</li>
+<li><strong>Click &ldquo;Remove&rdquo;</strong> to revoke admin permissions</li>
+</ol>
+<p><img src="/images/5-cleanup/e7.png" alt="Admin Removal Result"></p>
+<p><strong>Verify Admin Removal:</strong></p>
+<ol>
+<li><strong>Check the success message</strong></li>
+<li><strong>Confirm workshop admins are removed</strong></li>
+<li><strong>Verify only necessary admins remain</strong></li>
+</ol>
+<h3 id="step-7-delete-iam-roles-final-step"><strong>Step 7: Delete IAM Roles (FINAL STEP)</strong></h3>
+
+<div class="notices warning" ><p><strong>IMPORTANT</strong>: Delete IAM roles LAST. Deleting them first will prevent you from cleaning up other resources.</p>
+</div>
+
+<p><img src="/images/5-cleanup/b1.png" alt="Delete IAM Role"></p>
+<p><strong>Delete Workshop IAM Roles:</strong></p>
+<ol>
+<li><strong>Navigate to IAM Console</strong></li>
+<li><strong>Go to &ldquo;Roles&rdquo;</strong> in the left sidebar</li>
+<li><strong>Find workshop-related roles</strong>:
+<ul>
+<li><code>LambdaWorkshopRole</code></li>
+<li><code>GlueServiceRole</code></li>
+<li><code>SageMakerExecutionRole</code></li>
+<li>Any other workshop-created roles</li>
+</ul>
+</li>
+<li><strong>Select the role</strong> and click &ldquo;Delete&rdquo;</li>
+</ol>
+<p><img src="/images/5-cleanup/b2.png" alt="Confirm IAM Role Deletion"></p>
+<p><strong>Confirm IAM Role Deletion:</strong></p>
+<ol>
+<li><strong>Type &ldquo;delete&rdquo;</strong> in the confirmation field</li>
+<li><strong>Click &ldquo;Delete&rdquo;</strong> to permanently remove the role</li>
+<li><strong>Repeat for all workshop roles</strong></li>
+<li><strong>Verify all workshop roles are removed</strong></li>
+</ol>
+<h3 id="step-8-clean-up-additional-resources-no-screenshots"><strong>Step 8: Clean Up Additional Resources (No Screenshots)</strong></h3>
+<p>The following resources also need to be cleaned up but don&rsquo;t have specific screenshots. Follow these detailed instructions:</p>
+<h4 id="81-delete-glue-data-catalog-tables"><strong>8.1: Delete Glue Data Catalog Tables</strong></h4>
+<p><strong>Remove Workshop Tables:</strong></p>
+<ol>
+<li><strong>Navigate to AWS Glue Console</strong></li>
+<li><strong>Go to &ldquo;Tables&rdquo; in the left sidebar</strong></li>
+<li><strong>Select your workshop database</strong>: <code>music_data_db</code></li>
+<li><strong>Delete each table individually</strong>:
+<ul>
+<li>Select table → Actions → Delete table</li>
+<li><strong>Tables to delete</strong>:
+<ul>
+<li><code>customer_info_csv</code></li>
+<li><code>music_tracks_csv</code></li>
+<li><code>inventory_csv</code></li>
+<li><code>customer_analytics</code> (if created)</li>
+<li><code>music_recommendations</code> (if created)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Confirm each deletion</strong> when prompted</li>
+<li><strong>Verify all workshop tables are removed</strong></li>
+</ol>
+<h4 id="82-delete-glue-database"><strong>8.2: Delete Glue Database</strong></h4>
+<p><strong>Remove Workshop Database:</strong></p>
+<ol>
+<li><strong>In the Glue Console, go to &ldquo;Databases&rdquo;</strong></li>
+<li><strong>Find your workshop database</strong>: <code>music_data_db</code></li>
+<li><strong>Select the database</strong> and click &ldquo;Delete&rdquo;</li>
+<li><strong>Type the database name</strong> to confirm deletion</li>
+<li><strong>Click &ldquo;Delete&rdquo;</strong> to remove the database permanently</li>
+<li><strong>Verify the database no longer appears</strong> in the list</li>
+</ol>
+<h4 id="83-delete-cloudwatch-log-groups"><strong>8.3: Delete CloudWatch Log Groups</strong></h4>
+<p><strong>Remove Lambda and Glue Log Groups:</strong></p>
+<ol>
+<li><strong>Navigate to CloudWatch Console</strong></li>
+<li><strong>Go to &ldquo;Log groups&rdquo; in the left sidebar</strong></li>
+<li><strong>Find workshop-related log groups</strong>:
+<ul>
+<li><code>/aws/lambda/data-catalog-classifier</code></li>
+<li><code>/aws-glue/jobs/lineage-tracking-job</code></li>
+<li><code>/aws-glue/crawlers/music-data-crawler</code></li>
+<li>Any other workshop-related log groups</li>
+</ul>
+</li>
+<li><strong>For each log group</strong>:
+<ul>
+<li>Select the log group</li>
+<li>Click &ldquo;Actions&rdquo; → &ldquo;Delete log group&rdquo;</li>
+<li>Confirm deletion</li>
+</ul>
+</li>
+<li><strong>Verify all workshop log groups are removed</strong></li>
+</ol>
+<h4 id="84-delete-cloudwatch-dashboards"><strong>8.4: Delete CloudWatch Dashboards</strong></h4>
+<p><strong>Remove Monitoring Dashboards:</strong></p>
+<ol>
+<li><strong>In CloudWatch Console, go to &ldquo;Dashboards&rdquo;</strong></li>
+<li><strong>Find workshop dashboards</strong>:
+<ul>
+<li><code>DataCatalogWorkshopMonitoring</code></li>
+<li><code>DataLineageDashboard</code></li>
+<li>Any other workshop-created dashboards</li>
+</ul>
+</li>
+<li><strong>For each dashboard</strong>:
+<ul>
+<li>Select the dashboard</li>
+<li>Click &ldquo;Delete&rdquo;</li>
+<li>Confirm deletion</li>
+</ul>
+</li>
+<li><strong>Verify all workshop dashboards are removed</strong></li>
+</ol>
+<h4 id="85-delete-cloudwatch-alarms"><strong>8.5: Delete CloudWatch Alarms</strong></h4>
+<p><strong>Remove Workshop Alarms:</strong></p>
+<ol>
+<li><strong>In CloudWatch Console, go to &ldquo;Alarms&rdquo;</strong></li>
+<li><strong>Find workshop-related alarms</strong>:
+<ul>
+<li>Lambda function error alarms</li>
+<li>Glue job failure alarms</li>
+<li>Cost threshold alarms</li>
+<li>Any custom workshop alarms</li>
+</ul>
+</li>
+<li><strong>Select all workshop alarms</strong> (use Ctrl+click for multiple selection)</li>
+<li><strong>Click &ldquo;Delete&rdquo;</strong> and confirm</li>
+<li><strong>Verify all workshop alarms are removed</strong></li>
+</ol>
+<h4 id="86-delete-sns-topics-and-subscriptions"><strong>8.6: Delete SNS Topics and Subscriptions</strong></h4>
+<p><strong>Remove Notification Resources:</strong></p>
+<ol>
+<li><strong>Navigate to SNS Console</strong></li>
+<li><strong>Go to &ldquo;Topics&rdquo; in the left sidebar</strong></li>
+<li><strong>Find workshop topics</strong>:
+<ul>
+<li>Data quality alert topics</li>
+<li>Job failure notification topics</li>
+<li>Cost alert topics</li>
+</ul>
+</li>
+<li><strong>For each topic</strong>:
+<ul>
+<li>Select the topic</li>
+<li>Click &ldquo;Delete&rdquo;</li>
+<li>Type &ldquo;delete me&rdquo; to confirm</li>
+<li>Click &ldquo;Delete&rdquo;</li>
+</ul>
+</li>
+<li><strong>Go to &ldquo;Subscriptions&rdquo;</strong> and delete any remaining workshop subscriptions</li>
+<li><strong>Verify all workshop SNS resources are removed</strong></li>
+</ol>
+<h4 id="87-delete-eventbridge-rules"><strong>8.7: Delete EventBridge Rules</strong></h4>
+<p><strong>Remove Event-Driven Automation:</strong></p>
+<ol>
+<li><strong>Navigate to EventBridge Console</strong></li>
+<li><strong>Go to &ldquo;Rules&rdquo; in the left sidebar</strong></li>
+<li><strong>Find workshop rules</strong>:
+<ul>
+<li>S3 object creation rules</li>
+<li>Glue job completion rules</li>
+<li>Scheduled automation rules</li>
+</ul>
+</li>
+<li><strong>For each rule</strong>:
+<ul>
+<li>Select the rule</li>
+<li>Click &ldquo;Delete&rdquo;</li>
+<li>Confirm deletion</li>
+</ul>
+</li>
+<li><strong>Verify all workshop EventBridge rules are removed</strong></li>
+</ol>
+<h4 id="88-delete-systems-manager-parameters"><strong>8.8: Delete Systems Manager Parameters</strong></h4>
+<p><strong>Remove Configuration Parameters:</strong></p>
+<ol>
+<li><strong>Navigate to Systems Manager Console</strong></li>
+<li><strong>Go to &ldquo;Parameter Store&rdquo; in the left sidebar</strong></li>
+<li><strong>Find workshop parameters</strong>:
+<ul>
+<li>Database connection strings</li>
+<li>S3 bucket names</li>
+<li>Configuration values</li>
+</ul>
+</li>
+<li><strong>Select workshop parameters</strong> and click &ldquo;Delete&rdquo;</li>
+<li><strong>Confirm deletion</strong> for each parameter</li>
+<li><strong>Verify all workshop parameters are removed</strong></li>
+</ol>
+<h4 id="89-delete-secrets-manager-secrets"><strong>8.9: Delete Secrets Manager Secrets</strong></h4>
+<p><strong>Remove Stored Secrets:</strong></p>
+<ol>
+<li><strong>Navigate to Secrets Manager Console</strong></li>
+<li><strong>Find workshop secrets</strong>:
+<ul>
+<li>Database credentials</li>
+<li>API keys</li>
+<li>Service account tokens</li>
+</ul>
+</li>
+<li><strong>For each secret</strong>:
+<ul>
+<li>Select the secret</li>
+<li>Click &ldquo;Actions&rdquo; → &ldquo;Delete secret&rdquo;</li>
+<li>Choose immediate deletion or set recovery window</li>
+<li>Confirm deletion</li>
+</ul>
+</li>
+<li><strong>Verify all workshop secrets are removed</strong></li>
+</ol>
+<h4 id="810-delete-vpc-resources-if-created"><strong>8.10: Delete VPC Resources (If Created)</strong></h4>
+<p><strong>Remove Network Resources:</strong></p>
+<ol>
+<li><strong>Navigate to VPC Console</strong></li>
+<li><strong>Delete VPC Endpoints</strong> (if created):
+<ul>
+<li>Go to &ldquo;Endpoints&rdquo;</li>
+<li>Select workshop S3/Glue endpoints</li>
+<li>Click &ldquo;Delete&rdquo; and confirm</li>
+</ul>
+</li>
+<li><strong>Delete Security Groups</strong> (if created):
+<ul>
+<li>Go to &ldquo;Security Groups&rdquo;</li>
+<li>Find workshop-specific security groups</li>
+<li>Delete custom security groups (not default)</li>
+</ul>
+</li>
+<li><strong>Delete Subnets</strong> (if created custom ones):
+<ul>
+<li>Go to &ldquo;Subnets&rdquo;</li>
+<li>Delete workshop-specific subnets</li>
+</ul>
+</li>
+<li><strong>Delete VPC</strong> (if created custom one):
+<ul>
+<li>Go to &ldquo;Your VPCs&rdquo;</li>
+<li>Delete workshop VPC (ensure all resources are removed first)</li>
+</ul>
+</li>
+</ol>
+<h4 id="811-delete-cost-and-billing-alerts"><strong>8.11: Delete Cost and Billing Alerts</strong></h4>
+<p><strong>Remove Cost Monitoring:</strong></p>
+<ol>
+<li><strong>Navigate to AWS Budgets Console</strong></li>
+<li><strong>Find workshop budgets</strong>:
+<ul>
+<li>Data lake cost budgets</li>
+<li>Service-specific budgets</li>
+<li>Monthly spending limits</li>
+</ul>
+</li>
+<li><strong>For each budget</strong>:
+<ul>
+<li>Select the budget</li>
+<li>Click &ldquo;Delete&rdquo;</li>
+<li>Confirm deletion</li>
+</ul>
+</li>
+<li><strong>Go to CloudWatch Billing Alarms</strong>:
+<ul>
+<li>Delete any billing threshold alarms</li>
+<li>Remove cost anomaly detection alerts</li>
+</ul>
+</li>
+<li><strong>Verify all cost monitoring is removed</strong></li>
+</ol>
+<h3 id="step-9-automated-cleanup-script-optional"><strong>Step 9: Automated Cleanup Script (Optional)</strong></h3>
+<p>For comprehensive cleanup, you can use this automated script:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e">#!/bin/bash
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#75715e"># Comprehensive AWS Workshop Cleanup Script</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Save as: cleanup_workshop.sh</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;==========================================&#34;</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;AWS Data Catalog Workshop Cleanup Script&#34;</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;==========================================&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Set variables</span>
+</span></span><span style="display:flex;"><span>ACCOUNT_ID<span style="color:#f92672">=</span><span style="color:#66d9ef">$(</span>aws sts get-caller-identity --query Account --output text<span style="color:#66d9ef">)</span>
+</span></span><span style="display:flex;"><span>REGION<span style="color:#f92672">=</span><span style="color:#66d9ef">$(</span>aws configure get region<span style="color:#66d9ef">)</span>
+</span></span><span style="display:flex;"><span>DATABASE_NAME<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;music_data_db&#34;</span>
+</span></span><span style="display:flex;"><span>BUCKET_NAME<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;music-data-lake-workshop&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;Account ID: </span>$ACCOUNT_ID<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;Region: </span>$REGION<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;Database: </span>$DATABASE_NAME<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;Bucket: </span>$BUCKET_NAME<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Function to check if resource exists</span>
+</span></span><span style="display:flex;"><span>check_resource<span style="color:#f92672">()</span> <span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>    local resource_type<span style="color:#f92672">=</span>$1
+</span></span><span style="display:flex;"><span>    local resource_name<span style="color:#f92672">=</span>$2
+</span></span><span style="display:flex;"><span>    echo <span style="color:#e6db74">&#34;Checking </span>$resource_type<span style="color:#e6db74">: </span>$resource_name<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">}</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 1. Stop and delete SageMaker notebooks</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;1. Cleaning up SageMaker resources...&#34;</span>
+</span></span><span style="display:flex;"><span>aws sagemaker list-notebook-instances --query <span style="color:#e6db74">&#39;NotebookInstances[?contains(NotebookInstanceName, `workshop`) || contains(NotebookInstanceName, `sagemaker`)].NotebookInstanceName&#39;</span> --output text | <span style="color:#66d9ef">while</span> read notebook; <span style="color:#66d9ef">do</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> <span style="color:#f92672">[</span> ! -z <span style="color:#e6db74">&#34;</span>$notebook<span style="color:#e6db74">&#34;</span> <span style="color:#f92672">]</span>; <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex;"><span>        echo <span style="color:#e6db74">&#34;Stopping notebook: </span>$notebook<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>        aws sagemaker stop-notebook-instance --notebook-instance-name <span style="color:#e6db74">&#34;</span>$notebook<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># Wait for notebook to stop</span>
+</span></span><span style="display:flex;"><span>        echo <span style="color:#e6db74">&#34;Waiting for notebook to stop...&#34;</span>
+</span></span><span style="display:flex;"><span>        aws sagemaker wait notebook-instance-stopped --notebook-instance-name <span style="color:#e6db74">&#34;</span>$notebook<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        echo <span style="color:#e6db74">&#34;Deleting notebook: </span>$notebook<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>        aws sagemaker delete-notebook-instance --notebook-instance-name <span style="color:#e6db74">&#34;</span>$notebook<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fi</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">done</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 2. Delete Glue jobs</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;2. Cleaning up Glue jobs...&#34;</span>
+</span></span><span style="display:flex;"><span>aws glue get-jobs --query <span style="color:#e6db74">&#39;Jobs[?contains(Name, `workshop`) || contains(Name, `lineage`)].Name&#39;</span> --output text | <span style="color:#66d9ef">while</span> read job; <span style="color:#66d9ef">do</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> <span style="color:#f92672">[</span> ! -z <span style="color:#e6db74">&#34;</span>$job<span style="color:#e6db74">&#34;</span> <span style="color:#f92672">]</span>; <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex;"><span>        echo <span style="color:#e6db74">&#34;Deleting Glue job: </span>$job<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>        aws glue delete-job --job-name <span style="color:#e6db74">&#34;</span>$job<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fi</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">done</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 3. Delete Glue crawlers</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;3. Cleaning up Glue crawlers...&#34;</span>
+</span></span><span style="display:flex;"><span>aws glue get-crawlers --query <span style="color:#e6db74">&#39;Crawlers[?contains(Name, `workshop`) || contains(Name, `music`)].Name&#39;</span> --output text | <span style="color:#66d9ef">while</span> read crawler; <span style="color:#66d9ef">do</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> <span style="color:#f92672">[</span> ! -z <span style="color:#e6db74">&#34;</span>$crawler<span style="color:#e6db74">&#34;</span> <span style="color:#f92672">]</span>; <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex;"><span>        echo <span style="color:#e6db74">&#34;Deleting Glue crawler: </span>$crawler<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>        aws glue delete-crawler --name <span style="color:#e6db74">&#34;</span>$crawler<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fi</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">done</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 4. Delete Lambda functions</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;4. Cleaning up Lambda functions...&#34;</span>
+</span></span><span style="display:flex;"><span>aws lambda list-functions --query <span style="color:#e6db74">&#39;Functions[?contains(FunctionName, `workshop`) || contains(FunctionName, `catalog`) || contains(FunctionName, `classifier`)].FunctionName&#39;</span> --output text | <span style="color:#66d9ef">while</span> read <span style="color:#66d9ef">function</span>; <span style="color:#66d9ef">do</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> <span style="color:#f92672">[</span> ! -z <span style="color:#e6db74">&#34;</span>$function<span style="color:#e6db74">&#34;</span> <span style="color:#f92672">]</span>; <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex;"><span>        echo <span style="color:#e6db74">&#34;Deleting Lambda function: </span>$function<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>        aws lambda delete-function --function-name <span style="color:#e6db74">&#34;</span>$function<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fi</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">done</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 5. Delete Glue tables and database</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;5. Cleaning up Glue database and tables...&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> aws glue get-database --name <span style="color:#e6db74">&#34;</span>$DATABASE_NAME<span style="color:#e6db74">&#34;</span> &gt;/dev/null 2&gt;&amp;1; <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Delete all tables in the database</span>
+</span></span><span style="display:flex;"><span>    aws glue get-tables --database-name <span style="color:#e6db74">&#34;</span>$DATABASE_NAME<span style="color:#e6db74">&#34;</span> --query <span style="color:#e6db74">&#39;TableList[].Name&#39;</span> --output text | <span style="color:#66d9ef">while</span> read table; <span style="color:#66d9ef">do</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> <span style="color:#f92672">[</span> ! -z <span style="color:#e6db74">&#34;</span>$table<span style="color:#e6db74">&#34;</span> <span style="color:#f92672">]</span>; <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex;"><span>            echo <span style="color:#e6db74">&#34;Deleting table: </span>$table<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>            aws glue delete-table --database-name <span style="color:#e6db74">&#34;</span>$DATABASE_NAME<span style="color:#e6db74">&#34;</span> --name <span style="color:#e6db74">&#34;</span>$table<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">fi</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">done</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Delete the database</span>
+</span></span><span style="display:flex;"><span>    echo <span style="color:#e6db74">&#34;Deleting database: </span>$DATABASE_NAME<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>    aws glue delete-database --name <span style="color:#e6db74">&#34;</span>$DATABASE_NAME<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">fi</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 6. Empty and delete S3 buckets</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;6. Cleaning up S3 buckets...&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> aws s3 ls <span style="color:#e6db74">&#34;s3://</span>$BUCKET_NAME<span style="color:#e6db74">&#34;</span> &gt;/dev/null 2&gt;&amp;1; <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex;"><span>    echo <span style="color:#e6db74">&#34;Emptying S3 bucket: </span>$BUCKET_NAME<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>    aws s3 rm <span style="color:#e6db74">&#34;s3://</span>$BUCKET_NAME<span style="color:#e6db74">&#34;</span> --recursive
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    echo <span style="color:#e6db74">&#34;Deleting S3 bucket: </span>$BUCKET_NAME<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>    aws s3 rb <span style="color:#e6db74">&#34;s3://</span>$BUCKET_NAME<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">fi</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 7. Delete CloudWatch log groups</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;7. Cleaning up CloudWatch log groups...&#34;</span>
+</span></span><span style="display:flex;"><span>aws logs describe-log-groups --query <span style="color:#e6db74">&#39;logGroups[?contains(logGroupName, `workshop`) || contains(logGroupName, `glue`) || contains(logGroupName, `lambda`)].logGroupName&#39;</span> --output text | <span style="color:#66d9ef">while</span> read loggroup; <span style="color:#66d9ef">do</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> <span style="color:#f92672">[</span> ! -z <span style="color:#e6db74">&#34;</span>$loggroup<span style="color:#e6db74">&#34;</span> <span style="color:#f92672">]</span>; <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex;"><span>        echo <span style="color:#e6db74">&#34;Deleting log group: </span>$loggroup<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>        aws logs delete-log-group --log-group-name <span style="color:#e6db74">&#34;</span>$loggroup<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fi</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">done</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 8. Delete CloudWatch dashboards</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;8. Cleaning up CloudWatch dashboards...&#34;</span>
+</span></span><span style="display:flex;"><span>aws cloudwatch list-dashboards --query <span style="color:#e6db74">&#39;DashboardEntries[?contains(DashboardName, `Workshop`) || contains(DashboardName, `DataCatalog`)].DashboardName&#39;</span> --output text | <span style="color:#66d9ef">while</span> read dashboard; <span style="color:#66d9ef">do</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> <span style="color:#f92672">[</span> ! -z <span style="color:#e6db74">&#34;</span>$dashboard<span style="color:#e6db74">&#34;</span> <span style="color:#f92672">]</span>; <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex;"><span>        echo <span style="color:#e6db74">&#34;Deleting dashboard: </span>$dashboard<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>        aws cloudwatch delete-dashboards --dashboard-names <span style="color:#e6db74">&#34;</span>$dashboard<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fi</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">done</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 9. Delete IAM roles (LAST)</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;9. Cleaning up IAM roles...&#34;</span>
+</span></span><span style="display:flex;"><span>aws iam list-roles --query <span style="color:#e6db74">&#39;Roles[?contains(RoleName, `Workshop`) || contains(RoleName, `Glue`) || contains(RoleName, `Lambda`)].RoleName&#39;</span> --output text | <span style="color:#66d9ef">while</span> read role; <span style="color:#66d9ef">do</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> <span style="color:#f92672">[</span> ! -z <span style="color:#e6db74">&#34;</span>$role<span style="color:#e6db74">&#34;</span> <span style="color:#f92672">]</span>; <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex;"><span>        echo <span style="color:#e6db74">&#34;Detaching policies from role: </span>$role<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># Detach managed policies</span>
+</span></span><span style="display:flex;"><span>        aws iam list-attached-role-policies --role-name <span style="color:#e6db74">&#34;</span>$role<span style="color:#e6db74">&#34;</span> --query <span style="color:#e6db74">&#39;AttachedPolicies[].PolicyArn&#39;</span> --output text | <span style="color:#66d9ef">while</span> read policy; <span style="color:#66d9ef">do</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">if</span> <span style="color:#f92672">[</span> ! -z <span style="color:#e6db74">&#34;</span>$policy<span style="color:#e6db74">&#34;</span> <span style="color:#f92672">]</span>; <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex;"><span>                aws iam detach-role-policy --role-name <span style="color:#e6db74">&#34;</span>$role<span style="color:#e6db74">&#34;</span> --policy-arn <span style="color:#e6db74">&#34;</span>$policy<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">fi</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">done</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># Delete inline policies</span>
+</span></span><span style="display:flex;"><span>        aws iam list-role-policies --role-name <span style="color:#e6db74">&#34;</span>$role<span style="color:#e6db74">&#34;</span> --query <span style="color:#e6db74">&#39;PolicyNames[]&#39;</span> --output text | <span style="color:#66d9ef">while</span> read policy; <span style="color:#66d9ef">do</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">if</span> <span style="color:#f92672">[</span> ! -z <span style="color:#e6db74">&#34;</span>$policy<span style="color:#e6db74">&#34;</span> <span style="color:#f92672">]</span>; <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex;"><span>                aws iam delete-role-policy --role-name <span style="color:#e6db74">&#34;</span>$role<span style="color:#e6db74">&#34;</span> --policy-name <span style="color:#e6db74">&#34;</span>$policy<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">fi</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">done</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        echo <span style="color:#e6db74">&#34;Deleting IAM role: </span>$role<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>        aws iam delete-role --role-name <span style="color:#e6db74">&#34;</span>$role<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fi</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">done</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;==========================================&#34;</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;Cleanup completed!&#34;</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;Please verify in AWS Console that all resources are removed.&#34;</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;==========================================&#34;</span>
+</span></span></code></pre></div><p><strong>To use the script:</strong></p>
+<ol>
+<li><strong>Save the script</strong> as <code>cleanup_workshop.sh</code></li>
+<li><strong>Make it executable</strong>: <code>chmod +x cleanup_workshop.sh</code></li>
+<li><strong>Run the script</strong>: <code>./cleanup_workshop.sh</code></li>
+<li><strong>Monitor the output</strong> and verify completion</li>
+</ol>
+<h2 id="final-verification-checklist">Final Verification Checklist</h2>
+<p>After completing all cleanup steps, verify complete resource removal:</p>
+<h3 id="-high-cost-services-removed"><strong>✅ High-Cost Services Removed:</strong></h3>
+<ul>
+<li><input disabled="" type="checkbox"> SageMaker notebook instances stopped and deleted</li>
+<li><input disabled="" type="checkbox"> No SageMaker models or endpoints remain</li>
+<li><input disabled="" type="checkbox"> No running compute instances</li>
+</ul>
+<h3 id="-compute-resources-removed"><strong>✅ Compute Resources Removed:</strong></h3>
+<ul>
+<li><input disabled="" type="checkbox"> All AWS Glue jobs deleted</li>
+<li><input disabled="" type="checkbox"> All AWS Glue crawlers removed</li>
+<li><input disabled="" type="checkbox"> All Lambda functions deleted</li>
+<li><input disabled="" type="checkbox"> No Step Functions remain</li>
+</ul>
+<h3 id="-storage-resources-removed"><strong>✅ Storage Resources Removed:</strong></h3>
+<ul>
+<li><input disabled="" type="checkbox"> All S3 buckets emptied and deleted</li>
+<li><input disabled="" type="checkbox"> No workshop data remains in S3</li>
+<li><input disabled="" type="checkbox"> Glue Data Catalog tables removed</li>
+</ul>
+<h3 id="-security--governance-removed"><strong>✅ Security &amp; Governance Removed:</strong></h3>
+<ul>
+<li><input disabled="" type="checkbox"> Lake Formation locations removed</li>
+<li><input disabled="" type="checkbox"> Lake Formation admin permissions revoked</li>
+<li><input disabled="" type="checkbox"> All workshop IAM roles deleted</li>
+<li><input disabled="" type="checkbox"> No custom policies remain</li>
+</ul>
+<h3 id="-cost-verification"><strong>✅ Cost Verification:</strong></h3>
+<ul>
+<li><input disabled="" type="checkbox"> AWS Billing Dashboard shows $0.00 daily charges</li>
+<li><input disabled="" type="checkbox"> Cost Explorer shows no active resource costs</li>
+<li><input disabled="" type="checkbox"> No unexpected charges in billing</li>
+</ul>
+<h2 id="troubleshooting-common-issues">Troubleshooting Common Issues</h2>
+<h3 id="issue-cannot-delete-iam-role"><strong>Issue: Cannot Delete IAM Role</strong></h3>
+<p><strong>Solution</strong>: Check if the role is still attached to resources. Delete all resources using the role first.</p>
+<h3 id="issue-s3-bucket-won"><strong>Issue: S3 Bucket Won&rsquo;t Delete</strong></h3>
+<p><strong>Solution</strong>: Ensure the bucket is completely empty, including all object versions and delete markers.</p>
+<h3 id="issue-glue-job-won"><strong>Issue: Glue Job Won&rsquo;t Delete</strong></h3>
+<p><strong>Solution</strong>: Stop any running job instances before attempting deletion.</p>
+<h3 id="issue-sagemaker-notebook-won"><strong>Issue: SageMaker Notebook Won&rsquo;t Delete</strong></h3>
+<p><strong>Solution</strong>: Ensure the notebook is fully stopped before deletion. Check the status is &ldquo;Stopped&rdquo;, not &ldquo;Stopping&rdquo;.</p>
+
+<div class="notices tip" ><p><strong>Pro Tip</strong>: Set up a billing alert for $1 to catch any missed resources that might incur charges after cleanup.</p>
+</div>
+
+
+<div class="notices info" ><p><strong>Cleanup Complete</strong>: If you&rsquo;ve followed all steps and verified the checklist, your AWS account should be clean of all workshop resources and charges.</p>
+</div>
+
 
 
 
@@ -1183,19 +1809,19 @@
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="/js/clipboard.min.js?1755107231"></script>
-    <script src="/js/perfect-scrollbar.min.js?1755107231"></script>
-    <script src="/js/perfect-scrollbar.jquery.min.js?1755107231"></script>
-    <script src="/js/jquery.sticky.js?1755107231"></script>
-    <script src="/js/featherlight.min.js?1755107231"></script>
-    <script src="/js/highlight.pack.js?1755107231"></script>
+    <script src="/js/clipboard.min.js?1755123036"></script>
+    <script src="/js/perfect-scrollbar.min.js?1755123036"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1755123036"></script>
+    <script src="/js/jquery.sticky.js?1755123036"></script>
+    <script src="/js/featherlight.min.js?1755123036"></script>
+    <script src="/js/highlight.pack.js?1755123036"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="/js/modernizr.custom-3.6.0.js?1755107231"></script>
-    <script src="/js/learn.js?1755107231"></script>
-    <script src="/js/hugo-learn.js?1755107231"></script>
+    <script src="/js/modernizr.custom-3.6.0.js?1755123036"></script>
+    <script src="/js/learn.js?1755123036"></script>
+    <script src="/js/hugo-learn.js?1755123036"></script>
 
-    <link href="/mermaid/mermaid.css?1755107231" rel="stylesheet" />
-    <script src="/mermaid/mermaid.js?1755107231"></script>
+    <link href="/mermaid/mermaid.css?1755123036" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1755123036"></script>
     <script>
         mermaid.initialize({ startOnLoad: true });
     </script>

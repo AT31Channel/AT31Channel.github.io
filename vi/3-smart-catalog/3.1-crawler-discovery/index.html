@@ -12,21 +12,21 @@
     <title>Khám Phá Crawler :: Tự động hóa Data Catalog với AWS Glue &amp; ML</title>
 
     
-    <link href="/css/nucleus.css?1755107231" rel="stylesheet">
-    <link href="/css/fontawesome-all.min.css?1755107231" rel="stylesheet">
-    <link href="/css/hybrid.css?1755107231" rel="stylesheet">
-    <link href="/css/featherlight.min.css?1755107231" rel="stylesheet">
-    <link href="/css/perfect-scrollbar.min.css?1755107231" rel="stylesheet">
-    <link href="/css/auto-complete.css?1755107231" rel="stylesheet">
-    <link href="/css/atom-one-dark-reasonable.css?1755107231" rel="stylesheet">
-    <link href="/css/theme.css?1755107231" rel="stylesheet">
-    <link href="/css/hugo-theme.css?1755107231" rel="stylesheet">
+    <link href="/css/nucleus.css?1755123036" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1755123036" rel="stylesheet">
+    <link href="/css/hybrid.css?1755123036" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1755123036" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1755123036" rel="stylesheet">
+    <link href="/css/auto-complete.css?1755123036" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1755123036" rel="stylesheet">
+    <link href="/css/theme.css?1755123036" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1755123036" rel="stylesheet">
     
-    <link href="/css/theme-workshop.css?1755107231" rel="stylesheet">
+    <link href="/css/theme-workshop.css?1755123036" rel="stylesheet">
     
-    <link href="/css/fix-alignment.css?1755107231" rel="stylesheet">
+    <link href="/css/fix-alignment.css?1755123036" rel="stylesheet">
 
-    <script src="/js/jquery-3.3.1.min.js?1755107231"></script>
+    <script src="/js/jquery-3.3.1.min.js?1755123036"></script>
 
     <style>
       :root #header + #content > #left > #rlblock_left{
@@ -57,14 +57,14 @@
     <span data-search-clear=""><i class="fas fa-times"></i></span>
 </div>
 
-<script type="text/javascript" src="/js/lunr.min.js?1755107231"></script>
-<script type="text/javascript" src="/js/auto-complete.js?1755107231"></script>
+<script type="text/javascript" src="/js/lunr.min.js?1755123036"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1755123036"></script>
 <script type="text/javascript">
     
         var baseurl = "\/\/vi";
     
 </script>
-<script type="text/javascript" src="/js/search.js?1755107231"></script>
+<script type="text/javascript" src="/js/search.js?1755123036"></script>
 
     
   </div>
@@ -558,13 +558,13 @@
  
   
     
-    <li data-nav-id="/vi/5-cleanup/" title="Cleanup" class="dd-item 
+    <li data-nav-id="/vi/5-cleanup/" title="Dọn dẹp tài nguyên" class="dd-item 
         
         
         
         ">
       <a href="/vi/5-cleanup/">
-           <b> 5. </b> Cleanup
+           <b> 5. </b> Dọn dẹp tài nguyên
           
             <i class="fas fa-check read-icon"></i>
           
@@ -706,14 +706,30 @@
     <div class="wrapper">
 <nav id="TableOfContents">
   <ul>
-    <li><a href="#nội-dung">Nội Dung</a></li>
-    <li><a href="#bước-1-tạo-glue-database">Bước 1: Tạo Glue Database</a></li>
-    <li><a href="#bước-2-tạo-crawler-cho-customer-data">Bước 2: Tạo Crawler cho Customer Data</a></li>
-    <li><a href="#bước-3-tạo-crawler-cho-transaction-data">Bước 3: Tạo Crawler cho Transaction Data</a></li>
-    <li><a href="#bước-4-tạo-crawler-cho-inventory-data">Bước 4: Tạo Crawler cho Inventory Data</a></li>
-    <li><a href="#bước-5-chạy-crawlers">Bước 5: Chạy Crawlers</a></li>
-    <li><a href="#bước-6-xác-minh-catalog-tables">Bước 6: Xác Minh Catalog Tables</a></li>
-    <li><a href="#xác-minh">Xác Minh</a></li>
+    <li><a href="#tổng-quan">Tổng Quan</a></li>
+    <li><a href="#bước-1-truy-cập-aws-glue-console">Bước 1: Truy Cập AWS Glue Console</a></li>
+    <li><a href="#bước-2-tạo-glue-database">Bước 2: Tạo Glue Database</a></li>
+    <li><a href="#bước-3-cấu-hình-thiết-lập-database">Bước 3: Cấu Hình Thiết Lập Database</a></li>
+    <li><a href="#bước-4-tạo-crawler-mới">Bước 4: Tạo Crawler Mới</a></li>
+    <li><a href="#bước-5-cấu-hình-tên-crawler">Bước 5: Cấu Hình Tên Crawler</a></li>
+    <li><a href="#bước-6-chỉ-định-nguồn-dữ-liệu">Bước 6: Chỉ Định Nguồn Dữ Liệu</a></li>
+    <li><a href="#bước-7-thiết-lập-thuộc-tính-crawler">Bước 7: Thiết Lập Thuộc Tính Crawler</a></li>
+    <li><a href="#bước-8-cấu-hình-iam-role">Bước 8: Cấu Hình IAM Role</a></li>
+    <li><a href="#bước-9-xem-lại-thiết-lập-iam">Bước 9: Xem Lại Thiết Lập IAM</a></li>
+    <li><a href="#bước-10-thiết-lập-database-đích">Bước 10: Thiết Lập Database Đích</a></li>
+    <li><a href="#bước-11-kiểm-tra-cấu-hình-lại-một-lần-nữa">Bước 11: Kiểm Tra Cấu Hình Lại Một Lần Nữa</a></li>
+    <li><a href="#bước-12-thông-báo-tạo-thành-công">Bước 12: Thông Báo Tạo Thành Công</a></li>
+    <li><a href="#bước-13-nhấn-vào-nút-run-crawler">Bước 13: Nhấn Vào Nút Run Crawler</a></li>
+    <li><a href="#bước-14-theo-dõi-thực-thi-crawler">Bước 14: Theo Dõi Thực Thi Crawler</a></li>
+    <li><a href="#bước-15-kiểm-tra-trong-glue-data-catalog">Bước 15: Kiểm Tra Trong Glue Data Catalog</a></li>
+    <li><a href="#bước-16-xác-định-vấn-đề-dữ-liệu">Bước 16: Xác Định Vấn Đề Dữ Liệu</a></li>
+    <li><a href="#bước-17-mở-cloudshell-để-tạo-dữ-liệu">Bước 17: Mở CloudShell Để Tạo Dữ Liệu</a></li>
+    <li><a href="#bước-18-tạo-dữ-liệu-mẫu">Bước 18: Tạo Dữ Liệu Mẫu</a></li>
+    <li><a href="#bước-19-upload-dữ-liệu-đã-tạo-lên-s3">Bước 19: Upload Dữ Liệu Đã Tạo Lên S3</a></li>
+    <li><a href="#bước-20-xác-minh-khắc-phục-thành-công">Bước 20: Xác Minh Khắc Phục Thành Công</a></li>
+    <li><a href="#bước-21-xác-minh-kết-quả-cuối-cùng">Bước 21: Xác Minh Kết Quả Cuối Cùng</a></li>
+    <li><a href="#xác-minh-và-kiểm-tra-dịch-vụ">Xác Minh và Kiểm Tra Dịch Vụ</a></li>
+    <li><a href="#mẹo-khắc-phục-sự-cố">Mẹo Khắc Phục Sự Cố</a></li>
   </ul>
 </nav>
     </div>
@@ -739,201 +755,138 @@
 
 
 
-	<h2 id="nội-dung">Nội Dung</h2>
-<p>Trong bước này, chúng ta sẽ cấu hình AWS Glue Crawlers để tự động khám phá và catalog các data schemas từ S3 Data Lake.</p>
-<h2 id="bước-1-tạo-glue-database">Bước 1: Tạo Glue Database</h2>
-<ol>
-<li>
-<p><strong>Truy cập Glue Console</strong></p>
+	<h2 id="tổng-quan">Tổng Quan</h2>
+<p>Trong phần này, chúng ta sẽ cấu hình AWS Glue Crawlers để tự động khám phá và catalog các data schemas từ S3 Data Lake. Chúng ta sẽ đi qua toàn bộ quy trình bao gồm cả việc khắc phục các vấn đề dữ liệu thường gặp.</p>
+<h2 id="bước-1-truy-cập-aws-glue-console">Bước 1: Truy Cập AWS Glue Console</h2>
+<p>Điều hướng đến dịch vụ AWS Glue trong AWS Console.</p>
+<p><img src="/images/3-smart-catalog/crawler/Glue.png" alt="AWS Glue Console"></p>
+<h2 id="bước-2-tạo-glue-database">Bước 2: Tạo Glue Database</h2>
+<p>Bắt đầu bằng việc tạo database để tổ chức data catalog của chúng ta.</p>
+<p><img src="/images/3-smart-catalog/crawler/eee1.png" alt="Tạo Database 1"></p>
+<h2 id="bước-3-cấu-hình-thiết-lập-database">Bước 3: Cấu Hình Thiết Lập Database</h2>
+<p>Thiết lập cấu hình database với tên và mô tả phù hợp.</p>
+<p><img src="/images/3-smart-catalog/crawler/eee2.png" alt="Tạo Database 2"></p>
+<h2 id="bước-4-tạo-crawler-mới">Bước 4: Tạo Crawler Mới</h2>
+<p>Bắt đầu tạo crawler để khám phá dữ liệu trong S3 bucket.</p>
+<p><img src="/images/3-smart-catalog/crawler/eee3.png" alt="Tạo Crawler 1"></p>
+<h2 id="bước-5-cấu-hình-tên-crawler">Bước 5: Cấu Hình Tên Crawler</h2>
+<p>Cung cấp tên và mô tả có ý nghĩa cho crawler.</p>
+<p><img src="/images/3-smart-catalog/crawler/eee4.png" alt="Tạo Crawler 2"></p>
+<h2 id="bước-6-chỉ-định-nguồn-dữ-liệu">Bước 6: Chỉ Định Nguồn Dữ Liệu</h2>
+<p>Cấu hình đường dẫn nguồn dữ liệu S3 để crawler quét.</p>
+<p><img src="/images/3-smart-catalog/crawler/eee5.png" alt="Cấu Hình Nguồn Dữ Liệu"></p>
+<h2 id="bước-7-thiết-lập-thuộc-tính-crawler">Bước 7: Thiết Lập Thuộc Tính Crawler</h2>
+<p>Cấu hình các thuộc tính và thiết lập bổ sung cho crawler.</p>
+<p><img src="/images/3-smart-catalog/crawler/eee6.png" alt="Thuộc Tính Crawler"></p>
+<h2 id="bước-8-cấu-hình-iam-role">Bước 8: Cấu Hình IAM Role</h2>
+<p>Thiết lập IAM role để crawler có thể truy cập S3 và Glue services.</p>
+<p><img src="/images/3-smart-catalog/crawler/addata7.png" alt="Cấu Hình IAM Role 1"></p>
+<h2 id="bước-9-xem-lại-thiết-lập-iam">Bước 9: Xem Lại Thiết Lập IAM</h2>
+<p>Xác minh cấu hình IAM role và quyền.</p>
+<p><img src="/images/3-smart-catalog/crawler/addata8.png" alt="Cấu Hình IAM Role 2"></p>
+<h2 id="bước-10-thiết-lập-database-đích">Bước 10: Thiết Lập Database Đích</h2>
+<p>Chỉ định database đích cho các tables được khám phá.</p>
+<p><img src="/images/3-smart-catalog/crawler/eee7.png" alt="Thiết Lập Database Đích 1"></p>
+<h2 id="bước-11-kiểm-tra-cấu-hình-lại-một-lần-nữa">Bước 11: Kiểm Tra Cấu Hình Lại Một Lần Nữa</h2>
+<p>Xem lại và xác minh cấu hình crawler một lần nữa trước khi tạo.</p>
+<p><img src="/images/3-smart-catalog/crawler/eee8.png" alt="Kiểm Tra Cấu Hình Lại"></p>
+<h2 id="bước-12-thông-báo-tạo-thành-công">Bước 12: Thông Báo Tạo Thành Công</h2>
+<p>Hệ thống xác nhận việc tạo crawler thành công.</p>
+<p><img src="/images/3-smart-catalog/crawler/eee9.png" alt="Thông Báo Tạo Thành Công"></p>
+<h2 id="bước-13-nhấn-vào-nút-run-crawler">Bước 13: Nhấn Vào Nút Run Crawler</h2>
+<p>Nhấp vào nút &ldquo;Run crawler&rdquo; để bắt đầu quá trình khám phá dữ liệu.</p>
+<p><img src="/images/3-smart-catalog/crawler/eee10.png" alt="Nhấn Run Crawler"></p>
+<h2 id="bước-14-theo-dõi-thực-thi-crawler">Bước 14: Theo Dõi Thực Thi Crawler</h2>
+<p>Crawler đã chạy. Trạng thái sẽ chuyển từ &ldquo;Ready&rdquo; sang &ldquo;Running&rdquo; và quay lại &ldquo;Ready&rdquo; khi hoàn thành.</p>
+<p><img src="/images/3-smart-catalog/crawler/eee11.png" alt="Trạng Thái Crawler Đang Chạy"></p>
+<h2 id="bước-15-kiểm-tra-trong-glue-data-catalog">Bước 15: Kiểm Tra Trong Glue Data Catalog</h2>
+<p>Sau khi crawler chạy xong, trên thanh điều hướng bên trái, nhấp vào &ldquo;Tables&rdquo; để xem các bảng được tạo tự động từ các file dữ liệu trong thư mục raw/ của S3 bucket.</p>
+<p><img src="/images/3-smart-catalog/crawler/Tables.png" alt="Xem Tables Được Khám Phá"></p>
+<h2 id="bước-16-xác-định-vấn-đề-dữ-liệu">Bước 16: Xác Định Vấn Đề Dữ Liệu</h2>
+<p>Nhận thấy một số tables hiển thị kiểu dữ liệu &ldquo;unknown&rdquo;, cho thấy dữ liệu đã có nhưng đang ở trạng thái unknown.</p>
+<p><img src="/images/3-smart-catalog/crawler/rrr1.png" alt="Vấn Đề Dữ Liệu - Kiểu Unknown"></p>
+
+<div class="notices warning" ><p><strong>Phát Hiện Vấn Đề Dữ Liệu</strong>: Crawler tìm thấy kiểu dữ liệu &ldquo;unknown&rdquo;, có nghĩa là dữ liệu tồn tại nhưng cần định dạng đúng cách.</p>
+</div>
+
+<h2 id="bước-17-mở-cloudshell-để-tạo-dữ-liệu">Bước 17: Mở CloudShell Để Tạo Dữ Liệu</h2>
+<p>Sử dụng AWS CloudShell để tải xuống và chạy script tạo dữ liệu để tạo ra dữ liệu mẫu được định dạng đúng.</p>
+<p><img src="/images/3-smart-catalog/crawler/CloudShell.png" alt="Mở CloudShell"></p>
+<p><strong>Thực thi các lệnh sau:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Tải xuống script tạo dữ liệu</span>
+</span></span><span style="display:flex;"><span>aws s3 cp s3://music-data-lake-workshop/raw/generate_workshop_data.py ./
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Cài đặt các package Python cần thiết</span>
+</span></span><span style="display:flex;"><span>pip install faker pandas boto3
+</span></span></code></pre></div><p><strong>Kết quả mong đợi:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Installing collected packages: python-dateutil, tzdata, numpy, pandas, faker
+</span></span><span style="display:flex;"><span>Successfully installed faker-37.5.3 numpy-2.0.2 pandas-2.3.1 python-dateutil-2.9.0.post0 tzdata-2025.2
+</span></span></code></pre></div><h2 id="bước-18-tạo-dữ-liệu-mẫu">Bước 18: Tạo Dữ Liệu Mẫu</h2>
+<p>Chạy script tạo dữ liệu để tạo ra các file dữ liệu mẫu được định dạng đúng.</p>
+<p><img src="/images/3-smart-catalog/crawler/CloudShell1.png" alt="Script Tạo Dữ Liệu"></p>
+<p><strong>Thực thi lệnh:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Tạo dữ liệu mẫu (thay &lt;your-region&gt; bằng AWS region của bạn)</span>
+</span></span><span style="display:flex;"><span>python generate_workshop_data.py --bucket music-data-lake-workshop --region &lt;your-region&gt;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Ví dụ cho region Singapore:</span>
+</span></span><span style="display:flex;"><span>python generate_workshop_data.py --bucket music-data-lake-workshop --region ap-southeast-1
+</span></span></code></pre></div><p><strong>Script Thành Công:</strong> Script generate_workshop_data.py chạy thành công và tạo ra các file dữ liệu khác nhau như customer_info.csv, transactions.csv, logs.csv, v.v.</p>
+<h2 id="bước-19-upload-dữ-liệu-đã-tạo-lên-s3">Bước 19: Upload Dữ Liệu Đã Tạo Lên S3</h2>
+<p>Upload các file dữ liệu đã tạo từ CloudShell lên S3 bucket của bạn.</p>
+<p><img src="/images/3-smart-catalog/crawler/CloudShell2.png" alt="Upload Dữ Liệu Lên S3"></p>
+<p><strong>Thực thi lệnh:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Upload tất cả file đã tạo lên S3 một cách đệ quy</span>
+</span></span><span style="display:flex;"><span>aws s3 cp raw/ s3://music-data-lake-workshop/raw/ --recursive
+</span></span></code></pre></div><p><strong>Giải thích lệnh:</strong></p>
 <ul>
-<li>Mở AWS Glue Console: <code>https://console.aws.amazon.com/glue/</code></li>
-<li>Click <strong>&ldquo;Databases&rdquo;</strong> ở sidebar bên trái</li>
-<li>Click <strong>&ldquo;Add database&rdquo;</strong></li>
+<li><code>raw/</code>: Thư mục nguồn chứa các file dữ liệu vừa được tạo trong CloudShell</li>
+<li><code>s3://music-data-lake-workshop/raw/</code>: Đường dẫn đích trong S3</li>
+<li><code>--recursive</code>: Đảm bảo rằng tất cả các file bên trong thư mục raw/ sẽ được tải lên</li>
 </ul>
-</li>
-<li>
-<p><strong>Cấu hình Database</strong></p>
+<p><strong>Xác minh:</strong> Sau khi lệnh chạy xong, kiểm tra S3 bucket của bạn để đảm bảo tất cả các file đã được tải lên thành công.</p>
+<h2 id="bước-20-xác-minh-khắc-phục-thành-công">Bước 20: Xác Minh Khắc Phục Thành Công</h2>
+<p>Xác nhận rằng các sửa chữa cấu trúc dữ liệu đã được áp dụng thành công.</p>
+<p><img src="/images/3-smart-catalog/crawler/CL1.png" alt="Khắc Phục Thành Công"></p>
+<h2 id="bước-21-xác-minh-kết-quả-cuối-cùng">Bước 21: Xác Minh Kết Quả Cuối Cùng</h2>
+<p>Sau khi khắc phục các vấn đề dữ liệu, chạy lại crawler và xác minh các tables được khám phá đúng cách. Nếu các bảng này xuất hiện, điều đó có nghĩa là:</p>
 <ul>
-<li><strong>Tên database</strong>: <code>datacatalog_workshop_db</code></li>
-<li><strong>Mô tả</strong>: <code>Database for Data Catalog automation workshop</code></li>
-<li>Click <strong>&ldquo;Create&rdquo;</strong></li>
+<li>✅ IAM role (GlueWorkshopRole) của bạn đã hoạt động đúng</li>
+<li>✅ Glue có thể truy cập S3 bucket của bạn</li>
+<li>✅ Glue đã khám phá thành công cấu trúc của các file dữ liệu</li>
 </ul>
-</li>
-</ol>
-<h2 id="bước-2-tạo-crawler-cho-customer-data">Bước 2: Tạo Crawler cho Customer Data</h2>
-<ol>
-<li>
-<p><strong>Truy cập Crawlers</strong></p>
+<p><img src="/images/3-smart-catalog/crawler/Tables1.png" alt="Tables Thành Công Cuối Cùng"></p>
+<h2 id="xác-minh-và-kiểm-tra-dịch-vụ">Xác Minh và Kiểm Tra Dịch Vụ</h2>
+<p><strong>Xác minh thực thi crawler:</strong></p>
 <ul>
-<li>Click <strong>&ldquo;Crawlers&rdquo;</strong> ở sidebar bên trái</li>
-<li>Click <strong>&ldquo;Add crawler&rdquo;</strong></li>
-</ul>
-</li>
-<li>
-<p><strong>Cấu hình Crawler</strong></p>
-<ul>
-<li><strong>Tên crawler</strong>: <code>customer-data-crawler</code></li>
-<li><strong>Mô tả</strong>: <code>Crawler for customer demographic data</code></li>
-<li>Click <strong>&ldquo;Next&rdquo;</strong></li>
-</ul>
-</li>
-<li>
-<p><strong>Chỉ định Data Source</strong></p>
-<ul>
-<li><strong>Data store</strong>: S3</li>
-<li><strong>Path</strong>: <code>s3://glue-datacatalog-raw-data-[YOUR-ACCOUNT-ID]/customer-data/</code></li>
-<li>Click <strong>&ldquo;Next&rdquo;</strong></li>
-</ul>
-</li>
-<li>
-<p><strong>Chọn IAM Role</strong></p>
-<ul>
-<li>Chọn <strong>&ldquo;Choose an existing IAM role&rdquo;</strong></li>
-<li><strong>IAM role</strong>: <code>GlueServiceRole</code></li>
-<li>Click <strong>&ldquo;Next&rdquo;</strong></li>
-</ul>
-</li>
-<li>
-<p><strong>Thiết lập Schedule</strong></p>
-<ul>
-<li><strong>Frequency</strong>: Run on demand</li>
-<li>Click <strong>&ldquo;Next&rdquo;</strong></li>
-</ul>
-</li>
-<li>
-<p><strong>Cấu hình Output</strong></p>
-<ul>
-<li><strong>Database</strong>: <code>datacatalog_workshop_db</code></li>
-<li><strong>Table name prefix</strong>: <code>customer_</code></li>
-<li>Click <strong>&ldquo;Next&rdquo;</strong></li>
-</ul>
-</li>
-<li>
-<p><strong>Xem lại và Tạo</strong></p>
-<ul>
-<li>Xem lại settings</li>
-<li>Click <strong>&ldquo;Finish&rdquo;</strong></li>
-</ul>
-</li>
-</ol>
-<h2 id="bước-3-tạo-crawler-cho-transaction-data">Bước 3: Tạo Crawler cho Transaction Data</h2>
-<ol>
-<li>
-<p><strong>Thêm Crawler Mới</strong></p>
-<ul>
-<li>Click <strong>&ldquo;Add crawler&rdquo;</strong></li>
-<li><strong>Tên crawler</strong>: <code>transaction-data-crawler</code></li>
-<li><strong>Mô tả</strong>: <code>Crawler for transaction records</code></li>
-</ul>
-</li>
-<li>
-<p><strong>Cấu hình Data Source</strong></p>
-<ul>
-<li><strong>Path</strong>: <code>s3://glue-datacatalog-raw-data-[YOUR-ACCOUNT-ID]/transaction-data/</code></li>
-<li>Sử dụng cùng IAM role và database settings</li>
-</ul>
-</li>
-<li>
-<p><strong>Thiết lập Output</strong></p>
-<ul>
-<li><strong>Table name prefix</strong>: <code>transaction_</code></li>
-</ul>
-</li>
-</ol>
-<h2 id="bước-4-tạo-crawler-cho-inventory-data">Bước 4: Tạo Crawler cho Inventory Data</h2>
-<ol>
-<li>
-<p><strong>Thêm Crawler Mới</strong></p>
-<ul>
-<li><strong>Tên crawler</strong>: <code>inventory-data-crawler</code></li>
-<li><strong>Mô tả</strong>: <code>Crawler for inventory data</code></li>
-</ul>
-</li>
-<li>
-<p><strong>Cấu hình Data Source</strong></p>
-<ul>
-<li><strong>Path</strong>: <code>s3://glue-datacatalog-raw-data-[YOUR-ACCOUNT-ID]/inventory-data/</code></li>
-</ul>
-</li>
-<li>
-<p><strong>Thiết lập Output</strong></p>
-<ul>
-<li><strong>Table name prefix</strong>: <code>inventory_</code></li>
-</ul>
-</li>
-</ol>
-<h2 id="bước-5-chạy-crawlers">Bước 5: Chạy Crawlers</h2>
-<ol>
-<li>
-<p><strong>Chạy Customer Data Crawler</strong></p>
-<ul>
-<li>Chọn <code>customer-data-crawler</code></li>
-<li>Click <strong>&ldquo;Run crawler&rdquo;</strong></li>
-<li>Đợi hoàn thành</li>
-</ul>
-</li>
-<li>
-<p><strong>Chạy Transaction Data Crawler</strong></p>
-<ul>
-<li>Chọn <code>transaction-data-crawler</code></li>
-<li>Click <strong>&ldquo;Run crawler&rdquo;</strong></li>
-<li>Đợi hoàn thành</li>
-</ul>
-</li>
-<li>
-<p><strong>Chạy Inventory Data Crawler</strong></p>
-<ul>
-<li>Chọn <code>inventory-data-crawler</code></li>
-<li>Click <strong>&ldquo;Run crawler&rdquo;</strong></li>
-<li>Đợi hoàn thành</li>
-</ul>
-</li>
-</ol>
-<h2 id="bước-6-xác-minh-catalog-tables">Bước 6: Xác Minh Catalog Tables</h2>
-<ol>
-<li>
-<p><strong>Truy cập Tables</strong></p>
-<ul>
-<li>Click <strong>&ldquo;Tables&rdquo;</strong> ở sidebar bên trái</li>
-<li>Xác minh các tables đã được tạo:
-<ul>
-<li><code>customer_customer_info</code></li>
-<li><code>transaction_transactions</code></li>
-<li><code>inventory_inventory</code></li>
-</ul>
-</li>
-</ul>
-</li>
-<li>
-<p><strong>Xem lại Table Schemas</strong></p>
-<ul>
-<li>Click vào từng table</li>
-<li>Xem lại các columns và data types đã được phát hiện</li>
-<li>Xác minh thông tin partition</li>
-</ul>
-</li>
-</ol>
-<h2 id="xác-minh">Xác Minh</h2>
-<p><strong>Xác minh crawler execution:</strong></p>
-<ul>
-<li>✅ <code>customer-data-crawler</code> hoàn thành thành công</li>
-<li>✅ <code>transaction-data-crawler</code> hoàn thành thành công</li>
-<li>✅ <code>inventory-data-crawler</code> hoàn thành thành công</li>
+<li>✅ Crawler được tạo thành công</li>
+<li>✅ IAM role được cấu hình đúng</li>
+<li>✅ Đường dẫn nguồn dữ liệu được chỉ định chính xác</li>
+<li>✅ Các vấn đề cấu trúc dữ liệu được xác định và giải quyết</li>
+<li>✅ Crawler hoàn thành thành công sau khi khắc phục</li>
 </ul>
 <p><strong>Xác minh catalog tables:</strong></p>
 <ul>
-<li>✅ <code>customer_customer_info</code> table đã được tạo</li>
-<li>✅ <code>transaction_transactions</code> table đã được tạo</li>
-<li>✅ <code>inventory_inventory</code> table đã được tạo</li>
+<li>✅ Tables được khám phá với schema đúng</li>
+<li>✅ Kiểu dữ liệu được xác định chính xác</li>
+<li>✅ Không còn kiểu dữ liệu &ldquo;unknown&rdquo;</li>
+<li>✅ Tables sẵn sàng để query</li>
 </ul>
-<p><strong>Xác minh schema detection:</strong></p>
-<ul>
-<li>✅ Tên columns được phát hiện đúng</li>
-<li>✅ Data types được suy luận đúng</li>
-<li>✅ Thông tin partition có sẵn</li>
-</ul>
+<p><strong>Hoàn Thành Kiểm Tra Dịch Vụ:</strong></p>
+<p>Khi bạn thấy các tables được khám phá đúng cách, bạn đã hoàn thành thành công bước kiểm tra dịch vụ (2.4-service-verification) và có thể chuyển sang các bước tiếp theo trong workshop.</p>
+<h2 id="mẹo-khắc-phục-sự-cố">Mẹo Khắc Phục Sự Cố</h2>
+<p><strong>Các Vấn Đề Thường Gặp và Giải Pháp:</strong></p>
+<ol>
+<li><strong>Kiểu Dữ Liệu Unknown</strong>: Thường do định dạng file không nhất quán hoặc thư mục trống</li>
+<li><strong>Access Denied</strong>: Kiểm tra quyền IAM role cho S3 và Glue</li>
+<li><strong>Không Tìm Thấy Tables</strong>: Xác minh đường dẫn S3 và đảm bảo file dữ liệu tồn tại</li>
+<li><strong>Schema Không Nhất Quán</strong>: Đảm bảo định dạng file nhất quán trong toàn bộ dataset</li>
+</ol>
 
-<div class="notices info" ><p>Các crawlers đã tự động khám phá và catalog các data schemas của bạn. Các tables này giờ có thể được query bằng Amazon Athena hoặc xử lý với AWS Glue ETL jobs.</p>
+<div class="notices tip" ><p><strong>Thực Hành Tốt</strong>: Luôn xác minh cấu trúc dữ liệu S3 trước khi chạy crawlers. Sử dụng định dạng file nhất quán và tổ chức thư mục hợp lý để có kết quả tối ưu.</p>
+</div>
+
+
+<div class="notices info" ><p><strong>Các Bước Tiếp Theo</strong>: Các tables được khám phá giờ có thể được query bằng Amazon Athena hoặc xử lý với AWS Glue ETL jobs để chuyển đổi và phân tích dữ liệu thêm.</p>
 </div>
 
 
@@ -1279,19 +1232,19 @@
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="/js/clipboard.min.js?1755107231"></script>
-    <script src="/js/perfect-scrollbar.min.js?1755107231"></script>
-    <script src="/js/perfect-scrollbar.jquery.min.js?1755107231"></script>
-    <script src="/js/jquery.sticky.js?1755107231"></script>
-    <script src="/js/featherlight.min.js?1755107231"></script>
-    <script src="/js/highlight.pack.js?1755107231"></script>
+    <script src="/js/clipboard.min.js?1755123036"></script>
+    <script src="/js/perfect-scrollbar.min.js?1755123036"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1755123036"></script>
+    <script src="/js/jquery.sticky.js?1755123036"></script>
+    <script src="/js/featherlight.min.js?1755123036"></script>
+    <script src="/js/highlight.pack.js?1755123036"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="/js/modernizr.custom-3.6.0.js?1755107231"></script>
-    <script src="/js/learn.js?1755107231"></script>
-    <script src="/js/hugo-learn.js?1755107231"></script>
+    <script src="/js/modernizr.custom-3.6.0.js?1755123036"></script>
+    <script src="/js/learn.js?1755123036"></script>
+    <script src="/js/hugo-learn.js?1755123036"></script>
 
-    <link href="/mermaid/mermaid.css?1755107231" rel="stylesheet" />
-    <script src="/mermaid/mermaid.js?1755107231"></script>
+    <link href="/mermaid/mermaid.css?1755123036" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1755123036"></script>
     <script>
         mermaid.initialize({ startOnLoad: true });
     </script>

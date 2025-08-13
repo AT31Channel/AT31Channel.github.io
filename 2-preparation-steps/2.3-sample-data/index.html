@@ -12,21 +12,21 @@
     <title>Upload Sample Data :: Data Catalog Automation with AWS Glue &amp; ML</title>
 
     
-    <link href="/css/nucleus.css?1755107231" rel="stylesheet">
-    <link href="/css/fontawesome-all.min.css?1755107231" rel="stylesheet">
-    <link href="/css/hybrid.css?1755107231" rel="stylesheet">
-    <link href="/css/featherlight.min.css?1755107231" rel="stylesheet">
-    <link href="/css/perfect-scrollbar.min.css?1755107231" rel="stylesheet">
-    <link href="/css/auto-complete.css?1755107231" rel="stylesheet">
-    <link href="/css/atom-one-dark-reasonable.css?1755107231" rel="stylesheet">
-    <link href="/css/theme.css?1755107231" rel="stylesheet">
-    <link href="/css/hugo-theme.css?1755107231" rel="stylesheet">
+    <link href="/css/nucleus.css?1755123036" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1755123036" rel="stylesheet">
+    <link href="/css/hybrid.css?1755123036" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1755123036" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1755123036" rel="stylesheet">
+    <link href="/css/auto-complete.css?1755123036" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1755123036" rel="stylesheet">
+    <link href="/css/theme.css?1755123036" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1755123036" rel="stylesheet">
     
-    <link href="/css/theme-workshop.css?1755107231" rel="stylesheet">
+    <link href="/css/theme-workshop.css?1755123036" rel="stylesheet">
     
-    <link href="/css/fix-alignment.css?1755107231" rel="stylesheet">
+    <link href="/css/fix-alignment.css?1755123036" rel="stylesheet">
 
-    <script src="/js/jquery-3.3.1.min.js?1755107231"></script>
+    <script src="/js/jquery-3.3.1.min.js?1755123036"></script>
 
     <style>
       :root #header + #content > #left > #rlblock_left{
@@ -57,14 +57,14 @@
     <span data-search-clear=""><i class="fas fa-times"></i></span>
 </div>
 
-<script type="text/javascript" src="/js/lunr.min.js?1755107231"></script>
-<script type="text/javascript" src="/js/auto-complete.js?1755107231"></script>
+<script type="text/javascript" src="/js/lunr.min.js?1755123036"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1755123036"></script>
 <script type="text/javascript">
     
         var baseurl = "\/";
     
 </script>
-<script type="text/javascript" src="/js/search.js?1755107231"></script>
+<script type="text/javascript" src="/js/search.js?1755123036"></script>
 
     
   </div>
@@ -706,11 +706,15 @@
     <div class="wrapper">
 <nav id="TableOfContents">
   <ul>
-    <li><a href="#content">Content</a></li>
-    <li><a href="#step-1-download-sample-datasets">Step 1: Download Sample Datasets</a></li>
-    <li><a href="#step-2-upload-to-s3-raw-data-bucket">Step 2: Upload to S3 Raw Data Bucket</a></li>
-    <li><a href="#step-3-upload-metadata-files">Step 3: Upload Metadata Files</a></li>
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#step-1-create-folder-structure">Step 1: Create Folder Structure</a></li>
+    <li><a href="#step-2-prepare-sample-data">Step 2: Prepare Sample Data</a></li>
+    <li><a href="#step-3-upload-data-files">Step 3: Upload Data Files</a></li>
+    <li><a href="#step-4-configure-upload-settings">Step 4: Configure Upload Settings</a></li>
+    <li><a href="#step-5-complete-upload">Step 5: Complete Upload</a></li>
+    <li><a href="#data-organization-structure">Data Organization Structure</a></li>
     <li><a href="#verification">Verification</a></li>
+    <li><a href="#next-steps">Next Steps</a></li>
   </ul>
 </nav>
     </div>
@@ -736,93 +740,64 @@
 
 
 
-	<h2 id="content">Content</h2>
-<p>In this step, we will upload sample datasets to our S3 Data Lake to simulate real-world data catalog scenarios.</p>
-<h2 id="step-1-download-sample-datasets">Step 1: Download Sample Datasets</h2>
-<ol>
-<li>
-<p><strong>Navigate to Workshop Datasets</strong></p>
+	<h2 id="overview">Overview</h2>
+<p>In this section, we will upload sample datasets to our S3 Data Lake to simulate real-world data catalog scenarios. These datasets will be used throughout the workshop for crawler discovery, ML classification, and automated tagging.</p>
+<h2 id="step-1-create-folder-structure">Step 1: Create Folder Structure</h2>
+<p>First, we need to create a proper folder structure in our S3 bucket to organize our data.</p>
+<p><img src="/images/2-setup/2.3-sample-data/Create%20Folder%20RAW%20.png" alt="Create RAW Folder"></p>
+<h2 id="step-2-prepare-sample-data">Step 2: Prepare Sample Data</h2>
+<p>For this workshop, we will work with the following types of data:</p>
 <ul>
-<li>Use the provided sample datasets in the <code>datasets/</code> folder</li>
-<li>Or download from the workshop repository</li>
+<li><strong>Customer Data</strong> - Customer demographic information</li>
+<li><strong>Transaction Data</strong> - Sales and transaction records</li>
+<li><strong>Product Data</strong> - Inventory and product information</li>
+<li><strong>Log Data</strong> - Application and system logs</li>
 </ul>
-</li>
-<li>
-<p><strong>Available Datasets</strong></p>
+<h2 id="step-3-upload-data-files">Step 3: Upload Data Files</h2>
+<p>Navigate to your S3 bucket and start uploading the sample data files:</p>
+<p><img src="/images/2-setup/2.3-sample-data/www1.png" alt="Upload Process 1"></p>
+<h2 id="step-4-configure-upload-settings">Step 4: Configure Upload Settings</h2>
+<p>Set appropriate upload configurations for your data files:</p>
+<p><img src="/images/2-setup/2.3-sample-data/www2.png" alt="Upload Process 2"></p>
+<h2 id="step-5-complete-upload">Step 5: Complete Upload</h2>
+<p>Finalize the upload process and verify all files are properly uploaded:</p>
+<p><img src="/images/2-setup/2.3-sample-data/www3.png" alt="Upload Process 3"></p>
+<h2 id="data-organization-structure">Data Organization Structure</h2>
+<p>After uploading, your S3 bucket should have the following structure:</p>
+<pre tabindex="0"><code>your-bucket-name/
+├── raw/
+│   ├── customer-data/
+│   │   └── customer_info.csv
+│   ├── transaction-data/
+│   │   └── transactions.csv
+│   ├── product-data/
+│   │   └── inventory.csv
+│   └── logs/
+│       └── application_logs.csv
+└── processed/
+    └── (will be populated by Glue jobs)
+</code></pre><h2 id="verification">Verification</h2>
+<p>After successful upload, verify that your data is properly organized:</p>
 <ul>
-<li><code>customer_info.csv</code> - Customer demographic data</li>
-<li><code>transactions.csv</code> - Transaction records</li>
-<li><code>inventory.csv</code> - Product inventory data</li>
-<li><code>logs.csv</code> - Application log data</li>
-<li><code>schema_metadata.csv</code> - Schema information</li>
-<li><code>lineage_log.json</code> - Data lineage tracking</li>
+<li>✅ Folder structure created</li>
+<li>✅ Sample data files uploaded</li>
+<li>✅ Files are accessible in S3 console</li>
+<li>✅ Proper naming conventions followed</li>
 </ul>
-</li>
-</ol>
-<h2 id="step-2-upload-to-s3-raw-data-bucket">Step 2: Upload to S3 Raw Data Bucket</h2>
-<ol>
-<li>
-<p><strong>Navigate to S3 Console</strong></p>
+<h2 id="next-steps">Next Steps</h2>
+<p>Once your sample data is uploaded, you will:</p>
 <ul>
-<li>Open your raw data bucket: <code>glue-datacatalog-raw-data-[YOUR-ACCOUNT-ID]</code></li>
-</ul>
-</li>
-<li>
-<p><strong>Upload Customer Data</strong></p>
-<ul>
-<li>Navigate to <code>customer-data/</code> folder</li>
-<li>Upload <code>customer_info.csv</code></li>
-</ul>
-</li>
-<li>
-<p><strong>Upload Transaction Data</strong></p>
-<ul>
-<li>Navigate to <code>transaction-data/</code> folder</li>
-<li>Upload <code>transactions.csv</code></li>
-</ul>
-</li>
-<li>
-<p><strong>Upload Inventory Data</strong></p>
-<ul>
-<li>Navigate to <code>inventory-data/</code> folder</li>
-<li>Upload <code>inventory.csv</code></li>
-</ul>
-</li>
-<li>
-<p><strong>Upload Log Data</strong></p>
-<ul>
-<li>Navigate to <code>logs/</code> folder</li>
-<li>Upload <code>logs.csv</code></li>
-</ul>
-</li>
-</ol>
-<h2 id="step-3-upload-metadata-files">Step 3: Upload Metadata Files</h2>
-<ol>
-<li>
-<p><strong>Upload Schema Metadata</strong></p>
-<ul>
-<li>Upload <code>schema_metadata.csv</code> to root of raw data bucket</li>
-</ul>
-</li>
-<li>
-<p><strong>Upload Lineage Data</strong></p>
-<ul>
-<li>Upload <code>lineage_log.json</code> to root of raw data bucket</li>
-</ul>
-</li>
-</ol>
-<h2 id="verification">Verification</h2>
-<p><strong>Verify all files are uploaded:</strong></p>
-<ul>
-<li>✅ customer-data/customer_info.csv</li>
-<li>✅ transaction-data/transactions.csv</li>
-<li>✅ inventory-data/inventory.csv</li>
-<li>✅ logs/logs.csv</li>
-<li>✅ schema_metadata.csv</li>
-<li>✅ lineage_log.json</li>
+<li>Configure AWS Glue crawlers to discover this data</li>
+<li>Set up data classification using machine learning</li>
+<li>Implement automated tagging based on content</li>
+<li>Track data lineage through the processing pipeline</li>
 </ul>
 
-<div class="notices info" ><p>These sample datasets will be used throughout the workshop for crawler discovery, ML classification, and automated tagging.</p>
+<div class="notices tip" ><p><strong>Best Practice</strong>: Organize your data in a logical folder structure that reflects your business domains and data types for easier management and discovery.</p>
+</div>
+
+
+<div class="notices info" ><p><strong>Data Security</strong>: Ensure that any real production data follows your organization&rsquo;s data governance and security policies before uploading to S3.</p>
 </div>
 
 
@@ -1171,19 +1146,19 @@
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="/js/clipboard.min.js?1755107231"></script>
-    <script src="/js/perfect-scrollbar.min.js?1755107231"></script>
-    <script src="/js/perfect-scrollbar.jquery.min.js?1755107231"></script>
-    <script src="/js/jquery.sticky.js?1755107231"></script>
-    <script src="/js/featherlight.min.js?1755107231"></script>
-    <script src="/js/highlight.pack.js?1755107231"></script>
+    <script src="/js/clipboard.min.js?1755123036"></script>
+    <script src="/js/perfect-scrollbar.min.js?1755123036"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1755123036"></script>
+    <script src="/js/jquery.sticky.js?1755123036"></script>
+    <script src="/js/featherlight.min.js?1755123036"></script>
+    <script src="/js/highlight.pack.js?1755123036"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="/js/modernizr.custom-3.6.0.js?1755107231"></script>
-    <script src="/js/learn.js?1755107231"></script>
-    <script src="/js/hugo-learn.js?1755107231"></script>
+    <script src="/js/modernizr.custom-3.6.0.js?1755123036"></script>
+    <script src="/js/learn.js?1755123036"></script>
+    <script src="/js/hugo-learn.js?1755123036"></script>
 
-    <link href="/mermaid/mermaid.css?1755107231" rel="stylesheet" />
-    <script src="/mermaid/mermaid.js?1755107231"></script>
+    <link href="/mermaid/mermaid.css?1755123036" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1755123036"></script>
     <script>
         mermaid.initialize({ startOnLoad: true });
     </script>

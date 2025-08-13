@@ -9,24 +9,24 @@
 
     <link rel="icon" href="/images/favicon.png" type="image/png">
 
-    <title>Cleanup :: Tự động hóa Data Catalog với AWS Glue &amp; ML</title>
+    <title>Dọn dẹp tài nguyên :: Tự động hóa Data Catalog với AWS Glue &amp; ML</title>
 
     
-    <link href="/css/nucleus.css?1755107231" rel="stylesheet">
-    <link href="/css/fontawesome-all.min.css?1755107231" rel="stylesheet">
-    <link href="/css/hybrid.css?1755107231" rel="stylesheet">
-    <link href="/css/featherlight.min.css?1755107231" rel="stylesheet">
-    <link href="/css/perfect-scrollbar.min.css?1755107231" rel="stylesheet">
-    <link href="/css/auto-complete.css?1755107231" rel="stylesheet">
-    <link href="/css/atom-one-dark-reasonable.css?1755107231" rel="stylesheet">
-    <link href="/css/theme.css?1755107231" rel="stylesheet">
-    <link href="/css/hugo-theme.css?1755107231" rel="stylesheet">
+    <link href="/css/nucleus.css?1755123036" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1755123036" rel="stylesheet">
+    <link href="/css/hybrid.css?1755123036" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1755123036" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1755123036" rel="stylesheet">
+    <link href="/css/auto-complete.css?1755123036" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1755123036" rel="stylesheet">
+    <link href="/css/theme.css?1755123036" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1755123036" rel="stylesheet">
     
-    <link href="/css/theme-workshop.css?1755107231" rel="stylesheet">
+    <link href="/css/theme-workshop.css?1755123036" rel="stylesheet">
     
-    <link href="/css/fix-alignment.css?1755107231" rel="stylesheet">
+    <link href="/css/fix-alignment.css?1755123036" rel="stylesheet">
 
-    <script src="/js/jquery-3.3.1.min.js?1755107231"></script>
+    <script src="/js/jquery-3.3.1.min.js?1755123036"></script>
 
     <style>
       :root #header + #content > #left > #rlblock_left{
@@ -57,14 +57,14 @@
     <span data-search-clear=""><i class="fas fa-times"></i></span>
 </div>
 
-<script type="text/javascript" src="/js/lunr.min.js?1755107231"></script>
-<script type="text/javascript" src="/js/auto-complete.js?1755107231"></script>
+<script type="text/javascript" src="/js/lunr.min.js?1755123036"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1755123036"></script>
 <script type="text/javascript">
     
         var baseurl = "\/\/vi";
     
 </script>
-<script type="text/javascript" src="/js/search.js?1755107231"></script>
+<script type="text/javascript" src="/js/search.js?1755123036"></script>
 
     
   </div>
@@ -558,13 +558,13 @@
  
   
     
-    <li data-nav-id="/vi/5-cleanup/" title="Cleanup" class="dd-item 
+    <li data-nav-id="/vi/5-cleanup/" title="Dọn dẹp tài nguyên" class="dd-item 
         
         active
         
         ">
       <a href="/vi/5-cleanup/">
-           <b> 5. </b> Cleanup
+           <b> 5. </b> Dọn dẹp tài nguyên
           
             <i class="fas fa-check read-icon"></i>
           
@@ -675,6 +675,8 @@
                         </a>
                     </span>
                   
+                  <span id="toc-menu"><i class="fas fa-list-alt"></i></span>
+                  
                   <span class="links">
                  
                  
@@ -685,7 +687,7 @@
             
           
           
-            <a href='/vi/'>Tự động hóa Data Catalog với Glue và Machine Learning</a> > Cleanup
+            <a href='/vi/'>Tự động hóa Data Catalog với Glue và Machine Learning</a> > Dọn dẹp tài nguyên
           
         
           
@@ -694,6 +696,48 @@
                   </span>
                 </div>
                 
+                    <div class="progress">
+    <div class="wrapper">
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#tổng-quan">Tổng Quan</a></li>
+    <li><a href="#thứ-tự-dọn-dẹp-quan-trọng---làm-theo-trình-tự-này">Thứ Tự Dọn Dẹp (QUAN TRỌNG - Làm Theo Trình Tự Này)</a>
+      <ul>
+        <li><a href="#-ưu-tiên-1-dịch-vụ-chi-phí-cao-xóa-trước-tiên"><strong>🚨 Ưu Tiên 1: Dịch Vụ Chi Phí Cao (Xóa TRƯỚC TIÊN)</strong></a></li>
+        <li><a href="#-ưu-tiên-2-tài-nguyên-compute"><strong>⚡ Ưu Tiên 2: Tài Nguyên Compute</strong></a></li>
+        <li><a href="#-ưu-tiên-3-tài-nguyên-storage-cảnh-báo-mất-dữ-liệu"><strong>💾 Ưu Tiên 3: Tài Nguyên Storage (Cảnh Báo Mất Dữ Liệu)</strong></a></li>
+        <li><a href="#-ưu-tiên-4-governance--security"><strong>🔐 Ưu Tiên 4: Governance &amp; Security</strong></a></li>
+      </ul>
+    </li>
+    <li><a href="#hướng-dẫn-dọn-dẹp-từng-bước">Hướng Dẫn Dọn Dẹp Từng Bước</a>
+      <ul>
+        <li><a href="#bước-1-xóa-tài-nguyên-sagemaker-ưu-tiên-cao-nhất"><strong>Bước 1: Xóa Tài Nguyên SageMaker (ƯU TIÊN CAO NHẤT)</strong></a></li>
+        <li><a href="#bước-2-xóa-aws-glue-jobs"><strong>Bước 2: Xóa AWS Glue Jobs</strong></a></li>
+        <li><a href="#bước-3-xóa-aws-glue-crawlers"><strong>Bước 3: Xóa AWS Glue Crawlers</strong></a></li>
+        <li><a href="#bước-4-xóa-lambda-functions"><strong>Bước 4: Xóa Lambda Functions</strong></a></li>
+        <li><a href="#bước-5-xóa-s3-buckets--cảnh-báo-mất-dữ-liệu"><strong>Bước 5: Xóa S3 Buckets (⚠️ CẢNH BÁO MẤT DỮ LIỆU)</strong></a></li>
+        <li><a href="#bước-6-xóa-tài-nguyên-lake-formation"><strong>Bước 6: Xóa Tài Nguyên Lake Formation</strong></a></li>
+        <li><a href="#bước-7-xóa-iam-roles-bước-cuối-cùng"><strong>Bước 7: Xóa IAM Roles (BƯỚC CUỐI CÙNG)</strong></a></li>
+        <li><a href="#bước-8-dọn-dẹp-tài-nguyên-bổ-sung-không-có-screenshots"><strong>Bước 8: Dọn Dẹp Tài Nguyên Bổ Sung (Không Có Screenshots)</strong></a></li>
+        <li><a href="#bước-9-script-dọn-dẹp-tự-động-tùy-chọn"><strong>Bước 9: Script Dọn Dẹp Tự Động (Tùy Chọn)</strong></a></li>
+        <li><a href="#bước-10-troubleshooting-common-issues"><strong>Bước 10: Troubleshooting Common Issues</strong></a></li>
+      </ul>
+    </li>
+    <li><a href="#checklist-xác-minh-cuối-cùng">Checklist Xác Minh Cuối Cùng</a>
+      <ul>
+        <li><a href="#-dịch-vụ-chi-phí-cao-đã-xóa"><strong>✅ Dịch Vụ Chi Phí Cao Đã Xóa:</strong></a></li>
+        <li><a href="#-tài-nguyên-compute-đã-xóa"><strong>✅ Tài Nguyên Compute Đã Xóa:</strong></a></li>
+        <li><a href="#-tài-nguyên-storage-đã-xóa"><strong>✅ Tài Nguyên Storage Đã Xóa:</strong></a></li>
+        <li><a href="#-security--governance-đã-xóa"><strong>✅ Security &amp; Governance Đã Xóa:</strong></a></li>
+        <li><a href="#-xác-minh-chi-phí"><strong>✅ Xác Minh Chi Phí:</strong></a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+    </div>
+</div>
+
+                
               </div>
             </div>
             
@@ -701,113 +745,728 @@
         
         </div>
         
-          <div id="chapter">
-        
         <div id="body-inner">
+          
+            <h1>
+              
+              Dọn dẹp tài nguyên
+            </h1>
           
 
         
 
 
 
-	<h1 id="dọn-dẹp-tài-nguyên">Dọn Dẹp Tài Nguyên</h1>
-<h2 id="tổng-quan">Tổng Quan</h2>
-<p>Phần này hướng dẫn bạn <strong>xóa an toàn và hoàn chỉnh</strong> tất cả các tài nguyên AWS được tạo trong workshop. Dọn dẹp đúng cách là điều cần thiết để tránh các khoản phí không mong muốn.</p>
+	<h2 id="tổng-quan">Tổng Quan</h2>
+<p>Phần này hướng dẫn bạn <strong>xóa an toàn và hoàn chỉnh</strong> tất cả các tài nguyên AWS được tạo trong workshop. Dọn dẹp đúng cách là điều cần thiết để tránh các khoản phí không mong muốn và duy trì môi trường AWS sạch sẽ.</p>
 
-<div class="notices warning" ><p><strong>QUAN TRỌNG</strong>: Thực hiện quy trình dọn dẹp này cẩn thận để tránh phát sinh chi phí AWS. Một số dịch vụ như SageMaker endpoints và instances đang chạy có thể tạo ra chi phí đáng kể nếu để quên.</p>
+<div class="notices warning" ><p><strong>QUAN TRỌNG</strong>: Thực hiện quy trình dọn dẹp này theo đúng thứ tự để tránh phát sinh chi phí AWS. Một số dịch vụ như SageMaker notebooks và instances đang chạy có thể tạo ra chi phí đáng kể nếu để quên.</p>
 </div>
 
-<h2 id="tài-nguyên-cần-xóa">Tài Nguyên Cần Xóa</h2>
-<h3 id="1-tài-nguyên-machine-learning-chi-phí-cao---xóa-trước"><strong>1. Tài Nguyên Machine Learning (Chi Phí Cao - Xóa Trước)</strong></h3>
-<ul>
-<li><strong>SageMaker Endpoints</strong> - Xóa inference endpoints để dừng tính phí theo giờ</li>
-<li><strong>SageMaker Models</strong> - Xóa các trained models và artifacts</li>
-<li><strong>SageMaker Training Jobs</strong> - Dọn dẹp các training instances đang chạy</li>
-<li><strong>SageMaker Notebooks</strong> - Dừng và xóa notebook instances</li>
-</ul>
-<h3 id="2-tài-nguyên-compute"><strong>2. Tài Nguyên Compute</strong></h3>
-<ul>
-<li><strong>Lambda Functions</strong> - Xóa các automated tagging functions</li>
+<h2 id="thứ-tự-dọn-dẹp-quan-trọng---làm-theo-trình-tự-này">Thứ Tự Dọn Dẹp (QUAN TRỌNG - Làm Theo Trình Tự Này)</h2>
+<h3 id="-ưu-tiên-1-dịch-vụ-chi-phí-cao-xóa-trước-tiên"><strong>🚨 Ưu Tiên 1: Dịch Vụ Chi Phí Cao (Xóa TRƯỚC TIÊN)</strong></h3>
+<ol>
+<li><strong>SageMaker Notebook Instances</strong> - Dừng và xóa để tránh tính phí theo giờ</li>
+<li><strong>SageMaker Models &amp; Endpoints</strong> - Xóa ML inference resources</li>
+</ol>
+<h3 id="-ưu-tiên-2-tài-nguyên-compute"><strong>⚡ Ưu Tiên 2: Tài Nguyên Compute</strong></h3>
+<ol start="3">
+<li><strong>AWS Glue Jobs</strong> - Xóa ETL jobs và lineage tracking</li>
 <li><strong>AWS Glue Crawlers</strong> - Xóa data discovery crawlers</li>
-<li><strong>AWS Glue Jobs</strong> - Xóa ETL jobs và scripts</li>
-<li><strong>AWS Glue Development Endpoints</strong> - Xóa các dev endpoints</li>
-</ul>
-<h3 id="3-tài-nguyên-storage"><strong>3. Tài Nguyên Storage</strong></h3>
-<ul>
-<li><strong>S3 Buckets</strong> - Làm trống và xóa tất cả workshop buckets
-<ul>
-<li>Raw data bucket</li>
-<li>Processed data bucket</li>
-<li>Scripts và artifacts bucket</li>
-<li>Logs bucket</li>
-</ul>
-</li>
-<li><strong>Data Catalog</strong> - Xóa databases và tables</li>
-<li><strong>CloudWatch Logs</strong> - Xóa log groups để tránh chi phí storage</li>
-</ul>
-<h3 id="4-tài-nguyên-security--access"><strong>4. Tài Nguyên Security &amp; Access</strong></h3>
-<ul>
-<li><strong>IAM Roles</strong> - Xóa các workshop-specific roles
-<ul>
-<li>GlueServiceRole</li>
-<li>SageMakerExecutionRole</li>
-<li>LambdaExecutionRole</li>
-<li>LakeFormationServiceRole</li>
-</ul>
-</li>
-<li><strong>IAM Policies</strong> - Xóa custom policies</li>
-<li><strong>Lake Formation Permissions</strong> - Thu hồi data access permissions</li>
-</ul>
-<h3 id="5-tài-nguyên-monitoring"><strong>5. Tài Nguyên Monitoring</strong></h3>
-<ul>
-<li><strong>CloudWatch Dashboards</strong> - Xóa custom dashboards</li>
-<li><strong>CloudWatch Alarms</strong> - Xóa monitoring alarms</li>
-<li><strong>SNS Topics</strong> - Xóa notification topics</li>
-<li><strong>Cost Budgets</strong> - Xóa workshop budgets</li>
-</ul>
-<h3 id="6-networking-nếu-có-tạo"><strong>6. Networking (nếu có tạo)</strong></h3>
-<ul>
-<li><strong>VPC Endpoints</strong> - Xóa S3/Glue VPC endpoints</li>
-<li><strong>Security Groups</strong> - Xóa workshop-specific security groups</li>
-</ul>
-<h2 id="hướng-dẫn-dọn-dẹp-từng-bước">Hướng Dẫn Dọn Dẹp Từng Bước</h2>
-<h3 id="bước-1-dừng-dịch-vụ-chi-phí-cao-khẩn-cấấp"><strong>Bước 1: Dừng Dịch Vụ Chi Phí Cao (KHẨN CẤẤP)</strong></h3>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Dừng SageMaker endpoint (ngăn tính phí theo giờ)</span>
-</span></span><span style="display:flex;"><span>aws sagemaker delete-endpoint --endpoint-name music-classification-endpoint
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># Xóa SageMaker model</span>
-</span></span><span style="display:flex;"><span>aws sagemaker delete-model --model-name music-classification-model
-</span></span></code></pre></div><h3 id="bước-2-xóa-tài-nguyên-compute"><strong>Bước 2: Xóa Tài Nguyên Compute</strong></h3>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Xóa Glue crawler</span>
-</span></span><span style="display:flex;"><span>aws glue delete-crawler --name music-data-crawler
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># Xóa Lambda function</span>
-</span></span><span style="display:flex;"><span>aws lambda delete-function --function-name music-auto-tagging
-</span></span></code></pre></div><h3 id="bước-3-dọn-dẹp-storage-cảnh-báo-mất-dữ-liệu"><strong>Bước 3: Dọn Dẹp Storage (Cảnh Báo Mất Dữ Liệu)</strong></h3>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Làm trống S3 bucket (ĐIỀU NÀY SẼ XÓA TẤT CẢ DỮ LIỆU)</span>
-</span></span><span style="display:flex;"><span>aws s3 rm s3://your-workshop-bucket --recursive
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># Xóa S3 bucket</span>
-</span></span><span style="display:flex;"><span>aws s3 rb s3://your-workshop-bucket
-</span></span></code></pre></div><h3 id="bước-4-xóa-tài-nguyên-security"><strong>Bước 4: Xóa Tài Nguyên Security</strong></h3>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Xóa IAM roles</span>
-</span></span><span style="display:flex;"><span>aws iam delete-role --role-name GlueServiceRole
-</span></span><span style="display:flex;"><span>aws iam delete-role --role-name SageMakerExecutionRole
-</span></span></code></pre></div><h2 id="xác-minh-chi-phí">Xác Minh Chi Phí</h2>
-<p>Sau khi dọn dẹp, xác minh không còn phát sinh chi phí:</p>
-<ul>
-<li><strong>AWS Billing Dashboard</strong> - Kiểm tra chi phí hàng ngày là $0.00</li>
-<li><strong>Cost Explorer</strong> - Xác minh không còn chi phí tài nguyên hoạt động</li>
-<li><strong>Service-specific consoles</strong> - Kiểm tra kỹ không còn tài nguyên nào</li>
-</ul>
+<li><strong>Lambda Functions</strong> - Xóa automated classification functions</li>
+</ol>
+<h3 id="-ưu-tiên-3-tài-nguyên-storage-cảnh-báo-mất-dữ-liệu"><strong>💾 Ưu Tiên 3: Tài Nguyên Storage (Cảnh Báo Mất Dữ Liệu)</strong></h3>
+<ol start="6">
+<li><strong>S3 Buckets</strong> - Làm trống và xóa tất cả workshop buckets</li>
+<li><strong>Data Catalog Tables</strong> - Xóa khỏi Glue catalog</li>
+</ol>
+<h3 id="-ưu-tiên-4-governance--security"><strong>🔐 Ưu Tiên 4: Governance &amp; Security</strong></h3>
+<ol start="8">
+<li><strong>Lake Formation</strong> - Xóa data lake locations và permissions</li>
+<li><strong>IAM Roles</strong> - Xóa workshop-specific roles (CUỐI CÙNG)</li>
+</ol>
 
-<div class="notices tip" ><p><strong>Mẹo</strong>: Thiết lập cảnh báo billing cho $1 để phát hiện bất kỳ tài nguyên bị bỏ sót nào có thể phát sinh chi phí.</p>
+<div class="notices tip" ><p><strong>Tại Sao Thứ Tự Này Quan Trọng</strong>: Xóa IAM roles trước sẽ ngăn bạn xóa các tài nguyên khác. Luôn xóa IAM roles CUỐI CÙNG.</p>
 </div>
 
-<h2 id="script-dọn-dẹp-tự-động">Script Dọn Dẹp Tự Động</h2>
-<p>Sử dụng script được cung cấp để dọn dẹp toàn diện:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>python scripts/cleanup_workshop.py --confirm-delete-all
-</span></span></code></pre></div><p>Script này sẽ xóa có hệ thống tất cả tài nguyên workshop và xác minh việc dọn dẹp hoàn tất.</p>
+<h2 id="hướng-dẫn-dọn-dẹp-từng-bước">Hướng Dẫn Dọn Dẹp Từng Bước</h2>
+<h3 id="bước-1-xóa-tài-nguyên-sagemaker-ưu-tiên-cao-nhất"><strong>Bước 1: Xóa Tài Nguyên SageMaker (ƯU TIÊN CAO NHẤT)</strong></h3>
+<p>Dừng và xóa SageMaker notebook instances để tránh tính phí theo giờ.</p>
+<p><img src="/images/5-cleanup/w1.png" alt="Dừng SageMaker Notebook"></p>
+<p><strong>Dừng SageMaker Notebook Instance:</strong></p>
+<ol>
+<li><strong>Điều hướng đến SageMaker Console</strong></li>
+<li><strong>Vào &ldquo;Notebook instances&rdquo;</strong> trong left sidebar</li>
+<li><strong>Tìm workshop notebook của bạn</strong> (ví dụ: <code>sagemaker-workshop</code>)</li>
+<li><strong>Click &ldquo;Stop&rdquo;</strong> để dừng instance đang chạy</li>
+<li><strong>Chờ status</strong> thay đổi từ &ldquo;InService&rdquo; thành &ldquo;Stopped&rdquo;</li>
+</ol>
+<p><img src="/images/5-cleanup/w2.png" alt="Xóa SageMaker Notebook"></p>
+<p><strong>Xóa SageMaker Notebook Instance:</strong></p>
+<ol>
+<li><strong>Chọn notebook instance đã dừng</strong></li>
+<li><strong>Click &ldquo;Actions&rdquo; → &ldquo;Delete&rdquo;</strong></li>
+<li><strong>Xác nhận deletion</strong> bằng cách gõ tên notebook</li>
+<li><strong>Click &ldquo;Delete&rdquo;</strong> để xóa vĩnh viễn instance</li>
+</ol>
+<p><img src="/images/5-cleanup/w3.png" alt="Trạng Thái Xóa SageMaker"></p>
+<p><strong>Theo Dõi Quá Trình Xóa:</strong></p>
+<ol>
+<li><strong>Xem status</strong> thay đổi thành &ldquo;Deleting&rdquo;</li>
+<li><strong>Chờ xóa hoàn tất</strong> khỏi danh sách</li>
+<li><strong>Xác minh không còn tài nguyên SageMaker</strong> trong console</li>
+</ol>
+<h3 id="bước-2-xóa-aws-glue-jobs"><strong>Bước 2: Xóa AWS Glue Jobs</strong></h3>
+<p>Xóa ETL jobs và lineage tracking jobs.</p>
+<p><img src="/images/5-cleanup/m1.png" alt="Xóa Glue Job"></p>
+<p><strong>Xóa Glue Jobs trong AWS Glue Studio:</strong></p>
+<ol>
+<li><strong>Điều hướng đến AWS Glue Console</strong></li>
+<li><strong>Vào &ldquo;ETL jobs&rdquo;</strong> trong left sidebar</li>
+<li><strong>Tìm workshop jobs của bạn</strong>:
+<ul>
+<li><code>lineage-tracking-job</code></li>
+<li>Các ETL jobs khác được tạo trong workshop</li>
+</ul>
+</li>
+<li><strong>Chọn job</strong> và click &ldquo;Delete&rdquo;</li>
+<li><strong>Xác nhận deletion</strong> khi được nhắc</li>
+</ol>
+<p><img src="/images/5-cleanup/m2.png" alt="Kết Quả Xóa Glue Job"></p>
+<p><strong>Xác Minh Xóa Job:</strong></p>
+<ol>
+<li><strong>Kiểm tra thông báo thành công</strong> xuất hiện</li>
+<li><strong>Refresh danh sách jobs</strong> để xác nhận đã xóa</li>
+<li><strong>Xác minh không còn workshop jobs</strong> trong console</li>
+</ol>
+<h3 id="bước-3-xóa-aws-glue-crawlers"><strong>Bước 3: Xóa AWS Glue Crawlers</strong></h3>
+<p>Xóa data discovery crawlers.</p>
+<p><img src="/images/5-cleanup/q1.png" alt="Xóa Glue Crawler"></p>
+<p><strong>Xóa Glue Crawlers:</strong></p>
+<ol>
+<li><strong>Điều hướng đến &ldquo;Crawlers&rdquo;</strong> trong Glue console</li>
+<li><strong>Tìm workshop crawlers của bạn</strong>:
+<ul>
+<li><code>music-data-crawler</code></li>
+<li>Các crawlers khác được tạo trong workshop</li>
+</ul>
+</li>
+<li><strong>Chọn crawler</strong> và click &ldquo;Delete&rdquo;</li>
+<li><strong>Xác nhận deletion</strong> khi được nhắc</li>
+</ol>
+<p><img src="/images/5-cleanup/q2.png" alt="Kết Quả Xóa Crawler"></p>
+<p><strong>Xác Minh Xóa Crawler:</strong></p>
+<ol>
+<li><strong>Kiểm tra thông báo thành công</strong></li>
+<li><strong>Refresh danh sách crawlers</strong></li>
+<li><strong>Xác nhận tất cả workshop crawlers đã được xóa</strong></li>
+</ol>
+<h3 id="bước-4-xóa-lambda-functions"><strong>Bước 4: Xóa Lambda Functions</strong></h3>
+<p>Xóa automated classification và tagging functions.</p>
+<p><img src="/images/5-cleanup/n1.png" alt="Xóa Lambda Functions"></p>
+<p><strong>Xóa Lambda Functions:</strong></p>
+<ol>
+<li><strong>Điều hướng đến AWS Lambda Console</strong></li>
+<li><strong>Vào &ldquo;Functions&rdquo;</strong> trong left sidebar</li>
+<li><strong>Tìm workshop functions của bạn</strong>:
+<ul>
+<li><code>data-catalog-classifier</code></li>
+<li>Các Lambda functions khác được tạo trong workshop</li>
+</ul>
+</li>
+<li><strong>Chọn function</strong> và click &ldquo;Delete&rdquo;</li>
+</ol>
+<p><img src="/images/5-cleanup/n2.png" alt="Xác Nhận Xóa Lambda"></p>
+<p><strong>Xác Nhận Xóa Lambda Function:</strong></p>
+<ol>
+<li><strong>Gõ &ldquo;delete&rdquo;</strong> trong confirmation dialog</li>
+<li><strong>Click &ldquo;Delete&rdquo;</strong> để xác nhận xóa</li>
+<li><strong>Chờ deletion hoàn tất</strong></li>
+</ol>
+<p><img src="/images/5-cleanup/n3.png" alt="Kết Quả Xóa Lambda"></p>
+<p><strong>Xác Minh Xóa Lambda Function:</strong></p>
+<ol>
+<li><strong>Kiểm tra thông báo thành công</strong></li>
+<li><strong>Refresh danh sách functions</strong></li>
+<li><strong>Xác nhận function không còn trong danh sách</strong></li>
+</ol>
+<p><img src="/images/5-cleanup/n5.png" alt="Xóa Functions Bổ Sung"></p>
+<p><strong>Xóa Functions Bổ Sung:</strong></p>
+<ol>
+<li><strong>Lặp lại quy trình</strong> cho các workshop functions khác</li>
+<li><strong>Xóa MyStepFunctionLab</strong> nếu được tạo trong workshop</li>
+<li><strong>Xác minh tất cả workshop Lambda functions đã được xóa</strong></li>
+</ol>
+<h3 id="bước-5-xóa-s3-buckets--cảnh-báo-mất-dữ-liệu"><strong>Bước 5: Xóa S3 Buckets (⚠️ CẢNH BÁO MẤT DỮ LIỆU)</strong></h3>
+
+<div class="notices warning" ><p><strong>QUAN TRỌNG</strong>: Bước này sẽ xóa vĩnh viễn TẤT CẢ dữ liệu trong S3 buckets của bạn. Đảm bảo bạn đã backup dữ liệu quan trọng trước khi tiến hành.</p>
+</div>
+
+<p><strong>Bước 5a: Làm Trống S3 Buckets Trước</strong></p>
+<p><img src="/images/5-cleanup/z1.png" alt="Làm Trống S3 Bucket"></p>
+<p><strong>Làm Trống Workshop Buckets:</strong></p>
+<ol>
+<li><strong>Điều hướng đến S3 Console</strong></li>
+<li><strong>Tìm workshop bucket của bạn</strong>: <code>music-data-lake-workshop</code></li>
+<li><strong>Chọn bucket</strong> (không click vào tên)</li>
+<li><strong>Click nút &ldquo;Empty&rdquo;</strong></li>
+<li><strong>Gõ &ldquo;permanently delete&rdquo;</strong> trong confirmation field</li>
+<li><strong>Click &ldquo;Empty&rdquo;</strong> để xóa tất cả objects</li>
+</ol>
+<p><img src="/images/5-cleanup/z2.png" alt="Kết Quả Làm Trống S3"></p>
+<p><strong>Xác Minh Bucket Đã Trống:</strong></p>
+<ol>
+<li><strong>Kiểm tra thông báo thành công</strong></li>
+<li><strong>Xác minh &ldquo;0 objects&rdquo;</strong> trong bucket</li>
+<li><strong>Tiến hành xóa bucket</strong></li>
+</ol>
+<p><strong>Bước 5b: Xóa S3 Buckets</strong></p>
+<p><img src="/images/5-cleanup/c1.png" alt="Xóa S3 Bucket"></p>
+<p><strong>Xóa Workshop Buckets:</strong></p>
+<ol>
+<li><strong>Chọn bucket đã trống</strong></li>
+<li><strong>Click nút &ldquo;Delete&rdquo;</strong></li>
+<li><strong>Gõ tên bucket</strong> để xác nhận deletion</li>
+<li><strong>Click &ldquo;Delete bucket&rdquo;</strong> để xóa vĩnh viễn</li>
+</ol>
+<p><img src="/images/5-cleanup/c2.png" alt="Kết Quả Xóa S3 Bucket"></p>
+<p><strong>Xác Minh Xóa Bucket:</strong></p>
+<ol>
+<li><strong>Kiểm tra thông báo thành công</strong></li>
+<li><strong>Refresh S3 console</strong></li>
+<li><strong>Xác nhận bucket không còn trong danh sách</strong></li>
+</ol>
+<p><img src="/images/5-cleanup/v1.png" alt="Xóa Buckets Bổ Sung"></p>
+<p><strong>Xóa S3 Buckets Bổ Sung:</strong></p>
+<ol>
+<li><strong>Lặp lại quy trình</strong> cho các workshop buckets khác</li>
+<li><strong>Làm trống mỗi bucket trước</strong>, sau đó xóa</li>
+<li><strong>Kiểm tra các buckets</strong> có tên liên quan đến workshop</li>
+</ol>
+<p><img src="/images/5-cleanup/v2.png" alt="Kết Quả Xóa Bucket Bổ Sung"></p>
+<p><strong>Xác Minh Xóa Bucket Bổ Sung:</strong></p>
+<ol>
+<li><strong>Xác nhận deletion thành công</strong></li>
+<li><strong>Kiểm tra các workshop buckets còn lại</strong></li>
+</ol>
+<p><img src="/images/5-cleanup/x1.png" alt="Xóa General Purpose Buckets"></p>
+<p><strong>Xóa General Purpose Buckets:</strong></p>
+<ol>
+<li><strong>Điều hướng đến &ldquo;General purpose buckets&rdquo;</strong> section</li>
+<li><strong>Tìm workshop buckets còn lại</strong></li>
+<li><strong>Thực hiện quy trình empty → delete tương tự</strong></li>
+<li><strong>Đảm bảo tất cả workshop-related buckets đã được xóa</strong></li>
+</ol>
+<p><img src="/images/5-cleanup/x2.png" alt="Kết Quả Xóa General Purpose Bucket"></p>
+<p><strong>Xác Minh S3 Cuối Cùng:</strong></p>
+<ol>
+<li><strong>Kiểm tra thông báo thành công</strong></li>
+<li><strong>Quét toàn bộ S3 console</strong> để tìm buckets bị bỏ sót</li>
+<li><strong>Xác minh không còn workshop-related buckets</strong></li>
+</ol>
+<h3 id="bước-6-xóa-tài-nguyên-lake-formation"><strong>Bước 6: Xóa Tài Nguyên Lake Formation</strong></h3>
+<p>Dọn dẹp Lake Formation data lake locations và permissions.</p>
+<p><img src="/images/5-cleanup/w4.png" alt="Xóa Data Lake Location"></p>
+<p><strong>Xóa Data Lake Locations:</strong></p>
+<ol>
+<li><strong>Điều hướng đến AWS Lake Formation Console</strong></li>
+<li><strong>Vào &ldquo;Data lake locations&rdquo;</strong> trong left sidebar</li>
+<li><strong>Tìm workshop locations của bạn</strong>:
+<ul>
+<li><code>s3://music-data-lake-workshop/</code></li>
+<li>Các registered locations khác</li>
+</ul>
+</li>
+<li><strong>Chọn location</strong> và click &ldquo;Remove&rdquo;</li>
+<li><strong>Xác nhận removal</strong> khi được nhắc</li>
+</ol>
+<p><img src="/images/5-cleanup/w5.png" alt="Kết Quả Xóa Lake Formation"></p>
+<p><strong>Xác Minh Xóa Location:</strong></p>
+<ol>
+<li><strong>Kiểm tra thông báo thành công</strong></li>
+<li><strong>Refresh danh sách locations</strong></li>
+<li><strong>Xác nhận tất cả workshop locations đã được xóa</strong></li>
+</ol>
+<p><img src="/images/5-cleanup/e6.png" alt="Xóa Lake Formation Admins"></p>
+<p><strong>Xóa Lake Formation Administrators:</strong></p>
+<ol>
+<li><strong>Điều hướng đến &ldquo;Administrative roles and tasks&rdquo;</strong></li>
+<li><strong>Vào &ldquo;Data lake administrators&rdquo;</strong></li>
+<li><strong>Tìm workshop-related administrators</strong></li>
+<li><strong>Chọn và xóa</strong> các workshop users/roles</li>
+<li><strong>Click &ldquo;Remove&rdquo;</strong> để thu hồi admin permissions</li>
+</ol>
+<p><img src="/images/5-cleanup/e7.png" alt="Kết Quả Xóa Admin"></p>
+<p><strong>Xác Minh Xóa Admin:</strong></p>
+<ol>
+<li><strong>Kiểm tra thông báo thành công</strong></li>
+<li><strong>Xác nhận workshop admins đã được xóa</strong></li>
+<li><strong>Xác minh chỉ còn các admins cần thiết</strong></li>
+</ol>
+<h3 id="bước-7-xóa-iam-roles-bước-cuối-cùng"><strong>Bước 7: Xóa IAM Roles (BƯỚC CUỐI CÙNG)</strong></h3>
+
+<div class="notices warning" ><p><strong>QUAN TRỌNG</strong>: Xóa IAM roles CUỐI CÙNG. Xóa chúng trước sẽ ngăn bạn dọn dẹp các tài nguyên khác.</p>
+</div>
+
+<p><img src="/images/5-cleanup/b1.png" alt="Xóa IAM Role"></p>
+<p><strong>Xóa Workshop IAM Roles:</strong></p>
+<ol>
+<li><strong>Điều hướng đến IAM Console</strong></li>
+<li><strong>Vào &ldquo;Roles&rdquo;</strong> trong left sidebar</li>
+<li><strong>Tìm workshop-related roles</strong>:
+<ul>
+<li><code>LambdaWorkshopRole</code></li>
+<li><code>GlueServiceRole</code></li>
+<li><code>SageMakerExecutionRole</code></li>
+<li>Các workshop-created roles khác</li>
+</ul>
+</li>
+<li><strong>Chọn role</strong> và click &ldquo;Delete&rdquo;</li>
+</ol>
+<p><img src="/images/5-cleanup/b2.png" alt="Xác Nhận Xóa IAM Role"></p>
+<p><strong>Xác Nhận Xóa IAM Role:</strong></p>
+<ol>
+<li><strong>Gõ &ldquo;delete&rdquo;</strong> trong confirmation field</li>
+<li><strong>Click &ldquo;Delete&rdquo;</strong> để xóa vĩnh viễn role</li>
+<li><strong>Lặp lại cho tất cả workshop roles</strong></li>
+<li><strong>Xác minh tất cả workshop roles đã được xóa</strong></li>
+</ol>
+<h3 id="bước-8-dọn-dẹp-tài-nguyên-bổ-sung-không-có-screenshots"><strong>Bước 8: Dọn Dẹp Tài Nguyên Bổ Sung (Không Có Screenshots)</strong></h3>
+<p>Các tài nguyên sau cũng cần được dọn dẹp nhưng không có screenshots cụ thể. Thực hiện theo hướng dẫn chi tiết này:</p>
+<h4 id="81-xóa-glue-data-catalog-tables"><strong>8.1: Xóa Glue Data Catalog Tables</strong></h4>
+<p><strong>Xóa Workshop Tables:</strong></p>
+<ol>
+<li><strong>Điều hướng đến AWS Glue Console</strong></li>
+<li><strong>Vào &ldquo;Tables&rdquo;</strong> trong left sidebar</li>
+<li><strong>Chọn workshop database của bạn</strong>: <code>music_data_db</code></li>
+<li><strong>Xóa từng table riêng lẻ</strong>:
+<ul>
+<li>Chọn table → Actions → Delete table</li>
+<li><strong>Tables cần xóa</strong>:
+<ul>
+<li><code>customer_info_csv</code></li>
+<li><code>music_tracks_csv</code></li>
+<li><code>inventory_csv</code></li>
+<li><code>customer_analytics</code> (nếu đã tạo)</li>
+<li><code>music_recommendations</code> (nếu đã tạo)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Xác nhận mỗi deletion</strong> khi được nhắc</li>
+<li><strong>Xác minh tất cả workshop tables đã được xóa</strong></li>
+</ol>
+<h4 id="82-xóa-glue-database"><strong>8.2: Xóa Glue Database</strong></h4>
+<p><strong>Xóa Workshop Database:</strong></p>
+<ol>
+<li><strong>Trong Glue Console, vào &ldquo;Databases&rdquo;</strong></li>
+<li><strong>Tìm workshop database của bạn</strong>: <code>music_data_db</code></li>
+<li><strong>Chọn database</strong> và click &ldquo;Delete&rdquo;</li>
+<li><strong>Gõ tên database</strong> để xác nhận deletion</li>
+<li><strong>Click &ldquo;Delete&rdquo;</strong> để xóa database vĩnh viễn</li>
+<li><strong>Xác minh database không còn xuất hiện</strong> trong danh sách</li>
+</ol>
+<h4 id="83-xóa-cloudwatch-log-groups"><strong>8.3: Xóa CloudWatch Log Groups</strong></h4>
+<p><strong>Xóa Lambda và Glue Log Groups:</strong></p>
+<ol>
+<li><strong>Điều hướng đến CloudWatch Console</strong></li>
+<li><strong>Vào &ldquo;Log groups&rdquo;</strong> trong left sidebar</li>
+<li><strong>Tìm workshop-related log groups</strong>:
+<ul>
+<li><code>/aws/lambda/data-catalog-classifier</code></li>
+<li><code>/aws-glue/jobs/lineage-tracking-job</code></li>
+<li><code>/aws-glue/crawlers/music-data-crawler</code></li>
+<li>Các workshop-related log groups khác</li>
+</ul>
+</li>
+<li><strong>Cho mỗi log group</strong>:
+<ul>
+<li>Chọn log group</li>
+<li>Click &ldquo;Actions&rdquo; → &ldquo;Delete log group&rdquo;</li>
+<li>Xác nhận deletion</li>
+</ul>
+</li>
+<li><strong>Xác minh tất cả workshop log groups đã được xóa</strong></li>
+</ol>
+<h4 id="84-xóa-cloudwatch-dashboards"><strong>8.4: Xóa CloudWatch Dashboards</strong></h4>
+<p><strong>Xóa Monitoring Dashboards:</strong></p>
+<ol>
+<li><strong>Trong CloudWatch Console, vào &ldquo;Dashboards&rdquo;</strong></li>
+<li><strong>Tìm workshop dashboards</strong>:
+<ul>
+<li><code>DataCatalogWorkshopMonitoring</code></li>
+<li><code>DataLineageDashboard</code></li>
+<li>Các workshop-created dashboards khác</li>
+</ul>
+</li>
+<li><strong>Cho mỗi dashboard</strong>:
+<ul>
+<li>Chọn dashboard</li>
+<li>Click &ldquo;Delete&rdquo;</li>
+<li>Xác nhận deletion</li>
+</ul>
+</li>
+<li><strong>Xác minh tất cả workshop dashboards đã được xóa</strong></li>
+</ol>
+<h4 id="85-xóa-cloudwatch-alarms"><strong>8.5: Xóa CloudWatch Alarms</strong></h4>
+<p><strong>Xóa Workshop Alarms:</strong></p>
+<ol>
+<li><strong>Trong CloudWatch Console, vào &ldquo;Alarms&rdquo;</strong></li>
+<li><strong>Tìm workshop-related alarms</strong>:
+<ul>
+<li>Lambda function error alarms</li>
+<li>Glue job failure alarms</li>
+<li>Cost threshold alarms</li>
+<li>Các custom workshop alarms</li>
+</ul>
+</li>
+<li><strong>Chọn tất cả workshop alarms</strong> (dùng Ctrl+click cho multiple selection)</li>
+<li><strong>Click &ldquo;Delete&rdquo;</strong> và xác nhận</li>
+<li><strong>Xác minh tất cả workshop alarms đã được xóa</strong></li>
+</ol>
+<h4 id="86-xóa-sns-topics-và-subscriptions"><strong>8.6: Xóa SNS Topics và Subscriptions</strong></h4>
+<p><strong>Xóa Notification Resources:</strong></p>
+<ol>
+<li><strong>Điều hướng đến SNS Console</strong></li>
+<li><strong>Vào &ldquo;Topics&rdquo;</strong> trong left sidebar</li>
+<li><strong>Tìm workshop topics</strong>:
+<ul>
+<li>Data quality alert topics</li>
+<li>Job failure notification topics</li>
+<li>Cost alert topics</li>
+</ul>
+</li>
+<li><strong>Cho mỗi topic</strong>:
+<ul>
+<li>Chọn topic</li>
+<li>Click &ldquo;Delete&rdquo;</li>
+<li>Gõ &ldquo;delete me&rdquo; để xác nhận</li>
+<li>Click &ldquo;Delete&rdquo;</li>
+</ul>
+</li>
+<li><strong>Vào &ldquo;Subscriptions&rdquo;</strong> và xóa các workshop subscriptions còn lại</li>
+<li><strong>Xác minh tất cả workshop SNS resources đã được xóa</strong></li>
+</ol>
+<h4 id="87-xóa-eventbridge-rules"><strong>8.7: Xóa EventBridge Rules</strong></h4>
+<p><strong>Xóa Event-Driven Automation:</strong></p>
+<ol>
+<li><strong>Điều hướng đến EventBridge Console</strong></li>
+<li><strong>Vào &ldquo;Rules&rdquo;</strong> trong left sidebar</li>
+<li><strong>Tìm workshop rules</strong>:
+<ul>
+<li>S3 object creation rules</li>
+<li>Glue job completion rules</li>
+<li>Scheduled automation rules</li>
+</ul>
+</li>
+<li><strong>Cho mỗi rule</strong>:
+<ul>
+<li>Chọn rule</li>
+<li>Click &ldquo;Delete&rdquo;</li>
+<li>Xác nhận deletion</li>
+</ul>
+</li>
+<li><strong>Xác minh tất cả workshop EventBridge rules đã được xóa</strong></li>
+</ol>
+<h4 id="88-xóa-systems-manager-parameters"><strong>8.8: Xóa Systems Manager Parameters</strong></h4>
+<p><strong>Xóa Configuration Parameters:</strong></p>
+<ol>
+<li><strong>Điều hướng đến Systems Manager Console</strong></li>
+<li><strong>Vào &ldquo;Parameter Store&rdquo;</strong> trong left sidebar</li>
+<li><strong>Tìm workshop parameters</strong>:
+<ul>
+<li>Database connection strings</li>
+<li>S3 bucket names</li>
+<li>Configuration values</li>
+</ul>
+</li>
+<li><strong>Chọn workshop parameters</strong> và click &ldquo;Delete&rdquo;</li>
+<li><strong>Xác nhận deletion</strong> cho mỗi parameter</li>
+<li><strong>Xác minh tất cả workshop parameters đã được xóa</strong></li>
+</ol>
+<h4 id="89-xóa-secrets-manager-secrets"><strong>8.9: Xóa Secrets Manager Secrets</strong></h4>
+<p><strong>Xóa Stored Secrets:</strong></p>
+<ol>
+<li><strong>Điều hướng đến Secrets Manager Console</strong></li>
+<li><strong>Tìm workshop secrets</strong>:
+<ul>
+<li>Database credentials</li>
+<li>API keys</li>
+<li>Service account tokens</li>
+</ul>
+</li>
+<li><strong>Cho mỗi secret</strong>:
+<ul>
+<li>Chọn secret</li>
+<li>Click &ldquo;Actions&rdquo; → &ldquo;Delete secret&rdquo;</li>
+<li>Chọn immediate deletion hoặc set recovery window</li>
+<li>Xác nhận deletion</li>
+</ul>
+</li>
+<li><strong>Xác minh tất cả workshop secrets đã được xóa</strong></li>
+</ol>
+<h4 id="810-xóa-vpc-resources-nếu-đã-tạo"><strong>8.10: Xóa VPC Resources (Nếu Đã Tạo)</strong></h4>
+<p><strong>Xóa Network Resources:</strong></p>
+<ol>
+<li><strong>Điều hướng đến VPC Console</strong></li>
+<li><strong>Xóa VPC Endpoints</strong> (nếu đã tạo):
+<ul>
+<li>Vào &ldquo;Endpoints&rdquo;</li>
+<li>Chọn workshop S3/Glue endpoints</li>
+<li>Click &ldquo;Delete&rdquo; và xác nhận</li>
+</ul>
+</li>
+<li><strong>Xóa Security Groups</strong> (nếu đã tạo):
+<ul>
+<li>Vào &ldquo;Security Groups&rdquo;</li>
+<li>Tìm workshop-specific security groups</li>
+<li>Xóa custom security groups (không phải default)</li>
+</ul>
+</li>
+<li><strong>Xóa Subnets</strong> (nếu đã tạo custom ones):
+<ul>
+<li>Vào &ldquo;Subnets&rdquo;</li>
+<li>Xóa workshop-specific subnets</li>
+</ul>
+</li>
+<li><strong>Xóa VPC</strong> (nếu đã tạo custom one):
+<ul>
+<li>Vào &ldquo;Your VPCs&rdquo;</li>
+<li>Xóa workshop VPC (đảm bảo tất cả resources đã được xóa trước)</li>
+</ul>
+</li>
+</ol>
+<h4 id="811-xóa-cost-và-billing-alerts"><strong>8.11: Xóa Cost và Billing Alerts</strong></h4>
+<p><strong>Xóa Cost Monitoring:</strong></p>
+<ol>
+<li><strong>Điều hướng đến AWS Budgets Console</strong></li>
+<li><strong>Tìm workshop budgets</strong>:
+<ul>
+<li>Data lake cost budgets</li>
+<li>Service-specific budgets</li>
+<li>Monthly spending limits</li>
+</ul>
+</li>
+<li><strong>Cho mỗi budget</strong>:
+<ul>
+<li>Chọn budget</li>
+<li>Click &ldquo;Delete&rdquo;</li>
+<li>Xác nhận deletion</li>
+</ul>
+</li>
+<li><strong>Vào CloudWatch Billing Alarms</strong>:
+<ul>
+<li>Xóa các billing threshold alarms</li>
+<li>Xóa cost anomaly detection alerts</li>
+</ul>
+</li>
+<li><strong>Xác minh tất cả cost monitoring đã được xóa</strong></li>
+</ol>
+<h3 id="bước-9-script-dọn-dẹp-tự-động-tùy-chọn"><strong>Bước 9: Script Dọn Dẹp Tự Động (Tùy Chọn)</strong></h3>
+<p>Để dọn dẹp comprehensive, bạn có thể sử dụng script tự động này:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e">#!/bin/bash
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#75715e"># Script Dọn Dẹp AWS Workshop Comprehensive</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Lưu thành: cleanup_workshop.sh</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;==========================================&#34;</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;AWS Data Catalog Workshop Cleanup Script&#34;</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;==========================================&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Thiết lập variables</span>
+</span></span><span style="display:flex;"><span>ACCOUNT_ID<span style="color:#f92672">=</span><span style="color:#66d9ef">$(</span>aws sts get-caller-identity --query Account --output text<span style="color:#66d9ef">)</span>
+</span></span><span style="display:flex;"><span>REGION<span style="color:#f92672">=</span><span style="color:#66d9ef">$(</span>aws configure get region<span style="color:#66d9ef">)</span>
+</span></span><span style="display:flex;"><span>DATABASE_NAME<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;music_data_db&#34;</span>
+</span></span><span style="display:flex;"><span>BUCKET_NAME<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;music-data-lake-workshop&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;Account ID: </span>$ACCOUNT_ID<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;Region: </span>$REGION<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;Database: </span>$DATABASE_NAME<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;Bucket: </span>$BUCKET_NAME<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Function để kiểm tra resource tồn tại</span>
+</span></span><span style="display:flex;"><span>check_resource<span style="color:#f92672">()</span> <span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>    local resource_type<span style="color:#f92672">=</span>$1
+</span></span><span style="display:flex;"><span>    local resource_name<span style="color:#f92672">=</span>$2
+</span></span><span style="display:flex;"><span>    echo <span style="color:#e6db74">&#34;Đang kiểm tra </span>$resource_type<span style="color:#e6db74">: </span>$resource_name<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">}</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 1. Dừng và xóa SageMaker notebooks</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;1. Dọn dẹp SageMaker resources...&#34;</span>
+</span></span><span style="display:flex;"><span>aws sagemaker list-notebook-instances --query <span style="color:#e6db74">&#39;NotebookInstances[?contains(NotebookInstanceName, `workshop`) || contains(NotebookInstanceName, `sagemaker`)].NotebookInstanceName&#39;</span> --output text | <span style="color:#66d9ef">while</span> read notebook; <span style="color:#66d9ef">do</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> <span style="color:#f92672">[</span> ! -z <span style="color:#e6db74">&#34;</span>$notebook<span style="color:#e6db74">&#34;</span> <span style="color:#f92672">]</span>; <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex;"><span>        echo <span style="color:#e6db74">&#34;Đang dừng notebook: </span>$notebook<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>        aws sagemaker stop-notebook-instance --notebook-instance-name <span style="color:#e6db74">&#34;</span>$notebook<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># Chờ notebook dừng</span>
+</span></span><span style="display:flex;"><span>        echo <span style="color:#e6db74">&#34;Đang chờ notebook dừng...&#34;</span>
+</span></span><span style="display:flex;"><span>        aws sagemaker wait notebook-instance-stopped --notebook-instance-name <span style="color:#e6db74">&#34;</span>$notebook<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        echo <span style="color:#e6db74">&#34;Đang xóa notebook: </span>$notebook<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>        aws sagemaker delete-notebook-instance --notebook-instance-name <span style="color:#e6db74">&#34;</span>$notebook<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fi</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">done</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 2. Xóa Glue jobs</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;2. Dọn dẹp Glue jobs...&#34;</span>
+</span></span><span style="display:flex;"><span>aws glue get-jobs --query <span style="color:#e6db74">&#39;Jobs[?contains(Name, `workshop`) || contains(Name, `lineage`)].Name&#39;</span> --output text | <span style="color:#66d9ef">while</span> read job; <span style="color:#66d9ef">do</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> <span style="color:#f92672">[</span> ! -z <span style="color:#e6db74">&#34;</span>$job<span style="color:#e6db74">&#34;</span> <span style="color:#f92672">]</span>; <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex;"><span>        echo <span style="color:#e6db74">&#34;Đang xóa Glue job: </span>$job<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>        aws glue delete-job --job-name <span style="color:#e6db74">&#34;</span>$job<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fi</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">done</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 3. Xóa Glue crawlers</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;3. Dọn dẹp Glue crawlers...&#34;</span>
+</span></span><span style="display:flex;"><span>aws glue get-crawlers --query <span style="color:#e6db74">&#39;Crawlers[?contains(Name, `workshop`) || contains(Name, `music`)].Name&#39;</span> --output text | <span style="color:#66d9ef">while</span> read crawler; <span style="color:#66d9ef">do</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> <span style="color:#f92672">[</span> ! -z <span style="color:#e6db74">&#34;</span>$crawler<span style="color:#e6db74">&#34;</span> <span style="color:#f92672">]</span>; <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex;"><span>        echo <span style="color:#e6db74">&#34;Đang xóa Glue crawler: </span>$crawler<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>        aws glue delete-crawler --name <span style="color:#e6db74">&#34;</span>$crawler<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fi</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">done</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 4. Xóa Lambda functions</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;4. Dọn dẹp Lambda functions...&#34;</span>
+</span></span><span style="display:flex;"><span>aws lambda list-functions --query <span style="color:#e6db74">&#39;Functions[?contains(FunctionName, `workshop`) || contains(FunctionName, `catalog`) || contains(FunctionName, `classifier`)].FunctionName&#39;</span> --output text | <span style="color:#66d9ef">while</span> read <span style="color:#66d9ef">function</span>; <span style="color:#66d9ef">do</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> <span style="color:#f92672">[</span> ! -z <span style="color:#e6db74">&#34;</span>$function<span style="color:#e6db74">&#34;</span> <span style="color:#f92672">]</span>; <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex;"><span>        echo <span style="color:#e6db74">&#34;Đang xóa Lambda function: </span>$function<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>        aws lambda delete-function --function-name <span style="color:#e6db74">&#34;</span>$function<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fi</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">done</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 5. Xóa Glue tables và database</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;5. Dọn dẹp Glue database và tables...&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> aws glue get-database --name <span style="color:#e6db74">&#34;</span>$DATABASE_NAME<span style="color:#e6db74">&#34;</span> &gt;/dev/null 2&gt;&amp;1; <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Xóa tất cả tables trong database</span>
+</span></span><span style="display:flex;"><span>    aws glue get-tables --database-name <span style="color:#e6db74">&#34;</span>$DATABASE_NAME<span style="color:#e6db74">&#34;</span> --query <span style="color:#e6db74">&#39;TableList[].Name&#39;</span> --output text | <span style="color:#66d9ef">while</span> read table; <span style="color:#66d9ef">do</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> <span style="color:#f92672">[</span> ! -z <span style="color:#e6db74">&#34;</span>$table<span style="color:#e6db74">&#34;</span> <span style="color:#f92672">]</span>; <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex;"><span>            echo <span style="color:#e6db74">&#34;Đang xóa table: </span>$table<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>            aws glue delete-table --database-name <span style="color:#e6db74">&#34;</span>$DATABASE_NAME<span style="color:#e6db74">&#34;</span> --name <span style="color:#e6db74">&#34;</span>$table<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">fi</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">done</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Xóa database</span>
+</span></span><span style="display:flex;"><span>    echo <span style="color:#e6db74">&#34;Đang xóa database: </span>$DATABASE_NAME<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>    aws glue delete-database --name <span style="color:#e6db74">&#34;</span>$DATABASE_NAME<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">fi</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 6. Làm trống và xóa S3 buckets</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;6. Dọn dẹp S3 buckets...&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> aws s3 ls <span style="color:#e6db74">&#34;s3://</span>$BUCKET_NAME<span style="color:#e6db74">&#34;</span> &gt;/dev/null 2&gt;&amp;1; <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex;"><span>    echo <span style="color:#e6db74">&#34;Đang làm trống S3 bucket: </span>$BUCKET_NAME<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>    aws s3 rm <span style="color:#e6db74">&#34;s3://</span>$BUCKET_NAME<span style="color:#e6db74">&#34;</span> --recursive
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    echo <span style="color:#e6db74">&#34;Đang xóa S3 bucket: </span>$BUCKET_NAME<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>    aws s3 rb <span style="color:#e6db74">&#34;s3://</span>$BUCKET_NAME<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">fi</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 7. Xóa CloudWatch log groups</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;7. Dọn dẹp CloudWatch log groups...&#34;</span>
+</span></span><span style="display:flex;"><span>aws logs describe-log-groups --query <span style="color:#e6db74">&#39;logGroups[?contains(logGroupName, `workshop`) || contains(logGroupName, `glue`) || contains(logGroupName, `lambda`)].logGroupName&#39;</span> --output text | <span style="color:#66d9ef">while</span> read loggroup; <span style="color:#66d9ef">do</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> <span style="color:#f92672">[</span> ! -z <span style="color:#e6db74">&#34;</span>$loggroup<span style="color:#e6db74">&#34;</span> <span style="color:#f92672">]</span>; <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex;"><span>        echo <span style="color:#e6db74">&#34;Đang xóa log group: </span>$loggroup<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>        aws logs delete-log-group --log-group-name <span style="color:#e6db74">&#34;</span>$loggroup<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fi</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">done</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 8. Xóa CloudWatch dashboards</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;8. Dọn dẹp CloudWatch dashboards...&#34;</span>
+</span></span><span style="display:flex;"><span>aws cloudwatch list-dashboards --query <span style="color:#e6db74">&#39;DashboardEntries[?contains(DashboardName, `Workshop`) || contains(DashboardName, `DataCatalog`)].DashboardName&#39;</span> --output text | <span style="color:#66d9ef">while</span> read dashboard; <span style="color:#66d9ef">do</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> <span style="color:#f92672">[</span> ! -z <span style="color:#e6db74">&#34;</span>$dashboard<span style="color:#e6db74">&#34;</span> <span style="color:#f92672">]</span>; <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex;"><span>        echo <span style="color:#e6db74">&#34;Đang xóa dashboard: </span>$dashboard<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>        aws cloudwatch delete-dashboards --dashboard-names <span style="color:#e6db74">&#34;</span>$dashboard<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fi</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">done</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 9. Xóa IAM roles (CUỐI CÙNG)</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;9. Dọn dẹp IAM roles...&#34;</span>
+</span></span><span style="display:flex;"><span>aws iam list-roles --query <span style="color:#e6db74">&#39;Roles[?contains(RoleName, `Workshop`) || contains(RoleName, `Glue`) || contains(RoleName, `Lambda`)].RoleName&#39;</span> --output text | <span style="color:#66d9ef">while</span> read role; <span style="color:#66d9ef">do</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> <span style="color:#f92672">[</span> ! -z <span style="color:#e6db74">&#34;</span>$role<span style="color:#e6db74">&#34;</span> <span style="color:#f92672">]</span>; <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex;"><span>        echo <span style="color:#e6db74">&#34;Đang detach policies từ role: </span>$role<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># Detach managed policies</span>
+</span></span><span style="display:flex;"><span>        aws iam list-attached-role-policies --role-name <span style="color:#e6db74">&#34;</span>$role<span style="color:#e6db74">&#34;</span> --query <span style="color:#e6db74">&#39;AttachedPolicies[].PolicyArn&#39;</span> --output text | <span style="color:#66d9ef">while</span> read policy; <span style="color:#66d9ef">do</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">if</span> <span style="color:#f92672">[</span> ! -z <span style="color:#e6db74">&#34;</span>$policy<span style="color:#e6db74">&#34;</span> <span style="color:#f92672">]</span>; <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex;"><span>                aws iam detach-role-policy --role-name <span style="color:#e6db74">&#34;</span>$role<span style="color:#e6db74">&#34;</span> --policy-arn <span style="color:#e6db74">&#34;</span>$policy<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">fi</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">done</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># Xóa inline policies</span>
+</span></span><span style="display:flex;"><span>        aws iam list-role-policies --role-name <span style="color:#e6db74">&#34;</span>$role<span style="color:#e6db74">&#34;</span> --query <span style="color:#e6db74">&#39;PolicyNames[]&#39;</span> --output text | <span style="color:#66d9ef">while</span> read policy; <span style="color:#66d9ef">do</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">if</span> <span style="color:#f92672">[</span> ! -z <span style="color:#e6db74">&#34;</span>$policy<span style="color:#e6db74">&#34;</span> <span style="color:#f92672">]</span>; <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex;"><span>                aws iam delete-role-policy --role-name <span style="color:#e6db74">&#34;</span>$role<span style="color:#e6db74">&#34;</span> --policy-name <span style="color:#e6db74">&#34;</span>$policy<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">fi</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">done</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        echo <span style="color:#e6db74">&#34;Đang xóa IAM role: </span>$role<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>        aws iam delete-role --role-name <span style="color:#e6db74">&#34;</span>$role<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">fi</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">done</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;==========================================&#34;</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;Dọn dẹp hoàn tất!&#34;</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;Vui lòng xác minh trong AWS Console rằng tất cả resources đã được xóa.&#34;</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;==========================================&#34;</span>
+</span></span></code></pre></div><p><strong>Để sử dụng script:</strong></p>
+<ol>
+<li><strong>Lưu script</strong> thành <code>cleanup_workshop.sh</code></li>
+<li><strong>Làm cho executable</strong>: <code>chmod +x cleanup_workshop.sh</code></li>
+<li><strong>Chạy script</strong>: <code>./cleanup_workshop.sh</code></li>
+<li><strong>Monitor output</strong> và xác minh hoàn thành</li>
+</ol>
+<h3 id="bước-10-troubleshooting-common-issues"><strong>Bước 10: Troubleshooting Common Issues</strong></h3>
+<p><strong>Vấn Đề: Không Thể Xóa IAM Role</strong>
+<strong>Giải Pháp</strong>: Kiểm tra xem role có còn attached với resources không. Xóa tất cả resources sử dụng role trước.</p>
+<p><strong>Vấn Đề: S3 Bucket Không Xóa Được</strong>
+<strong>Giải Pháp</strong>: Đảm bảo bucket hoàn toàn trống, bao gồm tất cả object versions và delete markers.</p>
+<p><strong>Vấn Đề: Glue Job Không Xóa Được</strong>
+<strong>Giải Pháp</strong>: Dừng các job instances đang chạy trước khi thử xóa.</p>
+<p><strong>Vấn Đề: SageMaker Notebook Không Xóa Được</strong>
+<strong>Giải Pháp</strong>: Đảm bảo notebook đã dừng hoàn toàn trước khi xóa. Kiểm tra status là &ldquo;Stopped&rdquo;, không phải &ldquo;Stopping&rdquo;.</p>
+<p><strong>Vấn Đề: Lambda Function Có Dependencies</strong>
+<strong>Giải Pháp</strong>: Xóa EventBridge rules và triggers trước khi xóa Lambda function.</p>
+<p><strong>Vấn Đề: CloudWatch Log Groups Không Xóa Được</strong>
+<strong>Giải Pháp</strong>: Đảm bảo không có active log streams đang ghi vào log group.</p>
+<h2 id="checklist-xác-minh-cuối-cùng">Checklist Xác Minh Cuối Cùng</h2>
+<p>Sau khi hoàn thành tất cả bước cleanup, xác minh việc xóa tài nguyên hoàn chỉnh:</p>
+<h3 id="-dịch-vụ-chi-phí-cao-đã-xóa"><strong>✅ Dịch Vụ Chi Phí Cao Đã Xóa:</strong></h3>
+<ul>
+<li><input disabled="" type="checkbox"> SageMaker notebook instances đã dừng và xóa</li>
+<li><input disabled="" type="checkbox"> Không còn SageMaker models hoặc endpoints</li>
+<li><input disabled="" type="checkbox"> Không còn compute instances đang chạy</li>
+</ul>
+<h3 id="-tài-nguyên-compute-đã-xóa"><strong>✅ Tài Nguyên Compute Đã Xóa:</strong></h3>
+<ul>
+<li><input disabled="" type="checkbox"> Tất cả AWS Glue jobs đã xóa</li>
+<li><input disabled="" type="checkbox"> Tất cả AWS Glue crawlers đã xóa</li>
+<li><input disabled="" type="checkbox"> Tất cả Lambda functions đã xóa</li>
+<li><input disabled="" type="checkbox"> Không còn Step Functions</li>
+</ul>
+<h3 id="-tài-nguyên-storage-đã-xóa"><strong>✅ Tài Nguyên Storage Đã Xóa:</strong></h3>
+<ul>
+<li><input disabled="" type="checkbox"> Tất cả S3 buckets đã làm trống và xóa</li>
+<li><input disabled="" type="checkbox"> Không còn workshop data trong S3</li>
+<li><input disabled="" type="checkbox"> Glue Data Catalog tables đã xóa</li>
+</ul>
+<h3 id="-security--governance-đã-xóa"><strong>✅ Security &amp; Governance Đã Xóa:</strong></h3>
+<ul>
+<li><input disabled="" type="checkbox"> Lake Formation locations đã xóa</li>
+<li><input disabled="" type="checkbox"> Lake Formation admin permissions đã thu hồi</li>
+<li><input disabled="" type="checkbox"> Tất cả workshop IAM roles đã xóa</li>
+<li><input disabled="" type="checkbox"> Không còn custom policies</li>
+</ul>
+<h3 id="-xác-minh-chi-phí"><strong>✅ Xác Minh Chi Phí:</strong></h3>
+<ul>
+<li><input disabled="" type="checkbox"> AWS Billing Dashboard hiển thị $0.00 daily charges</li>
+<li><input disabled="" type="checkbox"> Cost Explorer hiển thị không có active resource costs</li>
+<li><input disabled="" type="checkbox"> Không có unexpected charges trong billing</li>
+</ul>
+
+<div class="notices tip" ><p><strong>Mẹo</strong>: Thiết lập billing alert cho $1 để phát hiện các tài nguyên bị bỏ sót có thể phát sinh chi phí sau cleanup.</p>
+</div>
+
+
+<div class="notices info" ><p><strong>Dọn Dẹp Hoàn Tất</strong>: Nếu bạn đã làm theo tất cả bước và xác minh checklist, AWS account của bạn sẽ sạch sẽ khỏi tất cả workshop resources và charges.</p>
+</div>
+
 
 
 
@@ -817,8 +1476,6 @@
 	
 </footer>
 
-        
-            </div> 
         
         </div> 
         
@@ -1149,19 +1806,19 @@
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="/js/clipboard.min.js?1755107231"></script>
-    <script src="/js/perfect-scrollbar.min.js?1755107231"></script>
-    <script src="/js/perfect-scrollbar.jquery.min.js?1755107231"></script>
-    <script src="/js/jquery.sticky.js?1755107231"></script>
-    <script src="/js/featherlight.min.js?1755107231"></script>
-    <script src="/js/highlight.pack.js?1755107231"></script>
+    <script src="/js/clipboard.min.js?1755123036"></script>
+    <script src="/js/perfect-scrollbar.min.js?1755123036"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1755123036"></script>
+    <script src="/js/jquery.sticky.js?1755123036"></script>
+    <script src="/js/featherlight.min.js?1755123036"></script>
+    <script src="/js/highlight.pack.js?1755123036"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="/js/modernizr.custom-3.6.0.js?1755107231"></script>
-    <script src="/js/learn.js?1755107231"></script>
-    <script src="/js/hugo-learn.js?1755107231"></script>
+    <script src="/js/modernizr.custom-3.6.0.js?1755123036"></script>
+    <script src="/js/learn.js?1755123036"></script>
+    <script src="/js/hugo-learn.js?1755123036"></script>
 
-    <link href="/mermaid/mermaid.css?1755107231" rel="stylesheet" />
-    <script src="/mermaid/mermaid.js?1755107231"></script>
+    <link href="/mermaid/mermaid.css?1755123036" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1755123036"></script>
     <script>
         mermaid.initialize({ startOnLoad: true });
     </script>

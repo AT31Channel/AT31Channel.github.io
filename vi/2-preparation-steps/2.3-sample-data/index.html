@@ -12,21 +12,21 @@
     <title>Upload Dữ Liệu Mẫu :: Tự động hóa Data Catalog với AWS Glue &amp; ML</title>
 
     
-    <link href="/css/nucleus.css?1755107231" rel="stylesheet">
-    <link href="/css/fontawesome-all.min.css?1755107231" rel="stylesheet">
-    <link href="/css/hybrid.css?1755107231" rel="stylesheet">
-    <link href="/css/featherlight.min.css?1755107231" rel="stylesheet">
-    <link href="/css/perfect-scrollbar.min.css?1755107231" rel="stylesheet">
-    <link href="/css/auto-complete.css?1755107231" rel="stylesheet">
-    <link href="/css/atom-one-dark-reasonable.css?1755107231" rel="stylesheet">
-    <link href="/css/theme.css?1755107231" rel="stylesheet">
-    <link href="/css/hugo-theme.css?1755107231" rel="stylesheet">
+    <link href="/css/nucleus.css?1755123036" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1755123036" rel="stylesheet">
+    <link href="/css/hybrid.css?1755123036" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1755123036" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1755123036" rel="stylesheet">
+    <link href="/css/auto-complete.css?1755123036" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1755123036" rel="stylesheet">
+    <link href="/css/theme.css?1755123036" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1755123036" rel="stylesheet">
     
-    <link href="/css/theme-workshop.css?1755107231" rel="stylesheet">
+    <link href="/css/theme-workshop.css?1755123036" rel="stylesheet">
     
-    <link href="/css/fix-alignment.css?1755107231" rel="stylesheet">
+    <link href="/css/fix-alignment.css?1755123036" rel="stylesheet">
 
-    <script src="/js/jquery-3.3.1.min.js?1755107231"></script>
+    <script src="/js/jquery-3.3.1.min.js?1755123036"></script>
 
     <style>
       :root #header + #content > #left > #rlblock_left{
@@ -57,14 +57,14 @@
     <span data-search-clear=""><i class="fas fa-times"></i></span>
 </div>
 
-<script type="text/javascript" src="/js/lunr.min.js?1755107231"></script>
-<script type="text/javascript" src="/js/auto-complete.js?1755107231"></script>
+<script type="text/javascript" src="/js/lunr.min.js?1755123036"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1755123036"></script>
 <script type="text/javascript">
     
         var baseurl = "\/\/vi";
     
 </script>
-<script type="text/javascript" src="/js/search.js?1755107231"></script>
+<script type="text/javascript" src="/js/search.js?1755123036"></script>
 
     
   </div>
@@ -558,13 +558,13 @@
  
   
     
-    <li data-nav-id="/vi/5-cleanup/" title="Cleanup" class="dd-item 
+    <li data-nav-id="/vi/5-cleanup/" title="Dọn dẹp tài nguyên" class="dd-item 
         
         
         
         ">
       <a href="/vi/5-cleanup/">
-           <b> 5. </b> Cleanup
+           <b> 5. </b> Dọn dẹp tài nguyên
           
             <i class="fas fa-check read-icon"></i>
           
@@ -706,11 +706,15 @@
     <div class="wrapper">
 <nav id="TableOfContents">
   <ul>
-    <li><a href="#nội-dung">Nội Dung</a></li>
-    <li><a href="#bước-1-tải-xuống-sample-datasets">Bước 1: Tải Xuống Sample Datasets</a></li>
-    <li><a href="#bước-2-upload-vào-s3-raw-data-bucket">Bước 2: Upload vào S3 Raw Data Bucket</a></li>
-    <li><a href="#bước-3-upload-metadata-files">Bước 3: Upload Metadata Files</a></li>
+    <li><a href="#tổng-quan">Tổng Quan</a></li>
+    <li><a href="#bước-1-tạo-cấu-trúc-thư-mục">Bước 1: Tạo Cấu Trúc Thư Mục</a></li>
+    <li><a href="#bước-2-chuẩn-bị-dữ-liệu-mẫu">Bước 2: Chuẩn Bị Dữ Liệu Mẫu</a></li>
+    <li><a href="#bước-3-upload-các-file-dữ-liệu">Bước 3: Upload Các File Dữ Liệu</a></li>
+    <li><a href="#bước-4-cấu-hình-thiết-lập-upload">Bước 4: Cấu Hình Thiết Lập Upload</a></li>
+    <li><a href="#bước-5-hoàn-thành-upload">Bước 5: Hoàn Thành Upload</a></li>
+    <li><a href="#cấu-trúc-tổ-chức-dữ-liệu">Cấu Trúc Tổ Chức Dữ Liệu</a></li>
     <li><a href="#xác-minh">Xác Minh</a></li>
+    <li><a href="#các-bước-tiếp-theo">Các Bước Tiếp Theo</a></li>
   </ul>
 </nav>
     </div>
@@ -736,93 +740,64 @@
 
 
 
-	<h2 id="nội-dung">Nội Dung</h2>
-<p>Trong bước này, chúng ta sẽ upload các dataset mẫu vào S3 Data Lake để mô phỏng các tình huống data catalog thực tế.</p>
-<h2 id="bước-1-tải-xuống-sample-datasets">Bước 1: Tải Xuống Sample Datasets</h2>
-<ol>
-<li>
-<p><strong>Truy cập Workshop Datasets</strong></p>
+	<h2 id="tổng-quan">Tổng Quan</h2>
+<p>Trong phần này, chúng ta sẽ upload các dataset mẫu vào S3 Data Lake để mô phỏng các tình huống data catalog thực tế. Những dataset này sẽ được sử dụng xuyên suốt workshop cho crawler discovery, ML classification, và automated tagging.</p>
+<h2 id="bước-1-tạo-cấu-trúc-thư-mục">Bước 1: Tạo Cấu Trúc Thư Mục</h2>
+<p>Đầu tiên, chúng ta cần tạo cấu trúc thư mục phù hợp trong S3 bucket để tổ chức dữ liệu.</p>
+<p><img src="/images/2-setup/2.3-sample-data/Create%20Folder%20RAW%20.png" alt="Tạo Thư Mục RAW"></p>
+<h2 id="bước-2-chuẩn-bị-dữ-liệu-mẫu">Bước 2: Chuẩn Bị Dữ Liệu Mẫu</h2>
+<p>Trong workshop này, chúng ta sẽ làm việc với các loại dữ liệu sau:</p>
 <ul>
-<li>Sử dụng các sample datasets được cung cấp trong thư mục <code>datasets/</code></li>
-<li>Hoặc tải xuống từ workshop repository</li>
+<li><strong>Dữ Liệu Khách Hàng</strong> - Thông tin nhân khẩu học khách hàng</li>
+<li><strong>Dữ Liệu Giao Dịch</strong> - Bản ghi bán hàng và giao dịch</li>
+<li><strong>Dữ Liệu Sản Phẩm</strong> - Thông tin tồn kho và sản phẩm</li>
+<li><strong>Dữ Liệu Log</strong> - Log ứng dụng và hệ thống</li>
 </ul>
-</li>
-<li>
-<p><strong>Các Datasets Có Sẵn</strong></p>
+<h2 id="bước-3-upload-các-file-dữ-liệu">Bước 3: Upload Các File Dữ Liệu</h2>
+<p>Điều hướng đến S3 bucket và bắt đầu upload các file dữ liệu mẫu:</p>
+<p><img src="/images/2-setup/2.3-sample-data/www1.png" alt="Quá Trình Upload 1"></p>
+<h2 id="bước-4-cấu-hình-thiết-lập-upload">Bước 4: Cấu Hình Thiết Lập Upload</h2>
+<p>Thiết lập các cấu hình upload phù hợp cho các file dữ liệu:</p>
+<p><img src="/images/2-setup/2.3-sample-data/www2.png" alt="Quá Trình Upload 2"></p>
+<h2 id="bước-5-hoàn-thành-upload">Bước 5: Hoàn Thành Upload</h2>
+<p>Hoàn tất quá trình upload và xác minh tất cả file đã được upload đúng cách:</p>
+<p><img src="/images/2-setup/2.3-sample-data/www3.png" alt="Quá Trình Upload 3"></p>
+<h2 id="cấu-trúc-tổ-chức-dữ-liệu">Cấu Trúc Tổ Chức Dữ Liệu</h2>
+<p>Sau khi upload, S3 bucket của bạn nên có cấu trúc như sau:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>ten-bucket-cua-ban/
+</span></span><span style="display:flex;"><span>├── raw/
+</span></span><span style="display:flex;"><span>│   ├── customer-data/
+</span></span><span style="display:flex;"><span>│   │   └── customer_info.csv
+</span></span><span style="display:flex;"><span>│   ├── transaction-data/
+</span></span><span style="display:flex;"><span>│   │   └── transactions.csv
+</span></span><span style="display:flex;"><span>│   ├── product-data/
+</span></span><span style="display:flex;"><span>│   │   └── inventory.csv
+</span></span><span style="display:flex;"><span>│   └── logs/
+</span></span><span style="display:flex;"><span>│       └── application_logs.csv
+</span></span><span style="display:flex;"><span>└── processed/
+</span></span><span style="display:flex;"><span>    └── (sẽ được điền bởi Glue jobs)
+</span></span></code></pre></div><h2 id="xác-minh">Xác Minh</h2>
+<p>Sau khi upload thành công, xác minh rằng dữ liệu đã được tổ chức đúng cách:</p>
 <ul>
-<li><code>customer_info.csv</code> - Dữ liệu nhân khẩu học khách hàng</li>
-<li><code>transactions.csv</code> - Bản ghi giao dịch</li>
-<li><code>inventory.csv</code> - Dữ liệu tồn kho sản phẩm</li>
-<li><code>logs.csv</code> - Dữ liệu log ứng dụng</li>
-<li><code>schema_metadata.csv</code> - Thông tin schema</li>
-<li><code>lineage_log.json</code> - Theo dõi data lineage</li>
+<li>✅ Cấu trúc thư mục đã được tạo</li>
+<li>✅ Các file dữ liệu mẫu đã được upload</li>
+<li>✅ File có thể truy cập trong S3 console</li>
+<li>✅ Quy ước đặt tên được tuân thủ đúng</li>
 </ul>
-</li>
-</ol>
-<h2 id="bước-2-upload-vào-s3-raw-data-bucket">Bước 2: Upload vào S3 Raw Data Bucket</h2>
-<ol>
-<li>
-<p><strong>Truy cập S3 Console</strong></p>
+<h2 id="các-bước-tiếp-theo">Các Bước Tiếp Theo</h2>
+<p>Sau khi dữ liệu mẫu được upload, bạn sẽ:</p>
 <ul>
-<li>Mở raw data bucket của bạn: <code>glue-datacatalog-raw-data-[YOUR-ACCOUNT-ID]</code></li>
-</ul>
-</li>
-<li>
-<p><strong>Upload Customer Data</strong></p>
-<ul>
-<li>Truy cập thư mục <code>customer-data/</code></li>
-<li>Upload <code>customer_info.csv</code></li>
-</ul>
-</li>
-<li>
-<p><strong>Upload Transaction Data</strong></p>
-<ul>
-<li>Truy cập thư mục <code>transaction-data/</code></li>
-<li>Upload <code>transactions.csv</code></li>
-</ul>
-</li>
-<li>
-<p><strong>Upload Inventory Data</strong></p>
-<ul>
-<li>Truy cập thư mục <code>inventory-data/</code></li>
-<li>Upload <code>inventory.csv</code></li>
-</ul>
-</li>
-<li>
-<p><strong>Upload Log Data</strong></p>
-<ul>
-<li>Truy cập thư mục <code>logs/</code></li>
-<li>Upload <code>logs.csv</code></li>
-</ul>
-</li>
-</ol>
-<h2 id="bước-3-upload-metadata-files">Bước 3: Upload Metadata Files</h2>
-<ol>
-<li>
-<p><strong>Upload Schema Metadata</strong></p>
-<ul>
-<li>Upload <code>schema_metadata.csv</code> vào root của raw data bucket</li>
-</ul>
-</li>
-<li>
-<p><strong>Upload Lineage Data</strong></p>
-<ul>
-<li>Upload <code>lineage_log.json</code> vào root của raw data bucket</li>
-</ul>
-</li>
-</ol>
-<h2 id="xác-minh">Xác Minh</h2>
-<p><strong>Xác nhận tất cả files đã được upload:</strong></p>
-<ul>
-<li>✅ customer-data/customer_info.csv</li>
-<li>✅ transaction-data/transactions.csv</li>
-<li>✅ inventory-data/inventory.csv</li>
-<li>✅ logs/logs.csv</li>
-<li>✅ schema_metadata.csv</li>
-<li>✅ lineage_log.json</li>
+<li>Cấu hình AWS Glue crawlers để khám phá dữ liệu này</li>
+<li>Thiết lập phân loại dữ liệu sử dụng machine learning</li>
+<li>Triển khai automated tagging dựa trên nội dung</li>
+<li>Theo dõi data lineage qua pipeline xử lý</li>
 </ul>
 
-<div class="notices info" ><p>Các sample datasets này sẽ được sử dụng xuyên suốt workshop cho crawler discovery, ML classification, và automated tagging.</p>
+<div class="notices tip" ><p><strong>Thực Hành Tốt</strong>: Tổ chức dữ liệu theo cấu trúc thư mục logic phản ánh các domain kinh doanh và loại dữ liệu để quản lý và khám phá dễ dàng hơn.</p>
+</div>
+
+
+<div class="notices info" ><p><strong>Bảo Mật Dữ Liệu</strong>: Đảm bảo rằng bất kỳ dữ liệu production thực tế nào đều tuân thủ các chính sách quản trị và bảo mật dữ liệu của tổ chức trước khi upload lên S3.</p>
 </div>
 
 
@@ -1171,19 +1146,19 @@
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="/js/clipboard.min.js?1755107231"></script>
-    <script src="/js/perfect-scrollbar.min.js?1755107231"></script>
-    <script src="/js/perfect-scrollbar.jquery.min.js?1755107231"></script>
-    <script src="/js/jquery.sticky.js?1755107231"></script>
-    <script src="/js/featherlight.min.js?1755107231"></script>
-    <script src="/js/highlight.pack.js?1755107231"></script>
+    <script src="/js/clipboard.min.js?1755123036"></script>
+    <script src="/js/perfect-scrollbar.min.js?1755123036"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1755123036"></script>
+    <script src="/js/jquery.sticky.js?1755123036"></script>
+    <script src="/js/featherlight.min.js?1755123036"></script>
+    <script src="/js/highlight.pack.js?1755123036"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="/js/modernizr.custom-3.6.0.js?1755107231"></script>
-    <script src="/js/learn.js?1755107231"></script>
-    <script src="/js/hugo-learn.js?1755107231"></script>
+    <script src="/js/modernizr.custom-3.6.0.js?1755123036"></script>
+    <script src="/js/learn.js?1755123036"></script>
+    <script src="/js/hugo-learn.js?1755123036"></script>
 
-    <link href="/mermaid/mermaid.css?1755107231" rel="stylesheet" />
-    <script src="/mermaid/mermaid.js?1755107231"></script>
+    <link href="/mermaid/mermaid.css?1755123036" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1755123036"></script>
     <script>
         mermaid.initialize({ startOnLoad: true });
     </script>

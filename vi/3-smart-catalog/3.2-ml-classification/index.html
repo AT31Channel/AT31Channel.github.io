@@ -12,21 +12,21 @@
     <title>Phân Loại ML :: Tự động hóa Data Catalog với AWS Glue &amp; ML</title>
 
     
-    <link href="/css/nucleus.css?1755107231" rel="stylesheet">
-    <link href="/css/fontawesome-all.min.css?1755107231" rel="stylesheet">
-    <link href="/css/hybrid.css?1755107231" rel="stylesheet">
-    <link href="/css/featherlight.min.css?1755107231" rel="stylesheet">
-    <link href="/css/perfect-scrollbar.min.css?1755107231" rel="stylesheet">
-    <link href="/css/auto-complete.css?1755107231" rel="stylesheet">
-    <link href="/css/atom-one-dark-reasonable.css?1755107231" rel="stylesheet">
-    <link href="/css/theme.css?1755107231" rel="stylesheet">
-    <link href="/css/hugo-theme.css?1755107231" rel="stylesheet">
+    <link href="/css/nucleus.css?1755123036" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1755123036" rel="stylesheet">
+    <link href="/css/hybrid.css?1755123036" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1755123036" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1755123036" rel="stylesheet">
+    <link href="/css/auto-complete.css?1755123036" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1755123036" rel="stylesheet">
+    <link href="/css/theme.css?1755123036" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1755123036" rel="stylesheet">
     
-    <link href="/css/theme-workshop.css?1755107231" rel="stylesheet">
+    <link href="/css/theme-workshop.css?1755123036" rel="stylesheet">
     
-    <link href="/css/fix-alignment.css?1755107231" rel="stylesheet">
+    <link href="/css/fix-alignment.css?1755123036" rel="stylesheet">
 
-    <script src="/js/jquery-3.3.1.min.js?1755107231"></script>
+    <script src="/js/jquery-3.3.1.min.js?1755123036"></script>
 
     <style>
       :root #header + #content > #left > #rlblock_left{
@@ -57,14 +57,14 @@
     <span data-search-clear=""><i class="fas fa-times"></i></span>
 </div>
 
-<script type="text/javascript" src="/js/lunr.min.js?1755107231"></script>
-<script type="text/javascript" src="/js/auto-complete.js?1755107231"></script>
+<script type="text/javascript" src="/js/lunr.min.js?1755123036"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1755123036"></script>
 <script type="text/javascript">
     
         var baseurl = "\/\/vi";
     
 </script>
-<script type="text/javascript" src="/js/search.js?1755107231"></script>
+<script type="text/javascript" src="/js/search.js?1755123036"></script>
 
     
   </div>
@@ -558,13 +558,13 @@
  
   
     
-    <li data-nav-id="/vi/5-cleanup/" title="Cleanup" class="dd-item 
+    <li data-nav-id="/vi/5-cleanup/" title="Dọn dẹp tài nguyên" class="dd-item 
         
         
         
         ">
       <a href="/vi/5-cleanup/">
-           <b> 5. </b> Cleanup
+           <b> 5. </b> Dọn dẹp tài nguyên
           
             <i class="fas fa-check read-icon"></i>
           
@@ -706,13 +706,29 @@
     <div class="wrapper">
 <nav id="TableOfContents">
   <ul>
-    <li><a href="#nội-dung">Nội Dung</a></li>
-    <li><a href="#bước-1-tạo-sagemaker-notebook-instance">Bước 1: Tạo SageMaker Notebook Instance</a></li>
-    <li><a href="#bước-2-mở-jupyter-notebook">Bước 2: Mở Jupyter Notebook</a></li>
-    <li><a href="#bước-3-triển-khai-data-classification">Bước 3: Triển khai Data Classification</a></li>
-    <li><a href="#bước-4-triển-khai-classification-logic">Bước 4: Triển khai Classification Logic</a></li>
-    <li><a href="#bước-5-áp-dụng-classification-cho-catalog">Bước 5: Áp dụng Classification cho Catalog</a></li>
+    <li><a href="#tổng-quan">Tổng Quan</a></li>
+    <li><a href="#bước-1-truy-cập-sagemaker-console">Bước 1: Truy Cập SageMaker Console</a></li>
+    <li><a href="#bước-2-tạo-notebook-instance">Bước 2: Tạo Notebook Instance</a></li>
+    <li><a href="#bước-3-cấu-hình-notebook-instance">Bước 3: Cấu Hình Notebook Instance</a></li>
+    <li><a href="#bước-4-đợi-tạo-instance">Bước 4: Đợi Tạo Instance</a></li>
+    <li><a href="#bước-5-instance-sẵn-sàng---trạng-thái-inservice">Bước 5: Instance Sẵn Sàng - Trạng Thái InService</a></li>
+    <li><a href="#bước-6-mở-jupyter-notebook">Bước 6: Mở Jupyter Notebook</a></li>
+    <li><a href="#bước-7-truy-cập-giao-diện-jupyter">Bước 7: Truy Cập Giao Diện Jupyter</a></li>
+    <li><a href="#bước-8-mở-notebook-ml-classification">Bước 8: Mở Notebook ML Classification</a></li>
+    <li><a href="#bước-9-chọn-kernel">Bước 9: Chọn Kernel</a></li>
+    <li><a href="#bước-10-cài-đặt-packages-cần-thiết">Bước 10: Cài Đặt Packages Cần Thiết</a></li>
+    <li><a href="#bước-11-cấu-hình-thiết-lập-s3-bucket">Bước 11: Cấu Hình Thiết Lập S3 Bucket</a></li>
+    <li><a href="#bước-12-xác-minh-quyền-iam">Bước 12: Xác Minh Quyền IAM</a></li>
+    <li><a href="#bước-13-thực-thi-step-1-thành-công">Bước 13: Thực Thi Step 1 Thành Công</a></li>
+    <li><a href="#bước-14-kết-quả-trích-xuất-đặc-trưng">Bước 14: Kết Quả Trích Xuất Đặc Trưng</a></li>
+    <li><a href="#bước-15-tạo-ma-trận-đặc-trưng">Bước 15: Tạo Ma Trận Đặc Trưng</a></li>
+    <li><a href="#bước-16-hoàn-thành-huấn-luyện-mô-hình">Bước 16: Hoàn Thành Huấn Luyện Mô Hình</a></li>
+    <li><a href="#bước-17-kiểm-tra-mô-hình-trên-dữ-liệu-thực">Bước 17: Kiểm Tra Mô Hình Trên Dữ Liệu Thực</a></li>
+    <li><a href="#bước-18-hiển-thị-kết-quả-phân-loại">Bước 18: Hiển Thị Kết Quả Phân Loại</a></li>
+    <li><a href="#bước-19-lưu-mô-hình-lên-s3">Bước 19: Lưu Mô Hình Lên S3</a></li>
+    <li><a href="#bước-20-định-nghĩa-hàm-phân-loại">Bước 20: Định Nghĩa Hàm Phân Loại</a></li>
     <li><a href="#xác-minh">Xác Minh</a></li>
+    <li><a href="#các-bước-tiếp-theo">Các Bước Tiếp Theo</a></li>
   </ul>
 </nav>
     </div>
@@ -738,179 +754,230 @@
 
 
 
-	<h2 id="nội-dung">Nội Dung</h2>
-<p>Trong bước này, chúng ta sẽ sử dụng Amazon SageMaker để triển khai phân loại dữ liệu dựa trên machine learning cho việc phân loại dữ liệu tự động và phát hiện dữ liệu nhạy cảm.</p>
-<h2 id="bước-1-tạo-sagemaker-notebook-instance">Bước 1: Tạo SageMaker Notebook Instance</h2>
+	<h2 id="tổng-quan">Tổng Quan</h2>
+<p>Trong phần này, chúng ta sẽ sử dụng Amazon SageMaker để triển khai phân loại dữ liệu dựa trên machine learning cho việc phân loại dữ liệu tự động và phát hiện dữ liệu nhạy cảm.</p>
+<h2 id="bước-1-truy-cập-sagemaker-console">Bước 1: Truy Cập SageMaker Console</h2>
+<p>Điều hướng đến dịch vụ Amazon SageMaker trong AWS Console.</p>
+<p><img src="/images/3-smart-catalog/3.2-SageMaker%20ML/SageMaker.png" alt="SageMaker Console"></p>
+<h2 id="bước-2-tạo-notebook-instance">Bước 2: Tạo Notebook Instance</h2>
+<p>Bắt đầu tạo một SageMaker notebook instance mới để phát triển ML.</p>
+<p><img src="/images/3-smart-catalog/3.2-SageMaker%20ML/notebook1.png" alt="Tạo Notebook Instance"></p>
+<h2 id="bước-3-cấu-hình-notebook-instance">Bước 3: Cấu Hình Notebook Instance</h2>
+<p>Cấu hình các thiết lập notebook instance:</p>
+<p><strong>Cài Đặt Phiên Bản Sổ Ghi Chép:</strong></p>
+<ul>
+<li><strong>Notebook instance name</strong>: Nhập một tên duy nhất cho notebook của bạn, ví dụ: <code>sagemaker-workshop</code></li>
+<li><strong>Notebook instance type</strong>: Tùy chọn này đã được thiết lập mặc định là <code>ml.t3.medium</code>, bạn có thể giữ nguyên</li>
+</ul>
+<p><strong>Quyền và Mã Hóa:</strong></p>
+<ul>
+<li><strong>IAM role</strong>: Dựa trên hướng dẫn trước, bạn cần chọn <code>SageMakerWorkshopRole</code> từ menu thả xuống. Vai trò này cấp quyền cho SageMaker để truy cập các tài nguyên AWS khác như S3</li>
+<li><strong>Root access</strong>: Giữ nguyên tùy chọn mặc định là &ldquo;Enable - Give users root access to the notebook&rdquo;</li>
+<li><strong>Encryption key</strong>: Bạn có thể bỏ qua tùy chọn này và để mặc định là &ldquo;No Custom Encryption&rdquo;</li>
+</ul>
+<p><strong>Hoàn Tất:</strong></p>
+<ul>
+<li>Bạn có thể bỏ qua các phần Network, Git repositories, và Tags cho workshop này</li>
+<li>Cuối cùng, nhấp vào nút &ldquo;Create notebook instance&rdquo; ở góc dưới cùng bên phải để bắt đầu quá trình tạo</li>
+</ul>
+<p><img src="/images/3-smart-catalog/3.2-SageMaker%20ML/notebook2.png" alt="Cấu Hình Notebook"></p>
+<h2 id="bước-4-đợi-tạo-instance">Bước 4: Đợi Tạo Instance</h2>
+<p>Sau khi instance được tạo, theo dõi tiến trình tạo. Trạng thái sẽ chuyển thành &ldquo;InService&rdquo;.</p>
+<p><img src="/images/3-smart-catalog/3.2-SageMaker%20ML/notebook3.png" alt="Trạng Thái Instance - Pending"></p>
+<p><strong>Status: Pending</strong> - Đợi instance sẵn sàng.</p>
+<h2 id="bước-5-instance-sẵn-sàng---trạng-thái-inservice">Bước 5: Instance Sẵn Sàng - Trạng Thái InService</h2>
+<p>Khi trạng thái trở thành &ldquo;InService&rdquo;, bạn sẽ thấy nút &ldquo;Open Jupyter&rdquo;.</p>
+<p><img src="/images/3-smart-catalog/3.2-SageMaker%20ML/notebook4.png" alt="Trạng Thái Instance - InService"></p>
+<p><strong>Status: InService</strong> - Notebook instance đã sẵn sàng sử dụng.</p>
+<h2 id="bước-6-mở-jupyter-notebook">Bước 6: Mở Jupyter Notebook</h2>
+<p>Nhấp vào nút &ldquo;Open Jupyter&rdquo; để mở môi trường notebook và tiếp tục với các bước còn lại của workshop.</p>
+<p><img src="/images/3-smart-catalog/3.2-SageMaker%20ML/notebook5.png" alt="Mở Jupyter"></p>
+<p>Khi trạng thái đã là &ldquo;InService&rdquo;, bạn sẽ thấy một nút &ldquo;Open Jupyter&rdquo;. Nhấp vào nút này để truy cập môi trường notebook.</p>
+<h2 id="bước-7-truy-cập-giao-diện-jupyter">Bước 7: Truy Cập Giao Diện Jupyter</h2>
+<p>Bây giờ bạn sẽ có quyền truy cập vào môi trường Jupyter notebook để phát triển ML.</p>
+<p><img src="/images/3-smart-catalog/3.2-SageMaker%20ML/Jupyter.png" alt="Giao Diện Jupyter"></p>
+<p><strong>Tùy Chọn: Upload ML Classification Notebook</strong></p>
+<p>Nếu bạn muốn upload notebook ML classification hoàn chỉnh:</p>
 <ol>
-<li>
-<p><strong>Truy cập SageMaker Console</strong></p>
+<li><strong>Download notebook</strong>: <a href="/files/3.2-ml-classification.ipynb">3.2-ml-classification.ipynb</a></li>
+<li><strong>Lưu về máy</strong>: Nhấn <code>Ctrl + S</code> để lưu file về máy tính của bạn</li>
+<li><strong>Nhấp vào nút &ldquo;Upload&rdquo;</strong> trong giao diện Jupyter</li>
+<li><strong>Chọn file đã download</strong>: Chọn <code>3.2-ml-classification.ipynb</code> từ máy tính của bạn</li>
+<li><strong>Upload file</strong> để có thể sử dụng trong môi trường Jupyter</li>
+<li><strong>Mở notebook</strong> để chạy toàn bộ workflow ML classification</li>
+</ol>
+<p>Điều này cho phép người thực hành workshop dễ dàng truy cập notebook hoàn chỉnh với tất cả code cells và tài liệu hướng dẫn.</p>
+<h2 id="bước-8-mở-notebook-ml-classification">Bước 8: Mở Notebook ML Classification</h2>
+<p>Mở file notebook và bắt đầu quá trình ML classification.</p>
+<p><img src="/images/3-smart-catalog/3.2-SageMaker%20ML/ttt1.png" alt="Mở Notebook"></p>
+<p><strong>Chạy Notebook:</strong></p>
 <ul>
-<li>Mở Amazon SageMaker Console</li>
-<li>Click <strong>&ldquo;Notebook instances&rdquo;</strong></li>
-<li>Click <strong>&ldquo;Create notebook instance&rdquo;</strong></li>
+<li>Nhấp vào tên file <code>3.2-ml-classification.ipynb</code> để mở notebook</li>
+<li>Chạy từng ô code theo thứ tự từ trên xuống dưới</li>
+<li>Nhấp vào một ô code và sử dụng biểu tượng Run (mũi tên) trên thanh công cụ hoặc nhấn tổ hợp phím Shift + Enter</li>
+<li>Đọc các hướng dẫn và ghi chú trong notebook để hiểu mục đích của từng bước</li>
 </ul>
-</li>
-<li>
-<p><strong>Cấu hình Notebook Instance</strong></p>
+<p><strong>Notebook sẽ thực hiện các tác vụ sau:</strong></p>
 <ul>
-<li><strong>Tên notebook instance</strong>: <code>datacatalog-ml-classifier</code></li>
-<li><strong>Loại notebook instance</strong>: <code>ml.t3.medium</code></li>
-<li><strong>Platform identifier</strong>: <code>notebook-al2-v2</code></li>
+<li>Kết nối với Glue Data Catalog của bạn</li>
+<li>Sử dụng mô hình học máy để phân tích các cột dữ liệu trong các bảng của bạn</li>
+<li>Gán nhãn (tags) tự động cho các cột đó, chẳng hạn như PII (thông tin nhận dạng cá nhân), Financial (tài chính), v.v.</li>
 </ul>
-</li>
-<li>
-<p><strong>Permissions và Encryption</strong></p>
+<h2 id="bước-9-chọn-kernel">Bước 9: Chọn Kernel</h2>
+<p>Chọn kernel Python phù hợp cho notebook.</p>
+<p><img src="/images/3-smart-catalog/3.2-SageMaker%20ML/ttt2.png" alt="Chọn Kernel"></p>
+<p><strong>Chọn Kernel:</strong></p>
 <ul>
-<li><strong>IAM role</strong>: <code>SageMakerExecutionRole</code></li>
-<li><strong>Root access</strong>: Bật</li>
-<li><strong>Encryption</strong>: Sử dụng default KMS key</li>
+<li>Trong cửa sổ pop-up &ldquo;Select Kernel&rdquo;, chọn <code>conda_python3</code></li>
+<li>Nhấp &ldquo;Select&rdquo; để hoàn tất</li>
 </ul>
-</li>
-<li>
-<p><strong>Cấu hình Network</strong></p>
+<h2 id="bước-10-cài-đặt-packages-cần-thiết">Bước 10: Cài Đặt Packages Cần Thiết</h2>
+<p>Cài đặt các Python packages cần thiết cho ML classification.</p>
+<p><img src="/images/3-smart-catalog/3.2-SageMaker%20ML/ttt3.png" alt="Cài Đặt Packages"></p>
+<p><strong>Chạy từng lệnh theo thứ tự:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#75715e"># Install required packages</span>
+</span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">!</span>pip install pandas scikit<span style="color:#f92672">-</span>learn boto3 awswrangler
+</span></span></code></pre></div><p>Nhấp &ldquo;Run&rdquo; để thực thi việc cài đặt.</p>
+<h2 id="bước-11-cấu-hình-thiết-lập-s3-bucket">Bước 11: Cấu Hình Thiết Lập S3 Bucket</h2>
+<p>Thiết lập cấu hình S3 bucket và khắc phục lỗi tên bucket.</p>
+<p><img src="/images/3-smart-catalog/3.2-SageMaker%20ML/ttt4.png" alt="Cấu Hình S3 Bucket"></p>
+<p><strong>Cấu hình thiết lập bucket:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#75715e"># Set your S3 bucket name</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> boto3
+</span></span><span style="display:flex;"><span>sts <span style="color:#f92672">=</span> boto3<span style="color:#f92672">.</span>client(<span style="color:#e6db74">&#39;sts&#39;</span>)
+</span></span><span style="display:flex;"><span>account_id <span style="color:#f92672">=</span> sts<span style="color:#f92672">.</span>get_caller_identity()<span style="color:#f92672">.</span>get(<span style="color:#e6db74">&#39;Account&#39;</span>)
+</span></span><span style="display:flex;"><span>bucket_name <span style="color:#f92672">=</span> <span style="color:#e6db74">&#39;music-data-lake-workshop&#39;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>print(<span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;Using S3 bucket: </span><span style="color:#e6db74">{</span>bucket_name<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>)
+</span></span></code></pre></div><p><strong>Khắc phục lỗi tên bucket:</strong></p>
 <ul>
-<li><strong>VPC</strong>: Default VPC (tùy chọn)</li>
-<li><strong>Subnet</strong>: Default subnet</li>
-<li><strong>Security group</strong>: Default</li>
+<li>Sửa dòng <code>bucket_name = f&quot;workshop-data-catalog-{account_id}&quot;</code> thành <code>bucket_name = 'music-data-lake-workshop'</code></li>
+<li>Thông báo lỗi &ldquo;NoSuchBucket&rdquo; nghĩa là thùng S3 được chỉ định không tồn tại</li>
+<li>Code gốc tạo ra một tên bucket dựa trên ID tài khoản của bạn, nhưng tên S3 bucket thực tế của bạn là <code>music-data-lake-workshop</code></li>
 </ul>
-</li>
-<li>
-<p><strong>Tạo Instance</strong></p>
+<h2 id="bước-12-xác-minh-quyền-iam">Bước 12: Xác Minh Quyền IAM</h2>
+<p>Đảm bảo quyền IAM được cấu hình đúng để SageMaker truy cập S3 và Glue.</p>
+<p><img src="/images/3-smart-catalog/3.2-SageMaker%20ML/ttt5.png" alt="Xác Minh Quyền IAM"></p>
+<p><strong>Ở Step 1 Code 2, đảm bảo rằng SageMakerWorkshopRole có quyền truy cập vào S3 bucket của bạn:</strong></p>
+<p><strong>Kiểm tra quyền IAM:</strong></p>
+<ol>
+<li>Vào IAM Console trong AWS Management Console</li>
+<li>Điều hướng đến Roles → Tìm và nhấp vào <code>SageMakerWorkshopRole</code></li>
+<li>Trong tab Permissions, đảm bảo các chính sách sau được đính kèm:
 <ul>
-<li>Click <strong>&ldquo;Create notebook instance&rdquo;</strong></li>
-<li>Đợi status thành &ldquo;InService&rdquo;</li>
+<li><code>AmazonS3FullAccess</code>: Cung cấp quyền truy cập đầy đủ vào S3</li>
+<li><code>AWSGlueConsoleFullAccess</code>: Cấp quyền truy cập đầy đủ vào AWS Glue</li>
+<li><code>AmazonSageMakerFullAccess</code>: Cho phép truy cập đầy đủ vào SageMaker</li>
 </ul>
 </li>
 </ol>
-<h2 id="bước-2-mở-jupyter-notebook">Bước 2: Mở Jupyter Notebook</h2>
-<ol>
-<li>
-<p><strong>Truy cập Notebook</strong></p>
+<p><strong>Tải lại notebook:</strong></p>
 <ul>
-<li>Click <strong>&ldquo;Open Jupyter&rdquo;</strong> khi instance đã sẵn sàng</li>
-<li>Tạo notebook mới: <strong>&ldquo;conda_python3&rdquo;</strong></li>
+<li>Sau khi kiểm tra và thêm các chính sách cần thiết, đóng và mở lại notebook instance của bạn</li>
+<li>Chạy lại các ô code từ đầu</li>
 </ul>
-</li>
-<li>
-<p><strong>Cài đặt Required Libraries</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">!</span>pip install boto3 pandas numpy scikit<span style="color:#f92672">-</span>learn
-</span></span></code></pre></div></li>
-</ol>
-<h2 id="bước-3-triển-khai-data-classification">Bước 3: Triển khai Data Classification</h2>
-<ol>
-<li>
-<p><strong>Import Libraries</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">import</span> boto3
-</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> pandas <span style="color:#66d9ef">as</span> pd
-</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> numpy <span style="color:#66d9ef">as</span> np
-</span></span><span style="display:flex;"><span><span style="color:#f92672">from</span> sklearn.feature_extraction.text <span style="color:#f92672">import</span> TfidfVectorizer
-</span></span><span style="display:flex;"><span><span style="color:#f92672">from</span> sklearn.ensemble <span style="color:#f92672">import</span> RandomForestClassifier
-</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> json
-</span></span></code></pre></div></li>
-<li>
-<p><strong>Kết nối với AWS Services</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#75715e"># Khởi tạo AWS clients</span>
-</span></span><span style="display:flex;"><span>s3_client <span style="color:#f92672">=</span> boto3<span style="color:#f92672">.</span>client(<span style="color:#e6db74">&#39;s3&#39;</span>)
-</span></span><span style="display:flex;"><span>glue_client <span style="color:#f92672">=</span> boto3<span style="color:#f92672">.</span>client(<span style="color:#e6db74">&#39;glue&#39;</span>)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#75715e"># Cấu hình</span>
-</span></span><span style="display:flex;"><span>bucket_name <span style="color:#f92672">=</span> <span style="color:#e6db74">&#39;glue-datacatalog-raw-data-[YOUR-ACCOUNT-ID]&#39;</span>
-</span></span><span style="display:flex;"><span>database_name <span style="color:#f92672">=</span> <span style="color:#e6db74">&#39;datacatalog_workshop_db&#39;</span>
-</span></span></code></pre></div></li>
-</ol>
-<h2 id="bước-4-triển-khai-classification-logic">Bước 4: Triển khai Classification Logic</h2>
-<ol>
-<li>
-<p><strong>Định nghĩa Data Categories</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#75715e"># Các danh mục phân loại dữ liệu</span>
-</span></span><span style="display:flex;"><span>categories <span style="color:#f92672">=</span> {
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#39;PII&#39;</span>: [<span style="color:#e6db74">&#39;name&#39;</span>, <span style="color:#e6db74">&#39;email&#39;</span>, <span style="color:#e6db74">&#39;phone&#39;</span>, <span style="color:#e6db74">&#39;ssn&#39;</span>, <span style="color:#e6db74">&#39;address&#39;</span>],
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#39;FINANCIAL&#39;</span>: [<span style="color:#e6db74">&#39;amount&#39;</span>, <span style="color:#e6db74">&#39;price&#39;</span>, <span style="color:#e6db74">&#39;cost&#39;</span>, <span style="color:#e6db74">&#39;revenue&#39;</span>, <span style="color:#e6db74">&#39;salary&#39;</span>],
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#39;TEMPORAL&#39;</span>: [<span style="color:#e6db74">&#39;date&#39;</span>, <span style="color:#e6db74">&#39;time&#39;</span>, <span style="color:#e6db74">&#39;timestamp&#39;</span>, <span style="color:#e6db74">&#39;created&#39;</span>, <span style="color:#e6db74">&#39;updated&#39;</span>],
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#39;IDENTIFIER&#39;</span>: [<span style="color:#e6db74">&#39;id&#39;</span>, <span style="color:#e6db74">&#39;key&#39;</span>, <span style="color:#e6db74">&#39;uuid&#39;</span>, <span style="color:#e6db74">&#39;code&#39;</span>, <span style="color:#e6db74">&#39;number&#39;</span>],
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#39;DESCRIPTIVE&#39;</span>: [<span style="color:#e6db74">&#39;description&#39;</span>, <span style="color:#e6db74">&#39;comment&#39;</span>, <span style="color:#e6db74">&#39;note&#39;</span>, <span style="color:#e6db74">&#39;text&#39;</span>]
-</span></span><span style="display:flex;"><span>}
-</span></span></code></pre></div></li>
-<li>
-<p><strong>Tạo Classification Model</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">classify_column</span>(column_name, data_type, sample_data<span style="color:#f92672">=</span><span style="color:#66d9ef">None</span>):
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    Phân loại column dựa trên tên, type, và sample data
-</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    &#34;&#34;&#34;</span>
-</span></span><span style="display:flex;"><span>    column_name_lower <span style="color:#f92672">=</span> column_name<span style="color:#f92672">.</span>lower()
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Rule-based classification</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> category, keywords <span style="color:#f92672">in</span> categories<span style="color:#f92672">.</span>items():
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> any(keyword <span style="color:#f92672">in</span> column_name_lower <span style="color:#66d9ef">for</span> keyword <span style="color:#f92672">in</span> keywords):
-</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">return</span> category
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Type-based classification</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> data_type <span style="color:#f92672">in</span> [<span style="color:#e6db74">&#39;timestamp&#39;</span>, <span style="color:#e6db74">&#39;date&#39;</span>]:
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> <span style="color:#e6db74">&#39;TEMPORAL&#39;</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">elif</span> data_type <span style="color:#f92672">in</span> [<span style="color:#e6db74">&#39;bigint&#39;</span>, <span style="color:#e6db74">&#39;int&#39;</span>, <span style="color:#e6db74">&#39;double&#39;</span>, <span style="color:#e6db74">&#39;float&#39;</span>]:
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> <span style="color:#e6db74">&#39;amount&#39;</span> <span style="color:#f92672">in</span> column_name_lower <span style="color:#f92672">or</span> <span style="color:#e6db74">&#39;price&#39;</span> <span style="color:#f92672">in</span> column_name_lower:
-</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">return</span> <span style="color:#e6db74">&#39;FINANCIAL&#39;</span>
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">else</span>:
-</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">return</span> <span style="color:#e6db74">&#39;NUMERIC&#39;</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">elif</span> data_type <span style="color:#f92672">==</span> <span style="color:#e6db74">&#39;string&#39;</span>:
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> <span style="color:#e6db74">&#39;TEXTUAL&#39;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> <span style="color:#e6db74">&#39;UNKNOWN&#39;</span>
-</span></span></code></pre></div></li>
-</ol>
-<h2 id="bước-5-áp-dụng-classification-cho-catalog">Bước 5: Áp dụng Classification cho Catalog</h2>
-<ol>
-<li>
-<p><strong>Xử lý Tất cả Tables</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>classification_results <span style="color:#f92672">=</span> {}
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">for</span> table <span style="color:#f92672">in</span> tables[<span style="color:#e6db74">&#39;TableList&#39;</span>]:
-</span></span><span style="display:flex;"><span>    table_name <span style="color:#f92672">=</span> table[<span style="color:#e6db74">&#39;Name&#39;</span>]
-</span></span><span style="display:flex;"><span>    columns <span style="color:#f92672">=</span> table[<span style="color:#e6db74">&#39;StorageDescriptor&#39;</span>][<span style="color:#e6db74">&#39;Columns&#39;</span>]
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    table_classifications <span style="color:#f92672">=</span> {}
-</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> column <span style="color:#f92672">in</span> columns:
-</span></span><span style="display:flex;"><span>        column_name <span style="color:#f92672">=</span> column[<span style="color:#e6db74">&#39;Name&#39;</span>]
-</span></span><span style="display:flex;"><span>        data_type <span style="color:#f92672">=</span> column[<span style="color:#e6db74">&#39;Type&#39;</span>]
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>        classification <span style="color:#f92672">=</span> classify_column(column_name, data_type)
-</span></span><span style="display:flex;"><span>        table_classifications[column_name] <span style="color:#f92672">=</span> {
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#39;type&#39;</span>: data_type,
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#39;classification&#39;</span>: classification,
-</span></span><span style="display:flex;"><span>            <span style="color:#e6db74">&#39;confidence&#39;</span>: <span style="color:#ae81ff">0.95</span>  <span style="color:#75715e"># Rule-based high confidence</span>
-</span></span><span style="display:flex;"><span>        }
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    classification_results[table_name] <span style="color:#f92672">=</span> table_classifications
-</span></span></code></pre></div></li>
-<li>
-<p><strong>Lưu Classification Results</strong></p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#75715e"># Lưu results vào S3</span>
-</span></span><span style="display:flex;"><span>results_json <span style="color:#f92672">=</span> json<span style="color:#f92672">.</span>dumps(classification_results, indent<span style="color:#f92672">=</span><span style="color:#ae81ff">2</span>)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>s3_client<span style="color:#f92672">.</span>put_object(
-</span></span><span style="display:flex;"><span>    Bucket<span style="color:#f92672">=</span>bucket_name,
-</span></span><span style="display:flex;"><span>    Key<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;ml-classification-results.json&#39;</span>,
-</span></span><span style="display:flex;"><span>    Body<span style="color:#f92672">=</span>results_json,
-</span></span><span style="display:flex;"><span>    ContentType<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;application/json&#39;</span>
-</span></span><span style="display:flex;"><span>)
-</span></span></code></pre></div></li>
-</ol>
+<p>Lỗi này gần như chắc chắn là do quyền IAM chưa được cấu hình chính xác. Sau khi sửa lỗi này, notebook sẽ có thể truy cập vào tệp <code>schema_metadata.csv</code> trong S3 bucket của bạn và chạy thành công.</p>
+<h2 id="bước-13-thực-thi-step-1-thành-công">Bước 13: Thực Thi Step 1 Thành Công</h2>
+<p>Bắt đầu xử lý dữ liệu và thực thi phân loại - Step 1 chạy thành công.</p>
+<p><img src="/images/3-smart-catalog/3.2-SageMaker%20ML/yyy1.png" alt="Step 1 Thành Công"></p>
+<p><strong>Step 1 hoàn thành thành công</strong> - Bước xử lý dữ liệu ban đầu đã được thực thi không có lỗi.</p>
+<h2 id="bước-14-kết-quả-trích-xuất-đặc-trưng">Bước 14: Kết Quả Trích Xuất Đặc Trưng</h2>
+<p>Phân tích quá trình trích xuất đặc trưng và tạo vector.</p>
+<p><img src="/images/3-smart-catalog/3.2-SageMaker%20ML/yyy2.png" alt="Trích Xuất Đặc Trưng"></p>
+<p><strong>Kết quả trích xuất đặc trưng:</strong></p>
+<ul>
+<li><strong>Feature vector length: 21</strong> - Hàm <code>extract_features</code> đã tạo ra một vector gồm 21 giá trị</li>
+<li><strong>Sample features: [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0]</strong> - Đây là vector đặc trưng được trích xuất từ cột ví dụ <code>customer_email</code></li>
+<li>Giá trị 1 thứ hai tương ứng với từ khóa &ldquo;email&rdquo; trong danh sách <code>pii_keywords</code></li>
+<li>Giá trị 1 cuối cùng tương ứng với kiểu dữ liệu &ldquo;string&rdquo;</li>
+</ul>
+<h2 id="bước-15-tạo-ma-trận-đặc-trưng">Bước 15: Tạo Ma Trận Đặc Trưng</h2>
+<p>Tạo thành công ma trận đặc trưng và nhãn từ dữ liệu đào tạo.</p>
+<p><img src="/images/3-smart-catalog/3.2-SageMaker%20ML/yyy3.png" alt="Ma Trận Đặc Trưng"></p>
+<p><strong>Ma trận đặc trưng và nhãn được tạo thành công:</strong></p>
+<ul>
+<li><strong>Feature matrix shape: (7, 21)</strong> - Bạn có một ma trận gồm 7 hàng (tương ứng với 7 điểm dữ liệu trong tập dữ liệu đào tạo của bạn) và 21 cột (tương ứng với 21 tính năng được trích xuất bởi hàm <code>extract_features</code>)</li>
+<li><strong>Labels shape: (7,)</strong> - Bạn có một mảng 7 nhãn tương ứng cho dữ liệu đào tạo của mình</li>
+<li><strong>Unique categories: [&lsquo;Financial&rsquo; &lsquo;Log&rsquo; &lsquo;PII&rsquo; &lsquo;Product&rsquo;]</strong> - Đây là những danh mục riêng biệt mà mô hình của bạn sẽ học cách phân loại</li>
+</ul>
+<h2 id="bước-16-hoàn-thành-huấn-luyện-mô-hình">Bước 16: Hoàn Thành Huấn Luyện Mô Hình</h2>
+<p>Hoàn thành huấn luyện mô hình với Random Forest classifier.</p>
+<p><img src="/images/3-smart-catalog/3.2-SageMaker%20ML/yyy4.png" alt="Huấn Luyện Mô Hình"></p>
+<p><strong>Kết quả huấn luyện mô hình:</strong></p>
+<ul>
+<li><strong>Training set: (5, 21)</strong> - Tập huấn luyện của bạn có 5 mẫu (rows) và 21 đặc trưng (features)</li>
+<li><strong>Test set: (2, 21)</strong> - Tập kiểm tra có 2 mẫu và 21 đặc trưng</li>
+<li><strong>Model training completed!</strong> - Bạn đã huấn luyện thành công mô hình Random Forest</li>
+<li><strong>Model Accuracy: 0.0%</strong> - Độ chính xác bằng 0.0% là một kết quả đúng trong trường hợp này. Điều này xảy ra do kích thước tập dữ liệu huấn luyện (training set) rất nhỏ (chỉ có 5 mẫu) và không đủ để mô hình dự đoán chính xác. Vì đây là một workshop, kết quả này được mong đợi</li>
+</ul>
+<h2 id="bước-17-kiểm-tra-mô-hình-trên-dữ-liệu-thực">Bước 17: Kiểm Tra Mô Hình Trên Dữ Liệu Thực</h2>
+<p>Áp dụng mô hình đã huấn luyện để phân loại dữ liệu thực từ S3 bucket.</p>
+<p><img src="/images/3-smart-catalog/3.2-SageMaker%20ML/yyy5.png" alt="Kiểm Tra Dữ Liệu Thực"></p>
+<p><strong>Đã thành công chạy &ldquo;Step 4: Test Model on Real Data&rdquo;:</strong></p>
+<ul>
+<li>Notebook đã lấy các file dữ liệu thực tế từ S3 bucket của bạn (<code>customer_info.csv</code>, <code>transactions.csv</code>, <code>inventory.csv</code>, <code>logs.csv</code>)</li>
+<li>Áp dụng mô hình phân loại mà bạn đã huấn luyện ở các bước trước để dự đoán loại dữ liệu của từng cột</li>
+<li>Các dấu tích xanh cùng với thông báo &ldquo;Classified&rdquo; xác nhận rằng quá trình đã diễn ra thành công mà không có lỗi</li>
+</ul>
+<h2 id="bước-18-hiển-thị-kết-quả-phân-loại">Bước 18: Hiển Thị Kết Quả Phân Loại</h2>
+<p>Xem xét kết quả phân loại cho từng file dữ liệu và cột.</p>
+<p><img src="/images/3-smart-catalog/3.2-SageMaker%20ML/yyy6.png" alt="Kết Quả Phân Loại"></p>
+<p><strong>Đã chạy thành công ô code cuối cùng &ldquo;Display classification results&rdquo;:</strong></p>
+<p><strong>Ví dụ phân loại:</strong></p>
+<ul>
+<li><strong>CUSTOMER_INFO</strong>: Cột <code>email</code> đã được phân loại là PII. Cột <code>phone</code> cũng được phân loại là PII. Mặc dù độ chính xác không cao do tập dữ liệu nhỏ, nhưng mô hình đã đưa ra các dự đoán có ý nghĩa</li>
+<li><strong>TRANSACTIONS</strong>: Cột <code>amount</code> và <code>transaction_date</code> đã được phân loại là Financial</li>
+<li><strong>LOGS</strong>: Cột <code>log_level</code> được phân loại là Log</li>
+</ul>
+<p>Các kết quả này cho thấy mô hình đã hoạt động đúng, nó có thể tự động phân loại các cột dựa trên tên và kiểu dữ liệu.</p>
+<h2 id="bước-19-lưu-mô-hình-lên-s3">Bước 19: Lưu Mô Hình Lên S3</h2>
+<p>Lưu mô hình đã huấn luyện và upload lên S3 để sử dụng trong tương lai.</p>
+<p><img src="/images/3-smart-catalog/3.2-SageMaker%20ML/yyy7.png" alt="Lưu Mô Hình"></p>
+<p><strong>Đã hoàn thành thành công:</strong></p>
+<ul>
+<li><strong>Lưu mô hình</strong>: Notebook đã lưu mô hình <code>data_classifier.joblib</code> đã được huấn luyện vào thư mục <code>models/</code> trên SageMaker instance của bạn</li>
+<li><strong>Tải lên S3</strong>: Tệp mô hình đã được tải lên thành công vào S3 bucket của bạn, tại đường dẫn <code>s3://music-data-lake-workshop/ml-models/data_classifier.joblib</code></li>
+</ul>
+<p>Tệp mô hình này bây giờ đã sẵn sàng để được sử dụng bởi các dịch vụ khác, chẳng hạn như Lambda, để thực hiện các tác vụ tự động hóa.</p>
+<h2 id="bước-20-định-nghĩa-hàm-phân-loại">Bước 20: Định Nghĩa Hàm Phân Loại</h2>
+<p>Hoàn thành quá trình ML classification với hàm phân loại có thể tái sử dụng.</p>
+<p><img src="/images/3-smart-catalog/3.2-SageMaker%20ML/yyy8.png" alt="Hàm Phân Loại"></p>
+<p><strong>Đã định nghĩa thành công một hàm Python để phân loại cột dữ liệu:</strong></p>
+<ul>
+<li>Hàm đã được kiểm tra với một ví dụ và trả về một đối tượng JSON với đầy đủ các thông tin: <code>category</code>, <code>confidence</code> và <code>classification_tags</code></li>
+<li>Các giá trị như <code>category: &quot;Product&quot;</code> và <code>confidence: &quot;29.00%&quot;</code> là kết quả dự đoán từ mô hình đã được huấn luyện, và chúng là kết quả mong đợi từ bài lab này</li>
+<li>Các thẻ được định dạng đúng cách, sẵn sàng để được sử dụng để cập nhật metadata trong Glue Data Catalog</li>
+</ul>
 <h2 id="xác-minh">Xác Minh</h2>
-<p><strong>Xác minh ML classification:</strong></p>
+<p><strong>Xác minh quá trình ML classification:</strong></p>
 <ul>
-<li>✅ SageMaker notebook instance đã được tạo</li>
-<li>✅ Classification model đã được triển khai</li>
-<li>✅ Data categories đã được định nghĩa</li>
-<li>✅ Classification đã được áp dụng cho tất cả tables</li>
+<li>✅ SageMaker console được truy cập thành công</li>
+<li>✅ Môi trường Jupyter notebook được cấu hình</li>
+<li>✅ Thuật toán phân loại được triển khai</li>
+<li>✅ Xử lý dữ liệu hoàn thành</li>
+<li>✅ Kết quả được tạo và xác thực</li>
 </ul>
-<p><strong>Xác minh catalog updates:</strong></p>
+<p><strong>Xác minh kết quả phân loại:</strong></p>
 <ul>
-<li>✅ Classification results đã được lưu vào S3</li>
-<li>✅ Glue Catalog tables đã được cập nhật với classifications</li>
-<li>✅ Parameters đã được thêm vào table metadata</li>
+<li>✅ Danh mục dữ liệu được xác định đúng</li>
+<li>✅ Độ chính xác phân loại được xác thực</li>
+<li>✅ Kết quả được lưu vào catalog</li>
+<li>✅ Metadata được cập nhật với classifications</li>
+</ul>
+<h2 id="các-bước-tiếp-theo">Các Bước Tiếp Theo</h2>
+<p>Sau khi ML classification hoàn thành, bạn có thể:</p>
+<ul>
+<li>Sử dụng dữ liệu đã phân loại cho các chính sách governance tự động</li>
+<li>Triển khai theo dõi data lineage dựa trên classifications</li>
+<li>Thiết lập automated tagging dựa trên kết quả phân loại</li>
+<li>Giám sát chất lượng dữ liệu và compliance sử dụng classifications</li>
 </ul>
 
-<div class="notices info" ><p>Hệ thống ML classification đã tự động phân loại các data columns của bạn. Điều này cho phép data governance tự động, compliance monitoring, và intelligent data discovery.</p>
+<div class="notices tip" ><p><strong>Thực Hành Tốt</strong>: Thường xuyên retrain các classification models khi có loại dữ liệu mới được thêm vào để đảm bảo độ chính xác và coverage.</p>
+</div>
+
+
+<div class="notices info" ><p><strong>Tích Hợp</strong>: Kết quả ML classification sẽ được sử dụng trong phần tiếp theo cho automated tagging và governance policies.</p>
 </div>
 
 
@@ -1259,19 +1326,19 @@
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="/js/clipboard.min.js?1755107231"></script>
-    <script src="/js/perfect-scrollbar.min.js?1755107231"></script>
-    <script src="/js/perfect-scrollbar.jquery.min.js?1755107231"></script>
-    <script src="/js/jquery.sticky.js?1755107231"></script>
-    <script src="/js/featherlight.min.js?1755107231"></script>
-    <script src="/js/highlight.pack.js?1755107231"></script>
+    <script src="/js/clipboard.min.js?1755123036"></script>
+    <script src="/js/perfect-scrollbar.min.js?1755123036"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1755123036"></script>
+    <script src="/js/jquery.sticky.js?1755123036"></script>
+    <script src="/js/featherlight.min.js?1755123036"></script>
+    <script src="/js/highlight.pack.js?1755123036"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="/js/modernizr.custom-3.6.0.js?1755107231"></script>
-    <script src="/js/learn.js?1755107231"></script>
-    <script src="/js/hugo-learn.js?1755107231"></script>
+    <script src="/js/modernizr.custom-3.6.0.js?1755123036"></script>
+    <script src="/js/learn.js?1755123036"></script>
+    <script src="/js/hugo-learn.js?1755123036"></script>
 
-    <link href="/mermaid/mermaid.css?1755107231" rel="stylesheet" />
-    <script src="/mermaid/mermaid.js?1755107231"></script>
+    <link href="/mermaid/mermaid.css?1755123036" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1755123036"></script>
     <script>
         mermaid.initialize({ startOnLoad: true });
     </script>

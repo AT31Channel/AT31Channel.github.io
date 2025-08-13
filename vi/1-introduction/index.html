@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="vi" class="js csstransforms3d">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="Hugo 0.147.8">
+    <meta name="description" content="Data Catalog Automation with AWS Glue &amp; Machine Learning">
+<meta name="author" content="workshop@example.com">
+
+    <link rel="icon" href="/images/favicon.png" type="image/png">
+
+    <title>Giới thiệu :: Tự động hóa Data Catalog với AWS Glue &amp; ML</title>
+
+    
+    <link href="/css/nucleus.css?1755081040" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1755081040" rel="stylesheet">
+    <link href="/css/hybrid.css?1755081040" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1755081040" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1755081040" rel="stylesheet">
+    <link href="/css/auto-complete.css?1755081040" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1755081040" rel="stylesheet">
+    <link href="/css/theme.css?1755081040" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1755081040" rel="stylesheet">
+    
+    <link href="/css/theme-workshop.css?1755081040" rel="stylesheet">
+    
+    <link href="/css/fix-alignment.css?1755081040" rel="stylesheet">
+
+    <script src="/js/jquery-3.3.1.min.js?1755081040"></script>
+
+    <style>
+      :root #header + #content > #left > #rlblock_left{
+          display:none !important;
+      }
+      
+    </style>
+    
+  </head>
+  <body class="" data-url="/vi/1-introduction/">
+    <nav id="sidebar" class="showVisitedLinks">
+
+
+
+  <div id="header-wrapper">
+    <div id="header">
+      <a id="logo" href="/">
+
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 30" width="30%"><defs><style>.cls-1{fill:#fff;}.cls-2{fill:#f90;fill-rule:evenodd;}</style></defs><title>AWS-Logo_White-Color</title><path class="cls-1" d="M14.09,10.85a4.7,4.7,0,0,0,.19,1.48,7.73,7.73,0,0,0,.54,1.19.77.77,0,0,1,.12.38.64.64,0,0,1-.32.49l-1,.7a.83.83,0,0,1-.44.15.69.69,0,0,1-.49-.23,3.8,3.8,0,0,1-.6-.77q-.25-.42-.51-1a6.14,6.14,0,0,1-4.89,2.3,4.54,4.54,0,0,1-3.32-1.19,4.27,4.27,0,0,1-1.22-3.2A4.28,4.28,0,0,1,3.61,7.75,6.06,6.06,0,0,1,7.69,6.46a12.47,12.47,0,0,1,1.76.13q.92.13,1.91.36V5.73a3.65,3.65,0,0,0-.79-2.66A3.81,3.81,0,0,0,7.86,2.3a7.71,7.71,0,0,0-1.79.22,12.78,12.78,0,0,0-1.79.57,4.55,4.55,0,0,1-.58.22l-.26,0q-.35,0-.35-.52V2a1.09,1.09,0,0,1,.12-.58,1.2,1.2,0,0,1,.47-.35A10.88,10.88,0,0,1,5.77.32,10.19,10.19,0,0,1,8.36,0a6,6,0,0,1,4.35,1.35,5.49,5.49,0,0,1,1.38,4.09ZM7.34,13.38a5.36,5.36,0,0,0,1.72-.31A3.63,3.63,0,0,0,10.63,12,2.62,2.62,0,0,0,11.19,11a5.63,5.63,0,0,0,.16-1.44v-.7a14.35,14.35,0,0,0-1.53-.28,12.37,12.37,0,0,0-1.56-.1,3.84,3.84,0,0,0-2.47.67A2.34,2.34,0,0,0,5,11a2.35,2.35,0,0,0,.61,1.76A2.4,2.4,0,0,0,7.34,13.38Zm13.35,1.8a1,1,0,0,1-.64-.16,1.3,1.3,0,0,1-.35-.65L15.81,1.51a3,3,0,0,1-.15-.67.36.36,0,0,1,.41-.41H17.7a1,1,0,0,1,.65.16,1.4,1.4,0,0,1,.33.65l2.79,11,2.59-11A1.17,1.17,0,0,1,24.39.6a1.1,1.1,0,0,1,.67-.16H26.4a1.1,1.1,0,0,1,.67.16,1.17,1.17,0,0,1,.32.65L30,12.39,32.88,1.25A1.39,1.39,0,0,1,33.22.6a1,1,0,0,1,.65-.16h1.54a.36.36,0,0,1,.41.41,1.36,1.36,0,0,1,0,.26,3.64,3.64,0,0,1-.12.41l-4,12.86a1.3,1.3,0,0,1-.35.65,1,1,0,0,1-.64.16H29.25a1,1,0,0,1-.67-.17,1.26,1.26,0,0,1-.32-.67L25.67,3.64,23.11,14.34a1.26,1.26,0,0,1-.32.67,1,1,0,0,1-.67.17Zm21.36.44a11.28,11.28,0,0,1-2.56-.29,7.44,7.44,0,0,1-1.92-.67,1,1,0,0,1-.61-.93v-.84q0-.52.38-.52a.9.9,0,0,1,.31.06l.42.17a8.77,8.77,0,0,0,1.83.58,9.78,9.78,0,0,0,2,.2,4.48,4.48,0,0,0,2.43-.55,1.76,1.76,0,0,0,.86-1.57,1.61,1.61,0,0,0-.45-1.16A4.29,4.29,0,0,0,43,9.22l-2.41-.76A5.15,5.15,0,0,1,38,6.78a3.94,3.94,0,0,1-.83-2.41,3.7,3.7,0,0,1,.45-1.85,4.47,4.47,0,0,1,1.19-1.37A5.27,5.27,0,0,1,40.51.29,7.4,7.4,0,0,1,42.6,0a8.87,8.87,0,0,1,1.12.07q.57.07,1.08.19t.95.26a4.27,4.27,0,0,1,.7.29,1.59,1.59,0,0,1,.49.41.94.94,0,0,1,.15.55v.79q0,.52-.38.52a1.76,1.76,0,0,1-.64-.2,7.74,7.74,0,0,0-3.2-.64,4.37,4.37,0,0,0-2.21.47,1.6,1.6,0,0,0-.79,1.48,1.58,1.58,0,0,0,.49,1.18,4.94,4.94,0,0,0,1.83.92L44.55,7a5.08,5.08,0,0,1,2.57,1.6A3.76,3.76,0,0,1,47.9,11a4.21,4.21,0,0,1-.44,1.93,4.4,4.4,0,0,1-1.21,1.47,5.43,5.43,0,0,1-1.85.93A8.25,8.25,0,0,1,42.05,15.62Z"></path><path class="cls-2" d="M45.19,23.81C39.72,27.85,31.78,30,25,30A36.64,36.64,0,0,1,.22,20.57c-.51-.46-.06-1.09.56-.74A49.78,49.78,0,0,0,25.53,26.4,49.23,49.23,0,0,0,44.4,22.53C45.32,22.14,46.1,23.14,45.19,23.81Z"></path><path class="cls-2" d="M47.47,21.21c-.7-.9-4.63-.42-6.39-.21-.53.06-.62-.4-.14-.74,3.13-2.2,8.27-1.57,8.86-.83s-.16,5.89-3.09,8.35c-.45.38-.88.18-.68-.32C46.69,25.8,48.17,22.11,47.47,21.21Z"></path></svg>
+
+</a>
+
+    </div>
+    
+        <div class="searchbox">
+    <label for="search-by"><i class="fas fa-search"></i></label>
+    <input data-search-input id="search-by" type="search" placeholder="Search...">
+    <span data-search-clear=""><i class="fas fa-times"></i></span>
+</div>
+
+<script type="text/javascript" src="/js/lunr.min.js?1755081040"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1755081040"></script>
+<script type="text/javascript">
+    
+        var baseurl = "\/\/vi";
+    
+</script>
+<script type="text/javascript" src="/js/search.js?1755081040"></script>
+
+    
+  </div>
+
+    <div class="highlightable">
+    <ul class="topics">
+
+        
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/1-introduction/" title="Giới thiệu" class="dd-item 
+        
+        active
+        
+        ">
+      <a href="/vi/1-introduction/">
+           <b> 1. </b> Giới thiệu
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/2-preparation-steps/" title="Các Bước Chuẩn Bị" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/vi/2-preparation-steps/">
+           <b> 2. </b> Các Bước Chuẩn Bị
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+            
+          
+          
+          
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/2-preparation-steps/2.1-iam-roles/" title="Tạo IAM Roles" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/vi/2-preparation-steps/2.1-iam-roles/">
+           <b> 2.1 </b> Tạo IAM Roles
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/2-preparation-steps/2.2-s3-data-lake/" title="Thiết Lập S3 Data Lake" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/vi/2-preparation-steps/2.2-s3-data-lake/">
+           <b> 2.2 </b> Thiết Lập S3 Data Lake
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/2-preparation-steps/2.3-sample-data/" title="Upload Dữ Liệu Mẫu" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/vi/2-preparation-steps/2.3-sample-data/">
+           <b> 2.3 </b> Upload Dữ Liệu Mẫu
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/2-preparation-steps/2.4-service-verification/" title="Xác Minh Dịch Vụ" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/vi/2-preparation-steps/2.4-service-verification/">
+           <b> 2.4 </b> Xác Minh Dịch Vụ
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/3-smart-catalog/" title="Danh Mục Thông Minh" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/vi/3-smart-catalog/">
+           <b> 3. </b> Danh Mục Thông Minh
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+            
+          
+          
+          
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/3-smart-catalog/3.1-crawler-discovery/" title="Khám Phá Crawler" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/vi/3-smart-catalog/3.1-crawler-discovery/">
+           <b> 3.1 </b> Khám Phá Crawler
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/3-smart-catalog/3.2-ml-classification/" title="Phân Loại ML" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/vi/3-smart-catalog/3.2-ml-classification/">
+           <b> 3.2 </b> Phân Loại ML
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/3-smart-catalog/3.3-automated-tagging/" title="Gắn Thẻ Tự Động" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/vi/3-smart-catalog/3.3-automated-tagging/">
+           <b> 3.3 </b> Gắn Thẻ Tự Động
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/3-smart-catalog/3.4-lineage-tracking/" title="Theo Dõi Lineage" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/vi/3-smart-catalog/3.4-lineage-tracking/">
+           <b> 3.4 </b> Theo Dõi Lineage
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/4-governance-monitoring/" title="Quản Trị và Giám Sát " class="dd-item 
+        
+        
+        
+        ">
+      <a href="/vi/4-governance-monitoring/">
+           <b> 4. </b> Quản Trị và Giám Sát 
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+            
+          
+          
+          
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/4-governance-monitoring/4.1-lake-formation-policies/" title="Chính Sách Lake Formation" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/vi/4-governance-monitoring/4.1-lake-formation-policies/">
+           <b> 4.1 </b> Chính Sách Lake Formation
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/4-governance-monitoring/4.2-cloudwatch-monitoring/" title="Giám Sát CloudWatch" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/vi/4-governance-monitoring/4.2-cloudwatch-monitoring/">
+           <b> 4.2 </b> Giám Sát CloudWatch
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/4-governance-monitoring/4.3-cost-optimization/" title="Tối Ưu Hóa Chi Phí" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/vi/4-governance-monitoring/4.3-cost-optimization/">
+           <b> 4.3 </b> Tối Ưu Hóa Chi Phí
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/4-governance-monitoring/4.4-operational-procedures/" title="Quy Trình Vận Hành" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/vi/4-governance-monitoring/4.4-operational-procedures/">
+           <b> 4.4 </b> Quy Trình Vận Hành
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+              
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/vi/5-cleanup/" title="Cleanup" class="dd-item 
+        
+        
+        
+        ">
+      <a href="/vi/5-cleanup/">
+           <b> 5. </b> Cleanup
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+              
+    </li>
+  
+ 
+
+          
+         
+    </ul>
+
+    
+    
+      <section id="shortcuts">
+        <h3>More</h3>
+        <ul>
+          
+              <li> 
+                  <a class="padding" href="https://www.facebook.com/groups/awsstudygroupfcj/"><i class='fab fa-facebook'></i> AWS Study Group</a>
+              </li>
+          
+        </ul>
+      </section>
+    
+
+    
+    <section id="prefooter">
+      <hr/>
+      <ul>
+      
+        <li>
+          <a class="padding">
+            <i class="fas fa-language fa-fw"></i>
+          <div class="select-style">
+            <select id="select-language" onchange="location = this.value;">
+          
+          
+          
+              
+              
+                  
+                    
+                    
+                      <option id="en" value="/1-introduction/">English</option>
+                    
+                  
+              
+                  
+              
+          
+              
+              
+                  
+              
+                  
+                    
+                    
+                      <option id="vi" value="/vi/1-introduction/" selected>Tiếng Việt</option>
+                    
+                  
+              
+          
+        </select>
+        <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+          width="255px" height="255px" viewBox="0 0 255 255" style="enable-background:new 0 0 255 255;" xml:space="preserve">
+          <g>
+            <g id="arrow-drop-down">
+              <polygon points="0,63.75 127.5,191.25 255,63.75 		" />
+            </g>
+          </g>
+        </svg>
+        </div>
+        </a>
+        </li>
+      
+      
+      
+        <li><a class="padding" href="#" data-clear-history-toggle=""><i class="fas fa-history fa-fw"></i> Clear History</a></li>
+      
+      </ul>
+    </section>
+    
+    <section id="footer">
+      
+
+    </section>
+  </div>
+</nav>
+
+
+
+
+        <section id="body">
+        <div id="overlay"></div>
+        <div class="padding highlightable">
+              
+              <div>
+                <div id="top-bar">
+                
+                
+                <div id="breadcrumbs" itemscope="" itemtype="http://data-vocabulary.org/Breadcrumb">
+                    <span id="sidebar-toggle-span">
+                        <a href="#" id="sidebar-toggle" data-sidebar-toggle="">
+                          <i class="fas fa-bars"></i>
+                        </a>
+                    </span>
+                  
+                  <span id="toc-menu"><i class="fas fa-list-alt"></i></span>
+                  
+                  <span class="links">
+                 
+                 
+                    
+          
+          
+            
+            
+          
+          
+            <a href='/vi/'>Tự động hóa Data Catalog với Glue và Machine Learning</a> > Giới thiệu
+          
+        
+          
+        
+                 
+                  </span>
+                </div>
+                
+                    <div class="progress">
+    <div class="wrapper">
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#kiến-trúc">Kiến trúc</a>
+      <ul>
+        <li><a href="#các-dịch-vụ-trong-kiến-trúc-tự-động-hóa-data-catalog-với-glue-và-machine-learning">Các dịch vụ trong kiến trúc Tự động hóa Data Catalog với Glue và Machine Learning</a></li>
+      </ul>
+    </li>
+    <li><a href="#kịch-bản-workshop">Kịch bản Workshop</a>
+      <ul>
+        <li><a href="#thách-thức">Thách thức</a></li>
+        <li><a href="#giải-pháp">Giải pháp</a></li>
+      </ul>
+    </li>
+    <li><a href="#mục-tiêu-học-tập">Mục tiêu học tập</a>
+      <ul>
+        <li><a href="#kỹ-năng-kỹ-thuật">Kỹ năng kỹ thuật</a></li>
+        <li><a href="#giá-trị-kinh-doanh">Giá trị kinh doanh</a></li>
+      </ul>
+    </li>
+    <li><a href="#cấu-trúc-workshop">Cấu trúc Workshop</a>
+      <ul>
+        <li><a href="#phần-1-giới-thiệu-15-phút">Phần 1: Giới thiệu (15 phút)</a></li>
+        <li><a href="#phần-2-các-bước-chuẩn-bị-45-phút">Phần 2: Các bước chuẩn bị (45 phút)</a></li>
+        <li><a href="#phần-3-smart-catalog-3-giờ">Phần 3: Smart Catalog (3 giờ)</a></li>
+        <li><a href="#phần-4-quản-trị--giám-sát-2-giờ">Phần 4: Quản trị &amp; Giám sát (2 giờ)</a></li>
+        <li><a href="#phần-5-dọn-dẹp-15-phút">Phần 5: Dọn dẹp (15 phút)</a></li>
+      </ul>
+    </li>
+    <li><a href="#điều-kiện-tiên-quyết">Điều kiện tiên quyết</a></li>
+    <li><a href="#ước-tính-chi-phí">Ước tính chi phí</a></li>
+    <li><a href="#bắt-đầu">Bắt đầu</a></li>
+  </ul>
+</nav>
+    </div>
+</div>
+
+                
+              </div>
+            </div>
+            
+        <div id="head-tags">
+        
+        </div>
+        
+        <div id="body-inner">
+          
+            <h1>
+              
+              Giới thiệu
+            </h1>
+          
+
+        
+
+
+
+	<h2 id="kiến-trúc">Kiến trúc</h2>
+<p><img src="/images/0-main/architecture.png" alt="Sơ đồ Kiến trúc"></p>
+<h3 id="các-dịch-vụ-trong-kiến-trúc-tự-động-hóa-data-catalog-với-glue-và-machine-learning">Các dịch vụ trong kiến trúc Tự động hóa Data Catalog với Glue và Machine Learning</h3>
+<p><strong>Amazon Simple Storage Service (Amazon S3)</strong>: Là dịch vụ lưu trữ đối tượng, đóng vai trò là Data Lake của toàn bộ kiến trúc. S3 lưu trữ tất cả các loại dữ liệu thô và đã xử lý. Đây là điểm xuất phát cho các dịch vụ khác, như Glue Crawlers, để truy cập và xử lý dữ liệu. S3 hỗ trợ nhiều lớp lưu trữ để tối ưu chi phí và tích hợp chặt chẽ với các dịch vụ AWS khác.</p>
+<p><strong>AWS Glue</strong>: Là dịch vụ extract, transform, và load (ETL) được quản lý hoàn toàn, giúp dễ dàng chuẩn bị và tải dữ liệu cho phân tích. Trong kiến trúc này, Glue phục vụ nhiều mục đích:</p>
+<ul>
+<li><strong>Glue Crawler</strong>: Tự động khám phá và lập danh mục metadata từ dữ liệu được lưu trữ trong S3</li>
+<li><strong>Glue Data Catalog</strong>: Hoạt động như một kho metadata tập trung lưu trữ định nghĩa bảng, thông tin schema và metadata khác</li>
+<li><strong>Glue Studio</strong>: Cung cấp giao diện trực quan để tạo, chạy và giám sát các công việc ETL với theo dõi lineage</li>
+</ul>
+<p><strong>Amazon SageMaker</strong>: Là dịch vụ machine learning được quản lý hoàn toàn cho phép các nhà khoa học dữ liệu và nhà phát triển xây dựng, huấn luyện và triển khai các mô hình ML một cách nhanh chóng. Trong kiến trúc này, SageMaker được sử dụng để:</p>
+<ul>
+<li>Huấn luyện các mô hình phân loại để tự động phân loại dữ liệu dựa trên nội dung và metadata</li>
+<li>Cung cấp các endpoint suy luận thời gian thực cho phân loại dữ liệu tự động</li>
+<li>Xác thực độ chính xác của mô hình để đảm bảo độ chính xác phân loại 90%+</li>
+</ul>
+<p><strong>AWS Lambda</strong>: Là dịch vụ tính toán serverless chạy code để phản hồi các sự kiện. Các hàm Lambda trong kiến trúc này:</p>
+<ul>
+<li>Kích hoạt gắn thẻ tự động dựa trên kết quả phân loại ML</li>
+<li>Xử lý các sự kiện Data Catalog để áp dụng metadata thông minh</li>
+<li>Triển khai các quy tắc kinh doanh cho quản trị dữ liệu và tuân thủ</li>
+</ul>
+<p><strong>AWS Lake Formation</strong>: Là dịch vụ giúp dễ dàng thiết lập một data lake an toàn. Lake Formation cung cấp:</p>
+<ul>
+<li>Kiểm soát truy cập chi tiết ở cấp độ database, table và column</li>
+<li>Các chính sách quản trị dữ liệu và quản lý tuân thủ</li>
+<li>Tích hợp với AWS Glue Data Catalog để quản lý metadata thống nhất</li>
+</ul>
+<p><strong>Amazon CloudWatch</strong>: Là dịch vụ giám sát và quan sát cung cấp:</p>
+<ul>
+<li>Giám sát thời gian thực của tất cả các dịch vụ trong kiến trúc</li>
+<li>Dashboard tùy chỉnh để hiển thị hoạt động</li>
+<li>Cảnh báo tự động cho sức khỏe hệ thống và các vấn đề hiệu suất</li>
+<li>Theo dõi chi phí và khuyến nghị tối ưu hóa</li>
+</ul>
+<h2 id="kịch-bản-workshop">Kịch bản Workshop</h2>
+<p>Bạn là một <strong>thành viên nhóm Data Analytics</strong> tại một startup âm nhạc đang phát triển nhanh chóng. Công ty thu thập nhiều loại dữ liệu khác nhau:</p>
+<ul>
+<li><strong>Hành vi nghe nhạc của người dùng</strong> (mẫu streaming, sở thích)</li>
+<li><strong>Metadata âm nhạc</strong> (bài hát, nghệ sĩ, album, thể loại)</li>
+<li><strong>Chỉ số kinh doanh</strong> (doanh thu, đăng ký, tăng trưởng người dùng)</li>
+<li><strong>Phân tích ứng dụng</strong> (sử dụng app, chỉ số hiệu suất)</li>
+</ul>
+<h3 id="thách-thức">Thách thức</h3>
+<p>Khi khối lượng dữ liệu tăng lên, nhóm phải đối mặt với một số thách thức:</p>
+<ol>
+<li><strong>Quản lý Catalog thủ công</strong>: Các nhà phân tích dữ liệu dành 60% thời gian để tài liệu hóa và lập danh mục các dataset mới một cách thủ công</li>
+<li><strong>Phân loại không nhất quán</strong>: Các thành viên khác nhau phân loại dữ liệu khác nhau, dẫn đến nhầm lẫn</li>
+<li><strong>Mối quan tâm về bảo mật</strong>: Dữ liệu nhạy cảm của người dùng trộn lẫn với thông tin công khai mà không có kiểm soát truy cập phù hợp</li>
+<li><strong>Không hiệu quả về chi phí</strong>: Tài nguyên chạy 24/7 mà không được tối ưu hóa</li>
+<li><strong>Yêu cầu tuân thủ</strong>: Cần có audit trail và data lineage cho tuân thủ quy định</li>
+</ol>
+<h3 id="giải-pháp">Giải pháp</h3>
+<p>Triển khai một <strong>hệ thống data catalog tự động thông minh</strong> có thể:</p>
+<ul>
+<li><strong>Tự động khám phá</strong> dữ liệu mới khi nó đến data lake</li>
+<li><strong>Phân loại thông minh</strong> dữ liệu sử dụng machine learning (độ chính xác 90%+)</li>
+<li><strong>Áp dụng smart tags</strong> dựa trên nội dung, độ nhạy cảm và quy tắc kinh doanh</li>
+<li><strong>Theo dõi data lineage</strong> để có khả năng hiển thị hoàn chỉnh luồng dữ liệu</li>
+<li><strong>Thực thi chính sách truy cập</strong> dựa trên phân loại dữ liệu</li>
+<li><strong>Giám sát sức khỏe hệ thống</strong> và tối ưu hóa chi phí tự động</li>
+</ul>
+<h2 id="mục-tiêu-học-tập">Mục tiêu học tập</h2>
+<p>Khi kết thúc workshop này, bạn sẽ có thể:</p>
+<h3 id="kỹ-năng-kỹ-thuật">Kỹ năng kỹ thuật</h3>
+<ul>
+<li><strong>Cấu hình AWS Glue Crawlers</strong> cho khám phá schema tự động</li>
+<li><strong>Xây dựng và triển khai mô hình SageMaker</strong> cho phân loại dữ liệu</li>
+<li><strong>Tạo hàm Lambda</strong> cho quản lý metadata tự động</li>
+<li><strong>Triển khai chính sách Lake Formation</strong> cho kiểm soát truy cập chi tiết</li>
+<li><strong>Thiết lập giám sát CloudWatch</strong> cho sự xuất sắc trong vận hành</li>
+<li><strong>Tối ưu hóa chi phí</strong> thông qua quản lý tài nguyên thông minh</li>
+</ul>
+<h3 id="giá-trị-kinh-doanh">Giá trị kinh doanh</h3>
+<ul>
+<li><strong>Giảm nỗ lực thủ công</strong> 90% trong việc bảo trì data catalog</li>
+<li><strong>Cải thiện chất lượng dữ liệu</strong> thông qua phân loại nhất quán, được điều khiển bởi ML</li>
+<li><strong>Tăng cường bảo mật</strong> với kiểm soát truy cập tự động, dựa trên chính sách</li>
+<li><strong>Đảm bảo tuân thủ</strong> với audit trail hoàn chỉnh và theo dõi lineage</li>
+<li><strong>Tối ưu hóa chi phí</strong> thông qua quản lý tài nguyên tự động</li>
+<li><strong>Mở rộng hiệu quả</strong> khi khối lượng dữ liệu tăng lên</li>
+</ul>
+<h2 id="cấu-trúc-workshop">Cấu trúc Workshop</h2>
+<p>Workshop này được thiết kế để hoàn thành trong <strong>6 giờ</strong> với cấu trúc sau:</p>
+<h3 id="phần-1-giới-thiệu-15-phút">Phần 1: Giới thiệu (15 phút)</h3>
+<ul>
+<li>Tổng quan kiến trúc và trường hợp kinh doanh</li>
+<li>Hiểu luồng dữ liệu hoàn chỉnh</li>
+<li>Kịch bản workshop và mục tiêu học tập</li>
+</ul>
+<h3 id="phần-2-các-bước-chuẩn-bị-45-phút">Phần 2: Các bước chuẩn bị (45 phút)</h3>
+<ul>
+<li>Thiết lập IAM roles và bảo mật</li>
+<li>Cấu hình S3 Data Lake</li>
+<li>Upload dữ liệu mẫu và xác minh</li>
+</ul>
+<h3 id="phần-3-smart-catalog-3-giờ">Phần 3: Smart Catalog (3 giờ)</h3>
+<ul>
+<li><strong>3.1</strong>: Glue Crawler cho khám phá schema tự động</li>
+<li><strong>3.2</strong>: Mô hình SageMaker ML cho phân loại dữ liệu</li>
+<li><strong>3.3</strong>: Hàm Lambda cho gắn thẻ tự động</li>
+<li><strong>3.4</strong>: Glue Studio cho theo dõi data lineage</li>
+</ul>
+<h3 id="phần-4-quản-trị--giám-sát-2-giờ">Phần 4: Quản trị &amp; Giám sát (2 giờ)</h3>
+<ul>
+<li><strong>4.1</strong>: Lake Formation cho kiểm soát truy cập chi tiết</li>
+<li><strong>4.2</strong>: Giám sát và cảnh báo CloudWatch</li>
+<li><strong>4.3</strong>: Tối ưu hóa chi phí và quản lý ngân sách</li>
+<li><strong>4.4</strong>: Quy trình vận hành và tự động hóa</li>
+</ul>
+<h3 id="phần-5-dọn-dẹp-15-phút">Phần 5: Dọn dẹp (15 phút)</h3>
+<ul>
+<li>Loại bỏ an toàn các tài nguyên workshop</li>
+<li>Xác minh chi phí và đánh giá cuối cùng</li>
+</ul>
+<h2 id="điều-kiện-tiên-quyết">Điều kiện tiên quyết</h2>
+<ul>
+<li><strong>Tài khoản AWS</strong> với quyền quản trị</li>
+<li><strong>Hiểu biết cơ bản</strong> về các dịch vụ AWS (S3, IAM, điều hướng console cơ bản)</li>
+<li><strong>Quen thuộc với các khái niệm dữ liệu</strong> (databases, tables, schemas)</li>
+<li><strong>Tùy chọn</strong>: AWS CLI được cấu hình cho các hoạt động dòng lệnh</li>
+</ul>
+<h2 id="ước-tính-chi-phí">Ước tính chi phí</h2>
+<p>Workshop này được thiết kế để tiết kiệm chi phí:</p>
+<ul>
+<li><strong>Tổng chi phí workshop</strong>: Khoảng $8-12 USD</li>
+<li><strong>Chi phí chính</strong>: Huấn luyện SageMaker (<del>$5), chạy Glue Crawler (</del>$2), lưu trữ S3 (~$1)</li>
+<li><strong>Dọn dẹp</strong>: Tất cả tài nguyên sẽ được loại bỏ ở cuối để ngăn chặn các khoản phí liên tục</li>
+</ul>
+<h2 id="bắt-đầu">Bắt đầu</h2>
+<p>Sẵn sàng xây dựng data catalog thông minh của bạn? Hãy bắt đầu với các bước chuẩn bị trong <strong>Phần 2</strong>!</p>
+
+<div class="notices tip" ><p><strong>Mẹo chuyên nghiệp</strong>: Giữ AWS Console mở trong nhiều tab - bạn sẽ làm việc với một số dịch vụ trong suốt workshop này.</p>
+</div>
+
+
+
+
+
+
+<footer class=" footline" >
+	
+</footer>
+
+        
+        </div> 
+        
+
+      </div>
+
+    <div id="navigation">
+        
+        
+        
+        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                        
+                        
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+        
+        
+
+
+	 
+	 
+		
+			<a class="nav nav-prev" href="/vi/" title="Tự động hóa Data Catalog với Glue và Machine Learning"> <i class="fa fa-chevron-left"></i></a>
+		
+		
+			<a class="nav nav-next" href="/vi/2-preparation-steps/" title="Các Bước Chuẩn Bị" style="margin-right: 0px;"><i class="fa fa-chevron-right"></i></a>
+		
+	
+    </div>
+
+    </section>
+    
+    <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
+      <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
+    </div>
+    <script src="/js/clipboard.min.js?1755081040"></script>
+    <script src="/js/perfect-scrollbar.min.js?1755081040"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1755081040"></script>
+    <script src="/js/jquery.sticky.js?1755081040"></script>
+    <script src="/js/featherlight.min.js?1755081040"></script>
+    <script src="/js/highlight.pack.js?1755081040"></script>
+    <script>hljs.initHighlightingOnLoad();</script>
+    <script src="/js/modernizr.custom-3.6.0.js?1755081040"></script>
+    <script src="/js/learn.js?1755081040"></script>
+    <script src="/js/hugo-learn.js?1755081040"></script>
+
+    <link href="/mermaid/mermaid.css?1755081040" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1755081040"></script>
+    <script>
+        mermaid.initialize({ startOnLoad: true });
+    </script>
+    
+
+  </body>
+</html>

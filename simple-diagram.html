@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Catalog Architecture Diagram</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f9f9f9;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .diagram {
+            text-align: center;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Data Catalog Automation Architecture</h1>
+        
+        <div class="diagram">
+            <div class="mermaid">
+graph TB
+    %% Data Sources
+    A[🎵 Music Data Sources] -->|Upload sample data| S3[📦 S3 Data Lake]
+    
+    %% IAM Setup
+    IAM[🔐 IAM Roles] -->|GlueServiceRole| Crawler
+    IAM -->|SageMakerRole| ML
+    IAM -->|LambdaRole| Lambda
+    IAM -->|LakeFormationRole| LF
+    
+    %% Core Pipeline
+    S3 -->|Auto-discover schema| Crawler[🕷️ Glue Crawler]
+    Crawler -->|Create tables| Catalog[📚 Data Catalog]
+    
+    %% ML Classification + Accuracy Validation
+    Catalog -->|Extract features| ML[🤖 SageMaker ML]
+    ML -->|Validate accuracy 90%+| Tags[🏷️ Auto Tags]
+    Tags -->|Update metadata| Catalog
+    
+    %% Lineage Discovery
+    Catalog -->|Track data flow| Lineage[🔍 Glue Studio Lineage]
+    S3 -->|ETL jobs create lineage| Lineage
+    
+    %% Automated Tagging
+    ML -->|Trigger classification| Lambda[⚡ Lambda Function]
+    Lambda -->|Apply smart tags| Catalog
+    
+    %% Governance Integration
+    Catalog -->|Apply policies| LF[🛡️ Lake Formation]
+    LF -->|Control access| Access[🔐 Fine-grained Access]
+    
+    %% Monitoring + Cost Optimization
+    CW[📊 CloudWatch] -->|Monitor all services| Dashboard[📈 Unified Dashboard]
+    CW -->|Cost alerts| Budget[💰 Budget Optimization]
+    ML --> CW
+    Crawler --> CW
+    Lambda --> CW
+    
+    %% Operational Procedures
+    Dashboard -->|Daily ops checklist| Ops[🔧 Automated Ops]
+    Budget -->|Cost optimization| Ops
+    
+    style ML fill:#ff9800
+    style Tags fill:#4caf50
+    style Lineage fill:#9c27b0
+    style LF fill:#f44336
+    style CW fill:#2196f3
+    style Ops fill:#607d8b
+            </div>
+        </div>
+    </div>
+
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'default',
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true
+            }
+        });
+    </script>
+</body>
+</html>
